@@ -51,12 +51,12 @@ declare global {
 }
 
 const SUGGESTIONS = [
-  'Are you open to new roles?',
+  'Where are you based?',
   'What apps have you shipped?',
-  'How big a team have you led?',
-  'What is your React Native experience?',
-  'Tell me about Corsica Ferries',
+  'What is your core strength?',
   'What cloud platforms do you use?',
+  'What roles are you open to?',
+  'Have you worked in startups?',
 ];
 
 const hasApiKey = () => {

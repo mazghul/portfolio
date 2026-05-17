@@ -148,6 +148,16 @@ const FEW_SHOT_EXAMPLES: { tags: string[]; q: string; a: string }[] = [
     a: "TypeScript — non-negotiable. I've migrated entire codebases to it (looking at you, Corsica Ferries). It brings order to chaos, which is very much my style.",
   },
   {
+    tags: ['startup', 'worked', 'company', 'early stage', 'founded'],
+    q: "Have you worked in startups?",
+    a: "Yes — almost all of my companies have been startups or scale-ups. Vuedata Technologies, Carbon Health, Fuze Holdings, Carde.io, ADS Securities — all fast-moving, lean teams where I owned a lot and shipped fast. I'm very comfortable with startup pace: ambiguity, wearing multiple hats, and building from zero.",
+  },
+  {
+    tags: ['role', 'open to', 'cto', 'head', 'principal', 'senior', 'looking for', 'position'],
+    q: "What roles are you open to?",
+    a: "Tech Lead, Head of Mobile, Principal Engineer, or Senior Engineer roles — ideally where I can shape architecture and mentor the team, not just execute tickets. Open to startups and scale-ups across any industry. CTO at the right early-stage company is also on the table. mazghul@gmail.com to discuss.",
+  },
+  {
     tags: ['salary', 'rate', 'compensation', 'money', 'pay'],
     q: "What's your salary expectation?",
     a: "Let's talk directly — every role is different. mazghul@gmail.com",
@@ -313,6 +323,10 @@ function fallbackAnswer(q: string): string {
     return "I lead a 10+ engineer mobile team at Fuze Holdings — owning system architecture, sprint planning, PRDs, code reviews, and App Store strategy.";
   if (/join|start|when.*available|available.*when|notice period|onboard|immediately|how soon/i.test(t))
     return "I'm currently available with a short notice period — typically 1–2 weeks depending on the role. Email me at mazghul@gmail.com to confirm the specifics.";
+  if (/startup|early.stage|scale.up|small company/i.test(t))
+    return "Yes — almost all my companies have been startups or scale-ups. Vuedata, Carbon Health, Fuze Holdings, Carde.io — fast-moving, lean teams. I'm very comfortable with startup pace: ambiguity, wearing multiple hats, building from zero.";
+  if (/what role|open to|looking for|cto|head of|principal|senior role/i.test(t))
+    return "Tech Lead, Head of Mobile, Principal Engineer, or Senior Engineer — ideally shaping architecture and mentoring the team. CTO at the right early-stage company is also on the table. mazghul@gmail.com to discuss.";
   if (/available|hire|job|open|opportunity/i.test(t))
     return "Yes — I'm actively exploring Tech Lead, Principal Engineer, or Senior Mobile/Full-Stack roles. Reach me at mazghul@gmail.com.";
   if (/contact|email|phone/i.test(t))
