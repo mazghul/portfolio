@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 
 const EXPERIENCES = [
@@ -162,6 +163,7 @@ function TimelineList() {
 }
 
 export function ExperienceSection() {
+  const { t } = useTranslation();
   return (
     <section
       id="experience"
@@ -184,7 +186,7 @@ export function ExperienceSection() {
             className="cyan-underline font-black uppercase tracking-tight mb-10 md:mb-12"
             style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', color: 'var(--text)' }}
           >
-            Experience
+            {t('experience.heading')}
           </h2>
         </FadeIn>
 

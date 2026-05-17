@@ -1,14 +1,17 @@
 import { Mail, MapPin, Phone, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 
 export function ContactSection() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="contact"
       className="relative py-14 md:py-20 px-6 md:px-10 overflow-hidden"
     >
-      {/* Orbs */}
+      {/* Orb */}
       <div
         className="orb"
         style={{
@@ -17,7 +20,7 @@ export function ContactSection() {
           top: '-10%',
           left: '50%',
           transform: 'translateX(-50%)',
-          background: 'radial-gradient(circle, rgba(34,211,238,0.1) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 65%)',
         }}
       />
 
@@ -27,7 +30,7 @@ export function ContactSection() {
             className="inline-block text-xs uppercase tracking-[0.35em] font-semibold mb-4"
             style={{ color: 'var(--accent)' }}
           >
-            Open to opportunities
+            {t('contact.badge')}
           </span>
         </FadeIn>
 
@@ -36,9 +39,9 @@ export function ContactSection() {
             className="font-black leading-none tracking-tight mb-6"
             style={{ fontSize: 'clamp(3rem, 9vw, 9rem)', color: 'var(--text)' }}
           >
-            Let&apos;s build
+            {t('contact.heading1')}
             <br />
-            <span style={{ color: 'var(--accent)' }}>something great.</span>
+            <span style={{ color: 'var(--accent)' }}>{t('contact.heading2')}</span>
           </h2>
         </FadeIn>
 
@@ -47,8 +50,7 @@ export function ContactSection() {
             className="font-light leading-relaxed max-w-xl mx-auto mb-8"
             style={{ fontSize: 'clamp(1rem, 1.8vw, 1.2rem)', color: 'var(--text-muted)' }}
           >
-            Whether you need a tech lead to scale your team, a mobile architect, or a senior
-            engineer to ship your product — let&apos;s talk.
+            {t('contact.description')}
           </p>
         </FadeIn>
 
@@ -73,13 +75,11 @@ export function ContactSection() {
 
         {/* Contact details */}
         <FadeIn delay={0.4} y={20}>
-          <div
-            className="glass rounded-3xl p-8 inline-flex flex-col sm:flex-row items-center gap-8 sm:gap-12 mx-auto"
-          >
+          <div className="glass rounded-3xl p-8 inline-flex flex-col sm:flex-row items-center gap-8 sm:gap-12 mx-auto">
             <div className="flex items-center gap-3">
               <MapPin size={16} style={{ color: 'var(--accent)' }} />
               <span className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-                Abu Dhabi, UAE
+                {t('about.location')}
               </span>
             </div>
             <div className="hidden sm:block w-px h-8" style={{ background: 'var(--border)' }} />
@@ -113,17 +113,15 @@ export function ContactSection() {
       </div>
 
       {/* Footer */}
-      <div className="relative z-10 max-w-7xl mx-auto mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
+      <div
+        className="relative z-10 max-w-7xl mx-auto mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
         style={{ borderTop: '1px solid var(--border)' }}
       >
-        <span
-          className="font-black text-xl tracking-wider"
-          style={{ color: 'var(--accent)' }}
-        >
+        <span className="font-black text-xl tracking-wider" style={{ color: 'var(--accent)' }}>
           MAZ
         </span>
         <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-          © 2026 Mazhar Syed Asan · Technical Lead · Abu Dhabi, UAE
+          {t('contact.footer')}
         </p>
       </div>
     </section>

@@ -183,10 +183,19 @@ function selectExamples(question: string, n = 4) {
 
 const MODEL = 'llama-3.3-70b-versatile';
 
+const LANG_NAMES: Record<string, string> = {
+  en: 'English',
+  ar: 'Arabic',
+  de: 'German',
+  fr: 'French',
+  ta: 'Tamil',
+};
+
 /** Stream tokens from Groq via the ZAM proxy worker (API key never touches the browser). */
 export async function askMaz(
   question: string,
-  onToken: (token: string) => void
+  onToken: (token: string) => void,
+  lang = 'en'
 ): Promise<string> {
   // VITE_ZAM_PROXY_URL  → your Cloudflare Worker (recommended, key stays server-side)
   // VITE_GROQ_API_KEY   → direct call (key visible in network — dev only)
@@ -212,7 +221,12 @@ export async function askMaz(
       body: JSON.stringify({
         model: MODEL,
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          {
+            role: 'system',
+            content: lang !== 'en'
+              ? `${SYSTEM_PROMPT}\n\nLanguage instruction: The visitor has set their interface language to ${LANG_NAMES[lang] ?? lang}. Respond in ${LANG_NAMES[lang] ?? lang} for this conversation.`
+              : SYSTEM_PROMPT,
+          },
           // Dynamic: only 4 relevant examples selected per question (~80% payload reduction)
           ...selectExamples(question).flatMap((ex) => [
             { role: 'user', content: ex.q },

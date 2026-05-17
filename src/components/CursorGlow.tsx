@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function CursorGlow() {
   const glowRef = useRef<HTMLDivElement>(null);
@@ -6,8 +6,15 @@ export function CursorGlow() {
   const pos = useRef({ x: -200, y: -200 });
   const glowPos = useRef({ x: -200, y: -200 });
   const rafRef = useRef<number>(0);
+  const [isPointerDevice, setIsPointerDevice] = useState(false);
 
   useEffect(() => {
+    setIsPointerDevice(window.matchMedia('(pointer: fine)').matches);
+  }, []);
+
+  useEffect(() => {
+    if (!isPointerDevice) return;
+
     const onMove = (e: MouseEvent) => {
       pos.current = { x: e.clientX, y: e.clientY };
     };
@@ -32,7 +39,9 @@ export function CursorGlow() {
       window.removeEventListener('mousemove', onMove);
       cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [isPointerDevice]);
+
+  if (!isPointerDevice) return null;
 
   return (
     <>

@@ -1,14 +1,17 @@
 import { motion } from 'framer-motion';
-import { ChevronDown, Bot, Sparkles } from 'lucide-react';
+import { ChevronDown, Bot, Sparkles, Download } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { openZAM } from '../lib/openZAM';
 
-const STATS = [
-  { to: 10, suffix: '+', label: 'Years' },
-  { to: 20, suffix: '+', label: 'Apps Shipped' },
-  { to: 10, suffix: '+', label: 'Engineers Led' },
-  { to: 4, suffix: '', label: 'Industries' },
+const CV_URL = '/mazhar-cv.pdf';
+
+const STAT_KEYS = [
+  { to: 10, suffix: '+', key: 'hero.stats.years' },
+  { to: 20, suffix: '+', key: 'hero.stats.apps' },
+  { to: 10, suffix: '+', key: 'hero.stats.engineers' },
+  { to: 6,  suffix: '',  key: 'hero.stats.industries' },
 ];
 
 const NAME_WORDS = ['Mazhar', 'Syed Asan'];
@@ -23,6 +26,8 @@ const wordVariants = {
 };
 
 export function HeroSection() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="home"
@@ -37,7 +42,7 @@ export function HeroSection() {
           width: 'clamp(400px, 55vw, 800px)',
           height: 'clamp(400px, 55vw, 800px)',
           top: '-15%', left: '-15%',
-          background: 'radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
         }}
       />
       <motion.div
@@ -56,8 +61,8 @@ export function HeroSection() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px)`,
           backgroundSize: '64px 64px',
         }}
       />
@@ -74,7 +79,7 @@ export function HeroSection() {
           style={{ color: 'var(--text)' }}
         >
           <span className="pulse-dot" />
-          Available for Work
+          {t('hero.badge')}
         </motion.div>
 
         {/* Name */}
@@ -104,7 +109,7 @@ export function HeroSection() {
             className="mt-4 font-medium uppercase tracking-[0.3em]"
             style={{ fontSize: 'clamp(0.8rem, 1.6vw, 1.1rem)', color: 'var(--text-muted)' }}
           >
-            Technical Lead &nbsp;·&nbsp; Mobile &amp; Full-Stack
+            {t('hero.role')}
           </p>
         </FadeIn>
 
@@ -114,8 +119,8 @@ export function HeroSection() {
             className="mt-4 font-light leading-relaxed max-w-lg"
             style={{ fontSize: 'clamp(0.95rem, 1.6vw, 1.1rem)', color: 'var(--text-muted)' }}
           >
-            10+ years building scalable mobile &amp; full-stack products.
-            <br className="hidden md:block" /> Leading teams. Shipping fast.
+            {t('hero.tagline')}
+            <br className="hidden md:block" /> {t('hero.tagline2')}
           </p>
         </FadeIn>
 
@@ -124,18 +129,19 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <motion.a
               href="#projects"
-              className="btn-cyan px-7 py-3 text-sm uppercase tracking-widest font-bold"
+              className="btn-cyan px-7 py-3 text-sm uppercase tracking-widest font-bold inline-flex items-center gap-2"
               whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             >
-              View Projects
+              {t('hero.viewProjects')}
             </motion.a>
             <motion.a
-              href="/Tech Lead UAE.pdf"
-              target="_blank" rel="noreferrer"
-              className="btn-ghost px-7 py-3 text-sm uppercase tracking-widest font-medium"
+              href={CV_URL}
+              download="Mazhar-CV.pdf"
+              className="btn-ghost px-7 py-3 text-sm uppercase tracking-widest font-medium inline-flex items-center gap-2"
               whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             >
-              Download CV
+              <Download size={14} />
+              {t('hero.downloadCV')}
             </motion.a>
           </div>
         </FadeIn>
@@ -147,26 +153,26 @@ export function HeroSection() {
             onClick={openZAM}
             className="mt-6 inline-flex items-center gap-3 rounded-2xl px-5 py-3 cursor-pointer"
             style={{
-              background: 'rgba(34,211,238,0.05)',
-              border: '1px solid rgba(34,211,238,0.2)',
+              background: 'var(--accent-glow)',
+              border: '1px solid var(--border)',
               backdropFilter: 'blur(10px)',
             }}
-            whileHover={{ scale: 1.03, borderColor: 'rgba(34,211,238,0.45)', background: 'rgba(34,211,238,0.09)' }}
+            whileHover={{ scale: 1.03, borderColor: 'var(--border-bright)', background: 'var(--accent-glow-strong)' }}
             whileTap={{ scale: 0.97 }}
           >
             <div
               className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-              style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
+              style={{ background: 'var(--accent-glow)', border: '1px solid var(--border-bright)' }}
             >
               <Bot size={15} style={{ color: 'var(--accent)' }} />
             </div>
             <div className="text-left">
               <div className="flex items-center gap-1.5">
-                <span className="text-sm font-bold" style={{ color: 'var(--text)' }}>Meet ZAM</span>
+                <span className="text-sm font-bold" style={{ color: 'var(--text)' }}>{t('hero.meetZam')}</span>
                 <Sparkles size={11} style={{ color: 'var(--accent)' }} />
               </div>
               <p className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                Maz's personal AI — ask anything
+                {t('hero.zamDesc')}
               </p>
             </div>
             <motion.span
@@ -181,9 +187,9 @@ export function HeroSection() {
         {/* Stats */}
         <FadeIn delay={0.86} y={14}>
           <div className="mt-12 flex flex-wrap justify-center gap-3">
-            {STATS.map((s, i) => (
+            {STAT_KEYS.map((s, i) => (
               <motion.div
-                key={s.label}
+                key={s.key}
                 className="glass rounded-2xl px-5 py-3.5 flex flex-col items-center min-w-[90px]"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -200,7 +206,7 @@ export function HeroSection() {
                   className="mt-1 text-[10px] uppercase tracking-widest font-medium"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  {s.label}
+                  {t(s.key)}
                 </span>
               </motion.div>
             ))}

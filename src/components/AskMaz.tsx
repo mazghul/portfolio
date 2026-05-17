@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageCircle, X, Send, Bot, Mic, MicOff, Zap } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { askMaz } from '../lib/mazAI';
 
 interface Message {
@@ -12,12 +13,10 @@ interface Message {
 
 const MAZ_WHATSAPP = '+971545722994';
 
-/** Returns true if the message is hiring/availability related */
 function isHiringIntent(text: string) {
   return /hire|available|join|start|role|opportunity|interview|talk|meet|contact|whatsapp|email|reach|connect|work together|notice/i.test(text);
 }
 
-/** Build a pre-filled WhatsApp link with conversation context */
 function buildWhatsAppLink(messages: Message[]) {
   const userLines = messages
     .filter((m) => m.role === 'user')
@@ -30,7 +29,6 @@ function buildWhatsAppLink(messages: Message[]) {
   return `https://wa.me/${MAZ_WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(pretext)}`;
 }
 
-// Web Speech API minimal types
 interface SpeechRecognitionResultItem { transcript: string }
 interface SpeechRecognitionEvent extends Event {
   readonly results: { [i: number]: { [i: number]: SpeechRecognitionResultItem } };
@@ -50,27 +48,21 @@ declare global {
   }
 }
 
-const SUGGESTIONS = [
-  'Where are you based?',
-  'What apps have you shipped?',
-  'What is your core strength?',
-  'What cloud platforms do you use?',
-  'What roles are you open to?',
-  'Have you worked in startups?',
-];
-
 const hasApiKey = () => {
   const k = import.meta.env.VITE_GROQ_API_KEY as string | undefined;
   return !!k && k !== 'your_groq_api_key_here';
 };
 
 export function AskMaz() {
+  const { t, i18n } = useTranslation();
+  const suggestions = t('zam.suggestions', { returnObjects: true }) as string[];
+
   const [open, setOpen] = useState(false);
   const nextId = useRef(0);
   const [messages, setMessages] = useState<Message[]>([{
     id: nextId.current++,
     role: 'maz',
-    text: "Hey! 👋 I'm Maz — ask me anything about my work, background, or availability.",
+    text: t('zam.greeting'),
   }]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -88,7 +80,6 @@ export function AskMaz() {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
-  // Allow any element on the page to open ZAM via: dispatchEvent(new CustomEvent('zam:open'))
   useEffect(() => {
     const handler = () => setOpen(true);
     window.addEventListener('zam:open', handler);
@@ -116,7 +107,7 @@ export function AskMaz() {
         setMessages((prev) =>
           prev.map((m) => m.id === mazId ? { ...m, text: m.text + token } : m)
         );
-      });
+      }, i18n.language);
     } catch {
       // askMaz never throws — errors fall back to keyword answers
     } finally {
@@ -124,7 +115,6 @@ export function AskMaz() {
         prev.map((m) => m.id === mazId ? { ...m, streaming: false } : m)
       );
       setBusy(false);
-      // Show WhatsApp CTA after hiring/availability questions
       if (isHiringIntent(q)) setShowWhatsApp(true);
     }
   }, [busy]);
@@ -139,14 +129,14 @@ export function AskMaz() {
     }
 
     if (!speechSupported) {
-      setMicError('Voice input requires Chrome or Safari.');
+      setMicError(t('zam.voiceNotSupported'));
       return;
     }
 
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
-      setMicError('Microphone access denied. Allow it in browser settings.');
+      setMicError(t('zam.micDenied'));
       return;
     }
 
@@ -156,21 +146,30 @@ export function AskMaz() {
     rec.lang = 'en-US';
     rec.continuous = false;
     rec.interimResults = true;
+
+    let didSend = false;
+
     rec.onstart = () => setListening(true);
     rec.onresult = (e: SpeechRecognitionEvent) => {
-      const t = Array.from({ length: Object.keys(e.results).length }, (_, i) =>
+      const transcript = Array.from({ length: Object.keys(e.results).length }, (_, i) =>
         e.results[i][0].transcript
       ).join('');
-      setInput(t);
+      setInput(transcript);
     };
     rec.onend = () => {
       setListening(false);
+      if (didSend) return;
+      didSend = true;
       setInput((cur) => { if (cur.trim()) setTimeout(() => send(cur), 150); return cur; });
     };
-    rec.onerror = () => { setListening(false); setMicError('Could not capture audio. Try again.'); };
+    rec.onerror = () => {
+      didSend = true;
+      setListening(false);
+      setMicError(t('zam.micError'));
+    };
     recognitionRef.current = rec;
     rec.start();
-  }, [listening, speechSupported, send]);
+  }, [listening, speechSupported, send, t]);
 
   return (
     <>
@@ -178,10 +177,10 @@ export function AskMaz() {
       <motion.button
         type="button"
         className="fixed bottom-6 right-6 z-[200] w-14 h-14 rounded-full flex items-center justify-center btn-cyan shadow-lg"
-        style={{ boxShadow: '0 0 24px rgba(34,211,238,0.35)' }}
+        style={{ boxShadow: '0 0 24px var(--accent-glow-strong)' }}
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.93 }}
-        aria-label="Ask ZAM"
+        aria-label={t('nav.askZam')}
       >
         <AnimatePresence mode="wait">
           {open
@@ -198,8 +197,8 @@ export function AskMaz() {
             className="fixed bottom-24 right-6 z-[200] w-[340px] sm:w-[390px] flex flex-col rounded-3xl overflow-hidden"
             style={{
               background: '#0D1117',
-              border: '1px solid rgba(34,211,238,0.2)',
-              boxShadow: '0 0 60px rgba(34,211,238,0.1), 0 24px 48px rgba(0,0,0,0.6)',
+              border: '1px solid var(--border)',
+              boxShadow: '0 0 60px var(--accent-glow), 0 24px 48px rgba(0,0,0,0.6)',
               maxHeight: '560px',
             }}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -208,25 +207,27 @@ export function AskMaz() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             {/* Header */}
-            <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: '1px solid rgba(34,211,238,0.1)' }}>
+            <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
               <div className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}>
+                style={{ background: 'var(--accent-glow)', border: '1px solid var(--border-bright)' }}>
                 <Bot size={18} style={{ color: 'var(--accent)' }} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-sm" style={{ color: 'var(--text)' }}>Maz <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px' }}>· via ZAM</span></p>
+                <p className="font-bold text-sm" style={{ color: 'var(--text)' }}>
+                  Maz <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px' }}>· via ZAM</span>
+                </p>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />
                   <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
-                    AI · {hasApiKey() ? 'Groq · Llama 3.1' : 'keyword fallback — add API key'}
+                    AI · {hasApiKey() ? t('zam.poweredBy') : t('zam.fallback')}
                   </p>
                 </div>
               </div>
               {hasApiKey() && (
                 <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
-                  style={{ background: 'rgba(34,211,238,0.07)', border: '1px solid rgba(34,211,238,0.18)', color: 'var(--accent)' }}>
+                  style={{ background: 'var(--accent-glow)', border: '1px solid var(--border)', color: 'var(--accent)' }}>
                   <Zap size={9} />
-                  Live
+                  {t('zam.liveLabel')}
                 </span>
               )}
             </div>
@@ -239,7 +240,7 @@ export function AskMaz() {
                   <div
                     className="max-w-[85%] px-4 py-2.5 text-sm font-light leading-relaxed"
                     style={m.role === 'user'
-                      ? { background: 'rgba(34,211,238,0.15)', border: '1px solid rgba(34,211,238,0.25)', color: 'var(--text)', borderRadius: '16px 16px 4px 16px' }
+                      ? { background: 'var(--accent-glow)', border: '1px solid var(--border-bright)', color: 'var(--text)', borderRadius: '16px 16px 4px 16px' }
                       : { background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)', color: 'var(--text-muted)', borderRadius: '16px 16px 16px 4px' }
                     }
                   >
@@ -252,7 +253,6 @@ export function AskMaz() {
                         ))}
                       </span>
                     ))}
-                    {/* Blinking cursor while streaming */}
                     {m.streaming && m.text && (
                       <motion.span
                         className="inline-block w-0.5 h-3.5 ml-0.5 align-middle"
@@ -264,7 +264,8 @@ export function AskMaz() {
                   </div>
                 </motion.div>
               ))}
-              {/* WhatsApp CTA — appears after hiring-intent messages */}
+
+              {/* WhatsApp CTA */}
               <AnimatePresence>
                 {showWhatsApp && (
                   <motion.div
@@ -278,7 +279,6 @@ export function AskMaz() {
                       border: '1px solid rgba(37,211,102,0.25)',
                     }}
                   >
-                    {/* WhatsApp icon */}
                     <div
                       className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
                       style={{ background: 'rgba(37,211,102,0.12)', border: '1px solid rgba(37,211,102,0.3)' }}
@@ -289,10 +289,10 @@ export function AskMaz() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold" style={{ color: '#25D366' }}>
-                        Message Maz on WhatsApp
+                        {t('zam.whatsapp')}
                       </p>
                       <p className="text-[10px] font-light" style={{ color: 'var(--text-muted)' }}>
-                        Opens with your conversation context pre-filled
+                        {t('zam.whatsappDesc')}
                       </p>
                     </div>
                     <motion.a
@@ -304,7 +304,7 @@ export function AskMaz() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.96 }}
                     >
-                      Open
+                      {t('zam.whatsappOpen')}
                     </motion.a>
                   </motion.div>
                 )}
@@ -316,10 +316,10 @@ export function AskMaz() {
             {/* Suggestions */}
             {messages.length <= 2 && (
               <div className="px-4 pb-2 flex flex-wrap gap-1.5">
-                {SUGGESTIONS.map((s) => (
+                {suggestions.map((s) => (
                   <button key={s} type="button" onClick={() => send(s)}
                     className="text-[11px] px-3 py-1 rounded-full cursor-pointer transition-all duration-150"
-                    style={{ background: 'rgba(34,211,238,0.06)', border: '1px solid rgba(34,211,238,0.2)', color: 'var(--accent)' }}>
+                    style={{ background: 'var(--accent-glow)', border: '1px solid var(--border)', color: 'var(--accent)' }}>
                     {s}
                   </button>
                 ))}
@@ -342,20 +342,22 @@ export function AskMaz() {
               {listening && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
                   className="px-4 py-2 flex items-center gap-2"
-                  style={{ background: 'rgba(34,211,238,0.05)', borderTop: '1px solid rgba(34,211,238,0.1)' }}>
+                  style={{ background: 'var(--accent-glow)', borderTop: '1px solid var(--border)' }}>
                   <motion.div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: '#ef4444' }}
                     animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 0.8, repeat: Infinity }} />
-                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>Listening… speak now</span>
+                  <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                    {t('zam.listeningBanner')}
+                  </span>
                 </motion.div>
               )}
             </AnimatePresence>
 
             {/* Input row */}
             <div className="flex items-center gap-2 px-4 py-3"
-              style={{ borderTop: (listening || micError) ? 'none' : '1px solid rgba(34,211,238,0.1)' }}>
+              style={{ borderTop: (listening || micError) ? 'none' : '1px solid var(--border)' }}>
               <input
                 type="text"
-                placeholder={listening ? 'Listening…' : 'Ask me anything…'}
+                placeholder={listening ? t('zam.listeningPlaceholder') : t('zam.placeholder')}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !busy) send(input); }}
@@ -367,11 +369,11 @@ export function AskMaz() {
               {/* Mic */}
               <motion.button
                 type="button" onClick={toggleMic}
-                title={!speechSupported ? 'Voice requires Chrome/Safari' : listening ? 'Stop' : 'Speak'}
+                title={!speechSupported ? t('zam.voiceNotSupported') : listening ? 'Stop' : 'Speak'}
                 className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
                 style={{
-                  background: listening ? 'rgba(239,68,68,0.18)' : speechSupported ? 'rgba(34,211,238,0.08)' : 'rgba(255,255,255,0.04)',
-                  border: listening ? '1px solid rgba(239,68,68,0.5)' : speechSupported ? '1px solid rgba(34,211,238,0.25)' : '1px solid var(--border)',
+                  background: listening ? 'rgba(239,68,68,0.18)' : speechSupported ? 'var(--accent-glow)' : 'rgba(255,255,255,0.04)',
+                  border: listening ? '1px solid rgba(239,68,68,0.5)' : speechSupported ? '1px solid var(--border)' : '1px solid var(--border)',
                   color: listening ? '#ef4444' : speechSupported ? 'var(--accent)' : 'var(--text-muted)',
                   cursor: speechSupported ? 'pointer' : 'not-allowed',
                   opacity: speechSupported ? 1 : 0.4,
