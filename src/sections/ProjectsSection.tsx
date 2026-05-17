@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 import { ProjectModal } from '../components/ProjectModal';
 import { HoloCard } from '../components/HoloCard';
@@ -8,6 +9,7 @@ import { PROJECTS, CATEGORIES, CATEGORY_COLOR } from '../data/projects';
 import type { Project, Category } from '../data/projects';
 
 export function ProjectsSection() {
+  const { t } = useTranslation();
   const [active, setActive] = useState<Project | null>(null);
   const [filter, setFilter] = useState<Category>('All');
 
@@ -16,8 +18,13 @@ export function ProjectsSection() {
       ? PROJECTS
       : PROJECTS.filter((p) => p.categories.includes(filter as Exclude<Category, 'All'>));
 
-  const primaryColor = (p: Project) =>
-    CATEGORY_COLOR[p.categories[0]];
+  const primaryColor = (p: Project) => CATEGORY_COLOR[p.categories[0]];
+
+  const showingText = t('projects.showing', {
+    count: filtered.length,
+    plural: filtered.length !== 1 ? t('projects.showingPlural') : '',
+    inFilter: filter !== 'All' ? t('projects.inFilter', { filter }) : '',
+  });
 
   return (
     <>
@@ -38,16 +45,15 @@ export function ProjectsSection() {
           <FadeIn delay={0} y={30}>
             <h2
               className="cyan-underline font-black uppercase tracking-tight mb-3"
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', color: 'var(--text)' }}
-          >
-            Projects
-          </h2>
+              style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', color: 'var(--text)' }}
+            >
+              {t('projects.heading')}
+            </h2>
             <p
               className="mb-8 font-light"
               style={{ fontSize: 'clamp(0.9rem, 1.6vw, 1.05rem)', color: 'var(--text-muted)' }}
             >
-              {PROJECTS.length} projects across {CATEGORIES.length - 1} domains.
-              Filter by domain — projects can appear in multiple categories.
+              {t('projects.subtitle', { count: PROJECTS.length, domains: CATEGORIES.length - 1 })}
             </p>
           </FadeIn>
 
@@ -95,8 +101,7 @@ export function ProjectsSection() {
               className="text-xs uppercase tracking-widest font-medium mb-4"
               style={{ color: 'var(--text-muted)', opacity: 0.5 }}
             >
-              Showing {filtered.length} project{filtered.length !== 1 ? 's' : ''}
-              {filter !== 'All' ? ` in ${filter}` : ''}
+              {showingText}
             </motion.p>
           </AnimatePresence>
 
@@ -114,87 +119,82 @@ export function ProjectsSection() {
                     exit={{ opacity: 0, scale: 0.92, y: -8 }}
                     transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                   >
-                  <HoloCard
-                    className="project-card w-full text-left flex flex-col p-6 md:p-7 cursor-pointer"
-                    onClick={() => setActive(project)}
-                  >
-                    {/* Top: number + category badges */}
-                    <div className="flex items-start justify-between gap-2 mb-4">
+                    <HoloCard
+                      className="project-card w-full text-left flex flex-col p-6 md:p-7 cursor-pointer"
+                      onClick={() => setActive(project)}
+                    >
+                      <div className="flex items-start justify-between gap-2 mb-4">
+                        <span
+                          className="font-black leading-none flex-shrink-0"
+                          style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: `${color}22`, lineHeight: 1 }}
+                        >
+                          {project.num}
+                        </span>
+                        <div className="flex flex-wrap gap-1 justify-end">
+                          {project.categories.map((cat) => (
+                            <span
+                              key={cat}
+                              className="text-[9px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full"
+                              style={{
+                                background: `${CATEGORY_COLOR[cat]}12`,
+                                border: `1px solid ${CATEGORY_COLOR[cat]}35`,
+                                color: CATEGORY_COLOR[cat],
+                              }}
+                            >
+                              {cat}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
                       <span
-                        className="font-black leading-none flex-shrink-0"
-                        style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: `${color}22`, lineHeight: 1 }}
+                        className="text-[11px] uppercase tracking-widest font-medium mb-1.5"
+                        style={{ color: 'var(--text-muted)', opacity: 0.6 }}
                       >
-                        {project.num}
+                        {project.role.split(' · ')[0]}
                       </span>
-                      <div className="flex flex-wrap gap-1 justify-end">
-                        {project.categories.map((cat) => (
-                          <span
-                            key={cat}
-                            className="text-[9px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full"
-                            style={{
-                              background: `${CATEGORY_COLOR[cat]}12`,
-                              border: `1px solid ${CATEGORY_COLOR[cat]}35`,
-                              color: CATEGORY_COLOR[cat],
-                            }}
-                          >
-                            {cat}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
 
-                    {/* Role (first segment only) */}
-                    <span
-                      className="text-[11px] uppercase tracking-widest font-medium mb-1.5"
-                      style={{ color: 'var(--text-muted)', opacity: 0.6 }}
-                    >
-                      {project.role.split(' · ')[0]}
-                    </span>
+                      <h3
+                        className="font-bold mb-3 leading-snug"
+                        style={{ fontSize: 'clamp(1rem, 1.8vw, 1.3rem)', color: 'var(--text)' }}
+                      >
+                        {project.name}
+                      </h3>
 
-                    {/* Name */}
-                    <h3
-                      className="font-bold mb-3 leading-snug"
-                      style={{ fontSize: 'clamp(1rem, 1.8vw, 1.3rem)', color: 'var(--text)' }}
-                    >
-                      {project.name}
-                    </h3>
-
-                    {/* Description — 3-line clamp */}
-                    <p
-                      className="font-light text-sm flex-1 mb-4 leading-relaxed"
-                      style={{
-                        color: 'var(--text-muted)',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}
-                    >
-                      {project.description}
-                    </p>
-
-                    {/* Footer: tech preview + arrow */}
-                    <div
-                      className="flex items-center justify-between gap-2 border-t pt-4"
-                      style={{ borderColor: 'var(--border)' }}
-                    >
                       <p
-                        className="text-[11px] font-medium truncate"
-                        style={{ color: 'var(--text-muted)', opacity: 0.45 }}
+                        className="font-light text-sm flex-1 mb-4 leading-relaxed"
+                        style={{
+                          color: 'var(--text-muted)',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 3,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                        }}
                       >
-                        {project.tech.split(' · ').slice(0, 3).join(' · ')}
-                        {project.tech.split(' · ').length > 3
-                          ? ` +${project.tech.split(' · ').length - 3}`
-                          : ''}
+                        {project.description}
                       </p>
+
                       <div
-                        className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-                        style={{ border: `1px solid ${color}40`, color }}
+                        className="flex items-center justify-between gap-2 border-t pt-4"
+                        style={{ borderColor: 'var(--border)' }}
                       >
-                        <ArrowUpRight size={13} />
+                        <p
+                          className="text-[11px] font-medium truncate"
+                          style={{ color: 'var(--text-muted)', opacity: 0.45 }}
+                        >
+                          {project.tech.split(' · ').slice(0, 3).join(' · ')}
+                          {project.tech.split(' · ').length > 3
+                            ? ` +${project.tech.split(' · ').length - 3}`
+                            : ''}
+                        </p>
+                        <div
+                          className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
+                          style={{ border: `1px solid ${color}40`, color }}
+                        >
+                          <ArrowUpRight size={13} />
+                        </div>
                       </div>
-                    </div>
-                  </HoloCard>
+                    </HoloCard>
                   </motion.div>
                 );
               })}
@@ -203,7 +203,7 @@ export function ProjectsSection() {
 
           {filtered.length === 0 && (
             <div className="text-center py-20" style={{ color: 'var(--text-muted)' }}>
-              No projects in this category yet.
+              {t('projects.empty')}
             </div>
           )}
         </div>

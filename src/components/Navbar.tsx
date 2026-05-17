@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Bot } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { openZAM } from '../lib/openZAM';
+import { LangSwitcher } from './LangSwitcher';
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about', id: 'about' },
-  { label: 'Experience', href: '#experience', id: 'experience' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
-];
+const NAV_IDS = ['about', 'experience', 'projects', 'contact'] as const;
 
 export function Navbar() {
+  const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
+
+  const navLinks = NAV_IDS.map((id) => ({
+    id,
+    label: t(`nav.${id}`),
+    href: `#${id}`,
+  }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -21,7 +25,7 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -44,7 +48,7 @@ export function Navbar() {
         background: scrolled ? 'rgba(7,11,15,0.88)' : 'transparent',
         backdropFilter: scrolled ? 'blur(18px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(18px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(34,211,238,0.12)' : '1px solid transparent',
+        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
         transition: 'background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease',
       }}
     >
@@ -60,11 +64,11 @@ export function Navbar() {
 
         {/* Links */}
         <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const isActive = activeId === link.id;
             return (
               <a
-                key={link.label}
+                key={link.id}
                 href={link.href}
                 className="relative text-sm uppercase tracking-widest font-medium transition-colors duration-200 py-1"
                 style={{ color: isActive ? 'var(--accent)' : 'var(--text-muted)' }}
@@ -83,25 +87,29 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Right side CTAs */}
+        {/* Right side */}
         <div className="flex items-center gap-2">
+          {/* Language switcher — desktop */}
+          <div className="hidden md:flex">
+            <LangSwitcher />
+          </div>
+
           {/* ZAM button — desktop */}
           <motion.button
             type="button"
             onClick={openZAM}
             className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold cursor-pointer"
             style={{
-              background: 'rgba(34,211,238,0.08)',
+              background: 'var(--accent-glow)',
               border: '1px solid rgba(34,211,238,0.3)',
               color: 'var(--accent)',
               transition: 'all 0.2s ease',
             }}
-            whileHover={{ scale: 1.05, background: 'rgba(34,211,238,0.14)' }}
+            whileHover={{ scale: 1.05, background: 'var(--accent-glow-strong)' }}
             whileTap={{ scale: 0.96 }}
           >
             <Bot size={14} />
-            <span>Ask ZAM</span>
-            {/* Animated dot */}
+            <span>{t('nav.askZam')}</span>
             <motion.span
               className="w-1.5 h-1.5 rounded-full"
               style={{ background: '#22c55e' }}
@@ -117,16 +125,16 @@ export function Navbar() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
           >
-            Hire Me
+            {t('nav.hireMe')}
           </motion.a>
 
-          {/* Mobile: ZAM icon + Hire Me */}
+          {/* Mobile: ZAM icon */}
           <button
             type="button"
             onClick={openZAM}
             className="md:hidden w-9 h-9 rounded-full flex items-center justify-center"
-            style={{ background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.3)', color: 'var(--accent)' }}
-            aria-label="Ask ZAM"
+            style={{ background: 'var(--accent-glow)', border: '1px solid rgba(34,211,238,0.3)', color: 'var(--accent)' }}
+            aria-label={t('nav.askZam')}
           >
             <Bot size={16} />
           </button>
@@ -134,7 +142,7 @@ export function Navbar() {
             href="#contact"
             className="md:hidden btn-cyan px-4 py-2 text-xs uppercase tracking-widest font-bold"
           >
-            Hire Me
+            {t('nav.hireMe')}
           </a>
         </div>
       </nav>

@@ -35,6 +35,15 @@ body,
   font-family: 'Kanit', sans-serif;
   color: var(--text);
   overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+[contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* Glass card utility */

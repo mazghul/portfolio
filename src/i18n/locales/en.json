@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "contact": "Contact",
+    "askZam": "Ask ZAM",
+    "hireMe": "Hire Me"
+  },
+  "hero": {
+    "badge": "Open to New Opportunities",
+    "role": "Technical Lead · Mobile & Full-Stack",
+    "tagline": "10+ years building scalable mobile & full-stack products.",
+    "tagline2": "Leading teams. Shipping fast.",
+    "viewProjects": "View Projects",
+    "downloadCV": "Download CV",
+    "meetZam": "Meet ZAM",
+    "zamDesc": "Maz's personal AI — ask anything",
+    "stats": {
+      "years": "Years",
+      "apps": "Apps Shipped",
+      "engineers": "Engineers Led",
+      "industries": "Industries"
+    }
+  },
+  "about": {
+    "heading": "About Me",
+    "bio1": "Results-driven Technical Lead with <highlight>10+ years</highlight> of experience in mobile and full-stack development. Proven expertise in leading engineering teams, system architecture, and technical strategy across <highlight>Healthcare, E-Commerce, Media, and SaaS</highlight> applications.",
+    "bio2": "I specialise in building scalable, production-ready applications — from architecture decisions to App Store launches — while driving best engineering practices across teams.",
+    "location": "Abu Dhabi, UAE",
+    "skills": "Skills & Technologies",
+    "stats": {
+      "years": "Years Experience",
+      "apps": "Apps Shipped",
+      "engineers": "Engineers Led",
+      "industries": "Industries"
+    }
+  },
+  "ticker": {
+    "mobile": "Mobile",
+    "backend": "Backend",
+    "cloud": "Cloud",
+    "tools": "Tools"
+  },
+  "experience": {
+    "heading": "Experience"
+  },
+  "services": {
+    "heading": "Services",
+    "cta": "Have a project in mind?",
+    "getInTouch": "Get in Touch",
+    "items": [
+      {
+        "name": "Mobile Development",
+        "description": "Production-ready React Native apps for iOS & Android — from architecture to App Store launch, with CI/CD and OTA update pipelines."
+      },
+      {
+        "name": "Full-Stack Engineering",
+        "description": "End-to-end with Node.js, GraphQL, REST APIs, and databases (PostgreSQL, MongoDB, DynamoDB) backed by AWS microservices."
+      },
+      {
+        "name": "Tech Leadership",
+        "description": "Leading engineering teams of 10+ — agile sprints, PRDs, RFCs, best practices, and full product lifecycle ownership."
+      },
+      {
+        "name": "System Architecture",
+        "description": "Scalable, modular architectures for white-label platforms, SaaS, and multi-tenant apps optimised for performance."
+      },
+      {
+        "name": "CI/CD & DevOps",
+        "description": "Automated deployment pipelines with Expo EAS, Bitrise, Fastlane, and GitHub Actions for fast, zero-downtime releases."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "subtitle": "{{count}} projects across {{domains}} domains. Filter by domain — projects can appear in multiple categories.",
+    "showing": "Showing {{count}} project{{plural}}{{inFilter}}",
+    "showingPlural": "s",
+    "inFilter": " in {{filter}}",
+    "empty": "No projects in this category yet."
+  },
+  "contact": {
+    "badge": "Open to opportunities",
+    "heading1": "Let's build",
+    "heading2": "something great.",
+    "description": "Whether you need a tech lead to scale your team, a mobile architect, or a senior engineer to ship your product — let's talk.",
+    "footer": "© 2026 Mazhar Syed Asan · Technical Lead · Abu Dhabi, UAE"
+  },
+  "modal": {
+    "keyContributions": "Key Contributions",
+    "appsDelivered": "Apps Delivered",
+    "techStack": "Tech Stack",
+    "visitProject": "Visit Project"
+  },
+  "zam": {
+    "greeting": "Hey! 👋 I'm Maz — ask me anything about my work, background, or availability.",
+    "placeholder": "Ask me anything…",
+    "listeningPlaceholder": "Listening…",
+    "listeningBanner": "Listening… speak now",
+    "voiceNotSupported": "Voice input requires Chrome or Safari.",
+    "micDenied": "Microphone access denied. Allow it in browser settings.",
+    "micError": "Could not capture audio. Try again.",
+    "poweredBy": "Groq · Llama 3.1",
+    "fallback": "keyword fallback — add API key",
+    "liveLabel": "Live",
+    "whatsapp": "Message Maz on WhatsApp",
+    "whatsappDesc": "Opens with your conversation context pre-filled",
+    "whatsappOpen": "Open",
+    "suggestions": [
+      "Where are you based?",
+      "What apps have you shipped?",
+      "What is your core strength?",
+      "What cloud platforms do you use?",
+      "What roles are you open to?",
+      "Have you worked in startups?"
+    ]
+  }
+}

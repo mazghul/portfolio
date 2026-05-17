@@ -1,23 +1,26 @@
 import { MapPin, Mail, Phone } from 'lucide-react';
+import { useTranslation, Trans } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { GlobeSection } from '../components/WorkGlobe';
 
-const STATS = [
-  { to: 10, suffix: '+', label: 'Years Experience' },
-  { to: 20, suffix: '+', label: 'Apps Shipped' },
-  { to: 10, suffix: '+', label: 'Engineers Led' },
-  { to: 4, suffix: '', label: 'Industries' },
+const STAT_KEYS = [
+  { to: 10, suffix: '+', key: 'about.stats.years' },
+  { to: 20, suffix: '+', key: 'about.stats.apps' },
+  { to: 10, suffix: '+', key: 'about.stats.engineers' },
+  { to: 6,  suffix: '',  key: 'about.stats.industries' },
 ];
 
 const SKILLS = {
-  Mobile: ['React Native', 'Expo', 'iOS', 'Android', 'Kotlin', 'EAS'],
+  Mobile:  ['React Native', 'Expo', 'iOS', 'Android', 'Kotlin', 'EAS'],
   Backend: ['Node.js', 'GraphQL', 'REST APIs', 'PostgreSQL', 'MongoDB', 'DynamoDB'],
-  Cloud: ['AWS Lambda', 'AWS Microservices', 'CloudWatch', 'Cognito', 'Firebase'],
-  Tools: ['TypeScript', 'Jest', 'Detox', 'CI/CD', 'GitHub', 'Jira', 'Agile/Scrum'],
+  Cloud:   ['AWS Lambda', 'AWS Microservices', 'CloudWatch', 'Cognito', 'Firebase'],
+  Tools:   ['TypeScript', 'Jest', 'Detox', 'CI/CD', 'GitHub', 'Jira', 'Agile/Scrum'],
 };
 
 export function AboutSection() {
+  const { t } = useTranslation();
+
   return (
     <section
       id="about"
@@ -42,13 +45,13 @@ export function AboutSection() {
             className="cyan-underline font-black uppercase tracking-tight mb-10 md:mb-12"
             style={{ fontSize: 'clamp(2.5rem, 7vw, 6rem)', color: 'var(--text)' }}
           >
-            About Me
+            {t('about.heading')}
           </h2>
         </FadeIn>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Bio card — spans 2 cols, 2 rows */}
+          {/* Bio card */}
           <FadeIn delay={0.1} y={30} className="md:col-span-2 md:row-span-2">
             <div className="glass rounded-3xl p-6 md:p-8 h-full flex flex-col justify-between min-h-[280px]">
               <div>
@@ -56,22 +59,16 @@ export function AboutSection() {
                   className="font-light leading-relaxed mb-6"
                   style={{ fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', color: 'var(--text-muted)' }}
                 >
-                  Results-driven Technical Lead with{' '}
-                  <span style={{ color: 'var(--text)', fontWeight: 600 }}>10+ years</span> of
-                  experience in mobile and full-stack development. Proven expertise in leading
-                  engineering teams, system architecture, and technical strategy across{' '}
-                  <span style={{ color: 'var(--text)', fontWeight: 600 }}>
-                    Healthcare, E-Commerce, Media, and SaaS
-                  </span>{' '}
-                  applications.
+                  <Trans
+                    i18nKey="about.bio1"
+                    components={{ highlight: <span style={{ color: 'var(--text)', fontWeight: 600 }} /> }}
+                  />
                 </p>
                 <p
                   className="font-light leading-relaxed"
                   style={{ fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', color: 'var(--text-muted)' }}
                 >
-                  I specialise in building scalable, production-ready applications — from
-                  architecture decisions to App Store launches — while driving best engineering
-                  practices across teams.
+                  {t('about.bio2')}
                 </p>
               </div>
 
@@ -79,7 +76,7 @@ export function AboutSection() {
                 <div className="flex items-center gap-3">
                   <MapPin size={16} style={{ color: 'var(--accent)' }} />
                   <span className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-                    Abu Dhabi, UAE
+                    {t('about.location')}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -105,8 +102,8 @@ export function AboutSection() {
           </FadeIn>
 
           {/* Stat cards */}
-          {STATS.map((stat, i) => (
-            <FadeIn key={stat.label} delay={0.15 + i * 0.08} y={30}>
+          {STAT_KEYS.map((stat, i) => (
+            <FadeIn key={stat.key} delay={0.15 + i * 0.08} y={30}>
               <div className="glass rounded-3xl p-6 flex flex-col justify-center items-center text-center min-h-[140px]">
                 <span
                   className="font-black leading-none"
@@ -118,7 +115,7 @@ export function AboutSection() {
                   className="mt-2 text-xs uppercase tracking-widest font-medium"
                   style={{ color: 'var(--text-muted)' }}
                 >
-                  {stat.label}
+                  {t(stat.key)}
                 </span>
               </div>
             </FadeIn>
@@ -132,7 +129,7 @@ export function AboutSection() {
               className="font-bold uppercase tracking-widest text-sm mb-5"
               style={{ color: 'var(--accent)' }}
             >
-              Skills &amp; Technologies
+              {t('about.skills')}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {Object.entries(SKILLS).map(([category, skills]) => (
@@ -149,8 +146,8 @@ export function AboutSection() {
                         key={skill}
                         className="px-3 py-1 rounded-full text-xs font-medium"
                         style={{
-                          background: 'rgba(34,211,238,0.07)',
-                          border: '1px solid rgba(34,211,238,0.18)',
+                          background: 'var(--accent-glow)',
+                          border: '1px solid var(--border)',
                           color: 'var(--text)',
                         }}
                       >

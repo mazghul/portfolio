@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "about": "À propos",
+    "experience": "Expérience",
+    "projects": "Projets",
+    "contact": "Contact",
+    "askZam": "Demander à ZAM",
+    "hireMe": "Me recruter"
+  },
+  "hero": {
+    "badge": "Ouvert à de nouvelles opportunités",
+    "role": "Tech Lead · Mobile & Full-Stack",
+    "tagline": "Plus de 10 ans à construire des produits mobiles et full-stack scalables.",
+    "tagline2": "Encadrer les équipes. Livrer vite.",
+    "viewProjects": "Voir les projets",
+    "downloadCV": "Télécharger le CV",
+    "meetZam": "Rencontrer ZAM",
+    "zamDesc": "L'IA personnelle de Maz — posez n'importe quelle question",
+    "stats": {
+      "years": "Ans",
+      "apps": "Apps livrées",
+      "engineers": "Ingénieurs encadrés",
+      "industries": "Secteurs"
+    }
+  },
+  "about": {
+    "heading": "À propos",
+    "bio1": "Tech Lead orienté résultats avec plus de <highlight>10 ans</highlight> d'expérience en développement mobile et full-stack. Expertise avérée dans la direction d'équipes d'ingénierie, l'architecture système et la stratégie technique dans les domaines <highlight>Santé, E-commerce, Médias et SaaS</highlight>.",
+    "bio2": "Je me spécialise dans la création d'applications scalables et prêtes pour la production — des décisions d'architecture jusqu'au lancement sur les app stores — tout en diffusant les meilleures pratiques au sein des équipes.",
+    "location": "Abu Dhabi, Émirats arabes unis",
+    "skills": "Compétences & Technologies",
+    "stats": {
+      "years": "Ans d'expérience",
+      "apps": "Apps livrées",
+      "engineers": "Ingénieurs encadrés",
+      "industries": "Secteurs"
+    }
+  },
+  "ticker": {
+    "mobile": "Mobile",
+    "backend": "Backend",
+    "cloud": "Cloud",
+    "tools": "Outils"
+  },
+  "experience": {
+    "heading": "Expérience"
+  },
+  "services": {
+    "heading": "Services",
+    "cta": "Vous avez un projet en tête ?",
+    "getInTouch": "Prendre contact",
+    "items": [
+      {
+        "name": "Développement mobile",
+        "description": "Applications React Native prêtes pour la production sur iOS & Android — de l'architecture au lancement sur les app stores, avec pipelines CI/CD et mises à jour OTA."
+      },
+      {
+        "name": "Ingénierie full-stack",
+        "description": "Développement de bout en bout avec Node.js, GraphQL, REST APIs et bases de données (PostgreSQL, MongoDB, DynamoDB) appuyés par des microservices AWS."
+      },
+      {
+        "name": "Leadership technique",
+        "description": "Direction d'équipes d'ingénierie de 10+ membres — sprints agiles, PRD, RFC, bonnes pratiques et ownership complet du cycle de vie produit."
+      },
+      {
+        "name": "Architecture système",
+        "description": "Architectures scalables et modulaires pour plateformes white-label, SaaS et applications multi-tenant optimisées pour la performance."
+      },
+      {
+        "name": "CI/CD & DevOps",
+        "description": "Pipelines de déploiement automatisés avec Expo EAS, Bitrise, Fastlane et GitHub Actions pour des releases rapides et sans interruption."
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Projets",
+    "subtitle": "{{count}} projets dans {{domains}} domaines. Filtrer par domaine — un projet peut apparaître dans plusieurs catégories.",
+    "showing": "Affichage de {{count}} projet{{plural}}{{inFilter}}",
+    "showingPlural": "s",
+    "inFilter": " dans {{filter}}",
+    "empty": "Aucun projet dans cette catégorie pour l'instant."
+  },
+  "contact": {
+    "badge": "Ouvert aux opportunités",
+    "heading1": "Construisons",
+    "heading2": "quelque chose de grand.",
+    "description": "Que vous ayez besoin d'un tech lead pour faire évoluer votre équipe, d'un architecte mobile ou d'un ingénieur senior pour livrer votre produit — discutons-en.",
+    "footer": "© 2026 Mazhar Syed Asan · Tech Lead · Abu Dhabi, Émirats arabes unis"
+  },
+  "modal": {
+    "keyContributions": "Contributions clés",
+    "appsDelivered": "Applications livrées",
+    "techStack": "Stack technique",
+    "visitProject": "Voir le projet"
+  },
+  "zam": {
+    "greeting": "Salut ! 👋 Je suis Maz — posez-moi n'importe quelle question sur mon travail, mon parcours ou ma disponibilité.",
+    "placeholder": "Posez-moi n'importe quelle question…",
+    "listeningPlaceholder": "À l'écoute…",
+    "listeningBanner": "À l'écoute… parlez maintenant",
+    "voiceNotSupported": "La saisie vocale nécessite Chrome ou Safari.",
+    "micDenied": "Accès au microphone refusé. Autorisez-le dans les paramètres du navigateur.",
+    "micError": "Impossible de capturer l'audio. Réessayez.",
+    "poweredBy": "Groq · Llama 3.1",
+    "fallback": "Mode hors-ligne — ajoutez une clé API",
+    "liveLabel": "En direct",
+    "whatsapp": "Écrire à Maz sur WhatsApp",
+    "whatsappDesc": "S'ouvre avec le contexte de votre conversation",
+    "whatsappOpen": "Ouvrir",
+    "suggestions": [
+      "Où êtes-vous basé ?",
+      "Quelles applications avez-vous développées ?",
+      "Quelle est votre principale force ?",
+      "Quelles plateformes cloud utilisez-vous ?",
+      "À quels rôles êtes-vous ouvert ?",
+      "Avez-vous travaillé dans des startups ?"
+    ]
+  }
+}

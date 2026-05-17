@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Project } from '../data/projects';
 import { CATEGORY_COLOR } from '../data/projects';
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export function ProjectModal({ project, onClose }: Props) {
+  const { t } = useTranslation();
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -124,7 +126,7 @@ export function ProjectModal({ project, onClose }: Props) {
                       className="text-xs uppercase tracking-widest font-semibold mb-3"
                       style={{ color: 'var(--accent)' }}
                     >
-                      Key Contributions
+                      {t('modal.keyContributions')}
                     </h4>
                     <ul className="flex flex-col gap-2">
                       {project.highlights.map((h, i) => (
@@ -152,7 +154,7 @@ export function ProjectModal({ project, onClose }: Props) {
                       className="text-xs uppercase tracking-widest font-semibold mb-3"
                       style={{ color: 'var(--accent)' }}
                     >
-                      Apps Delivered
+                      {t('modal.appsDelivered')}
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {project.apps.map((app) => (
@@ -205,7 +207,7 @@ export function ProjectModal({ project, onClose }: Props) {
                     className="text-xs uppercase tracking-widest font-semibold mb-3"
                     style={{ color: 'var(--accent)' }}
                   >
-                    Tech Stack
+                      {t('modal.techStack')}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.split(' · ').map((t) => (
@@ -233,7 +235,7 @@ export function ProjectModal({ project, onClose }: Props) {
                     className="btn-cyan inline-flex items-center gap-2 self-start px-6 py-3 text-sm uppercase tracking-widest font-bold"
                     style={{ textDecoration: 'none' }}
                   >
-                    Visit Project
+                    {t('modal.visitProject')}
                     <ArrowUpRight size={16} />
                   </a>
                 )}
