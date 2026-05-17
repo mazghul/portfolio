@@ -22,6 +22,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:4173',
   'https://mazghul.pages.dev',
   'https://maz-portfolio-8bn.pages.dev',
+  'https://mazhar.pages.dev',
 ];
 
 function cors(origin) {
