@@ -9,9 +9,9 @@
   },
   "hero": {
     "badge": "Open to New Opportunities",
-    "role": "Technical Lead · Mobile & Full-Stack",
+    "role": "Head of Engineering · Mobile, Full-Stack & AI",
     "tagline": "10+ years building scalable mobile & full-stack products.",
-    "tagline2": "Leading teams. Shipping fast.",
+    "tagline2": "AI-augmented. Leading teams. Shipping fast.",
     "viewProjects": "View Projects",
     "downloadCV": "Download CV",
     "meetZam": "Meet ZAM",
@@ -25,8 +25,8 @@
   },
   "about": {
     "heading": "About Me",
-    "bio1": "Results-driven Technical Lead with <highlight>10+ years</highlight> of experience in mobile and full-stack development. Proven expertise in leading engineering teams, system architecture, and technical strategy across <highlight>Healthcare, E-Commerce, Media, and SaaS</highlight> applications.",
-    "bio2": "I specialise in building scalable, production-ready applications — from architecture decisions to App Store launches — while driving best engineering practices across teams.",
+    "bio1": "Head of Engineering with <highlight>10+ years</highlight> building products that move the needle. I've grown engineering teams from scratch, delivered <highlight>20% revenue uplifts</highlight>, turned stalled codebases into shipped products in weeks, and launched <highlight>20+ apps</highlight> across Healthcare, FinTech, Fitness, and SaaS — with measurable outcomes at every step.",
+    "bio2": "I own the full engineering function: hiring, roadmap, architecture, culture, and delivery. I use AI as a force multiplier — integrating Groq, OpenAI, and AWS Bedrock into real products — and I believe the best engineering leaders don't just write great code, they build the systems, teams, and culture that ship great products consistently.",
     "location": "Abu Dhabi, UAE",
     "skills": "Skills & Technologies",
     "stats": {
@@ -69,6 +69,10 @@
       {
         "name": "CI/CD & DevOps",
         "description": "Automated deployment pipelines with Expo EAS, Bitrise, Fastlane, and GitHub Actions for fast, zero-downtime releases."
+      },
+      {
+        "name": "AI Integration",
+        "description": "Integrating LLMs (Groq, OpenAI, AWS Bedrock) into real products — chatbots, personalization engines, and AI-augmented workflows — secured via serverless proxies."
       }
     ]
   },
@@ -85,7 +89,7 @@
     "heading1": "Let's build",
     "heading2": "something great.",
     "description": "Whether you need a tech lead to scale your team, a mobile architect, or a senior engineer to ship your product — let's talk.",
-    "footer": "© 2026 Mazhar Syed Asan · Technical Lead · Abu Dhabi, UAE"
+    "footer": "© 2026 Mazhar Syed Asan · Head of Engineering · Abu Dhabi, UAE"
   },
   "modal": {
     "keyContributions": "Key Contributions",
@@ -108,7 +112,7 @@
     "whatsappDesc": "Opens with your conversation context pre-filled",
     "whatsappOpen": "Open",
     "suggestions": [
-      "Where are you based?",
+      "How do you use AI in your work?",
       "What apps have you shipped?",
       "What is your core strength?",
       "What cloud platforms do you use?",

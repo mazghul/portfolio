@@ -1,62 +1,91 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 
 const EXPERIENCES = [
   {
-    role: 'Tech Lead',
+    role: 'Head of Engineering',
     company: 'Fuze Holdings LLC',
     location: 'Dubai, UAE',
     period: 'Jun 2024 — Present',
-    tech: 'React Native · Expo · GraphQL · TypeScript · AWS · Next.js',
+    badge: 'Promoted · Apr 2025',
+    tech: 'React Native · Expo · GraphQL · TypeScript · AWS · Next.js · Adapty · Customer.io',
     highlights: [
-      'Lead mobile team of 10+ engineers, owning system architecture and best practices.',
-      'Spearheaded white-label super apps for the fitness and golf industries with Expo Managed + AWS Microservices.',
+      'Joined as Senior Mobile Engineer → Technical Lead (Nov 2024) → Head of Engineering (Apr 2025) — promoted twice in under a year.',
+      'Own the full engineering function: hiring pipeline, technical roadmap, architecture decisions, sprint cadence, and App Store strategy across 6 live products.',
+      'Built and scaled the engineering team from scratch — defined leveling rubrics, led 20+ interviews, and grew the team to 10+ engineers across mobile, backend, and AI.',
+      'Architected a white-label platform powering 6 fitness and wellness apps from a single Expo + AWS Microservices codebase — reducing per-app launch cost by ~70%.',
+      'Integrated AI personalization engine (Groq/Python) in Moon Mind — "Ritual of the Moment" drives real-time practice recommendations based on emotional state.',
+      'Established engineering culture: RFC process, code review standards, OTA release cadence, and cross-team documentation practices.',
     ],
   },
   {
-    role: 'Freelance Mobile Engineer',
+    role: 'Lead Mobile Engineer',
     company: 'ADS Securities',
     location: 'Remote (via Turing)',
     period: 'Feb 2023 — Jun 2024',
-    tech: 'React Native · Expo · WebSockets · TypeScript · RXJS · Jest',
+    tech: 'React Native · Expo · WebSockets · TypeScript · RXJS · Jest · Cognito · EAS',
     highlights: [
       'Delivered a full Cash Equities MVP from scratch in under 3 months with 95% test coverage.',
       'Integrated REST & WebSocket APIs with effective caching; managed CI/CD via EAS with OTA updates.',
     ],
   },
   {
-    role: 'Freelance Mobile Engineer',
+    role: 'Mobile Engineer',
     company: 'Corsica Ferries',
     location: 'France (Remote via Proxify)',
     period: 'Feb 2024 — Jun 2024',
     tech: 'React Native · Expo · TypeScript · RTK Query · Kotlin · Swift · SALTO SDK',
     highlights: [
-      'Migrated legacy JS app to TypeScript; unblocked team with RTK Query integration.',
-      'Built a native module bridge (Kotlin/Swift) for SALTO Bluetooth SDK, improving app performance by 60%.',
+      'Migrated legacy JS app to TypeScript; unblocked a stalled team with RTK Query integration.',
+      'Built a native module bridge (Kotlin/Swift) for SALTO Bluetooth SDK for keyless cabin access — 60% perf gain.',
     ],
   },
   {
-    role: 'Lead Software Engineer',
+    role: 'Lead Mobile Engineer',
+    company: 'Carde.io',
+    location: 'Abu Dhabi, UAE',
+    period: 'May 2023 — Nov 2023',
+    tech: 'React Native · Expo · TypeScript · GraphQL · Node.js · Stripe · Cognito · EAS · Jest',
+    highlights: [
+      'Architected a white-label TCG event management app — score creation, management, and reporting across multiple branded clients from a single codebase.',
+      'Drove CI/CD with Expo EAS; coordinated with UX, product, and QA from POC to App Store launch.',
+    ],
+  },
+  {
+    role: 'Software Engineer II',
     company: 'Carbon Health Technologies',
     location: 'USA (Remote Contract)',
     period: 'May 2021 — Feb 2023',
-    tech: 'React Native · Node.js · TypeScript · AWS Lambda · DynamoDB · SQLite · Kotlin',
+    badge: 'via Alertive acquisition',
+    tech: 'React Native · Node.js · TypeScript · AWS Lambda · DynamoDB · SQLite · Kotlin · Android · Detox · Jest',
     highlights: [
-      'Enhanced Carbon Health patient & provider RPM apps; integrated IoT devices and rebranded Carbon RPM.',
+      'Joined via Alertive Healthcare (IoT health devices, Node.js APIs, Android app) — acquired by Carbon Health Sep 2021.',
+      'Enhanced patient & provider RPM apps post-acquisition; owned billing module end-to-end.',
       'Implemented CCM codes for Chronic Care Management, increasing revenue by 20%.',
     ],
   },
   {
-    role: 'Senior Software Engineer',
+    role: 'Mobile Consultant · Part-time',
+    company: 'Ventrk',
+    location: 'Bellevue, WA (Remote)',
+    period: 'Sep 2020 — May 2022',
+    tech: 'React Native · TypeScript · Node.js · REST APIs',
+    highlights: [
+      'Part-time consulting engagement — owned mobile development end-to-end for this lean 2-person software startup.',
+    ],
+  },
+  {
+    role: 'Software Engineer → Senior Software Engineer',
     company: 'Vuedata Technologies',
     location: 'Chennai, India',
     period: 'Oct 2016 — May 2021',
-    tech: 'React Native · Android · Node.js · MongoDB · MySQL · Python · Agora',
+    tech: 'React Native · Android (Kotlin/Java) · Node.js · MongoDB · MySQL · Python · PHP · Agora',
     highlights: [
-      'Built Neou Fitness app (React Native) from Figma to production with video conferencing via Agora.',
-      'Owned Tentkotta OTT Android platform — ExoPlayer migration, Paypal/Stripe, multi-platform rollout.',
+      'Built Neou Fitness (React Native) from Figma to production with live video via Agora WebRTC.',
+      'Sole developer for Tentkotta OTT Android platform — ExoPlayer, PayPal/Stripe, Android TV, Fire Stick.',
+      'Led a team of 6 on a Magento e-commerce returns app; built custom Android library deployed to Play Store.',
     ],
   },
 ];
@@ -64,21 +93,58 @@ const EXPERIENCES = [
 function TimelineList() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const [stemHeight, setStemHeight] = useState(0);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const ro = new ResizeObserver(() => {
+      setStemHeight(ref.current?.offsetHeight ?? 0);
+    });
+    ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div ref={ref} className="relative pl-8 md:pl-12">
-      {/* Animated stem line */}
-      <motion.div
-        className="absolute left-0 top-0 bottom-0 w-px origin-top"
-        initial={{ scaleY: 0 }}
-        animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        style={{
-          background:
-            'linear-gradient(to bottom, transparent 0%, var(--accent) 15%, var(--accent) 85%, transparent 100%)',
-          boxShadow: '0 0 8px rgba(34,211,238,0.35)',
-        }}
-      />
+      {/* SVG stem — draws itself via pathLength */}
+      {stemHeight > 0 && (
+        <svg
+          className="absolute left-0 top-0 overflow-visible pointer-events-none"
+          style={{ width: '2px', height: stemHeight }}
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2={stemHeight}
+              gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="transparent" />
+              <stop offset="12%" stopColor="var(--accent)" />
+              <stop offset="88%" stopColor="var(--accent)" />
+              <stop offset="100%" stopColor="transparent" />
+            </linearGradient>
+          </defs>
+          {/* Use <path> not <line> — Safari only supports pathLength on <path> */}
+          <motion.path
+            d={`M1,0 L1,${stemHeight}`}
+            stroke="url(#stemGrad)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            fill="none"
+            initial={{ pathLength: 0 }}
+            animate={isInView ? { pathLength: 1 } : { pathLength: 0 }}
+            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            style={{ filter: 'drop-shadow(0 0 4px rgba(34,211,238,0.5))' }}
+          />
+          {/* Traveling glow dot */}
+          <motion.circle
+            cx="1" r="3.5"
+            fill="var(--accent)"
+            initial={{ cy: 0, opacity: 0 }}
+            animate={isInView ? { cy: [0, stemHeight], opacity: [0, 1, 0] } : {}}
+            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            style={{ filter: 'drop-shadow(0 0 6px var(--accent))' }}
+          />
+        </svg>
+      )}
 
       <div className="flex flex-col gap-7 md:gap-9">
         {EXPERIENCES.map((exp, i) => (
@@ -92,7 +158,7 @@ function TimelineList() {
                 transition={{ delay: 0.5 + i * 0.12, duration: 0.4, ease: 'backOut' }}
                 style={{
                   background: 'var(--accent)',
-                  boxShadow: '0 0 0 4px rgba(34,211,238,0.18), 0 0 12px var(--accent)',
+                  boxShadow: '0 0 0 4px var(--accent-glow), 0 0 12px var(--accent)',
                 }}
               />
 
@@ -100,17 +166,31 @@ function TimelineList() {
               <motion.div
                 className="glass rounded-2xl p-6 md:p-8"
                 whileHover={{
-                  borderColor: 'rgba(34,211,238,0.45)',
-                  boxShadow: '0 0 30px rgba(34,211,238,0.1)',
+                  borderColor: 'var(--border-bright)',
+                  boxShadow: '0 0 30px var(--accent-glow)',
                   y: -2,
                 }}
                 transition={{ duration: 0.2 }}
               >
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
                   <div>
-                    <h3 className="font-bold text-lg md:text-xl" style={{ color: 'var(--text)' }}>
-                      {exp.role}
-                    </h3>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-bold text-lg md:text-xl" style={{ color: 'var(--text)' }}>
+                        {exp.role}
+                      </h3>
+                      {'badge' in exp && exp.badge && (
+                        <span
+                          className="text-[10px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full"
+                          style={{
+                            background: 'rgba(34,211,238,0.12)',
+                            border: '1px solid var(--accent)',
+                            color: 'var(--accent)',
+                          }}
+                        >
+                          {exp.badge}
+                        </span>
+                      )}
+                    </div>
                     <p className="font-medium text-sm mt-0.5" style={{ color: 'var(--accent)' }}>
                       {exp.company}
                       <span className="ml-2 font-light" style={{ color: 'var(--text-muted)' }}>
@@ -121,8 +201,8 @@ function TimelineList() {
                   <span
                     className="text-xs uppercase tracking-widest font-medium px-3 py-1 rounded-full flex-shrink-0 self-start"
                     style={{
-                      background: 'rgba(34,211,238,0.07)',
-                      border: '1px solid rgba(34,211,238,0.18)',
+                      background: 'var(--accent-glow)',
+                      border: '1px solid var(--border)',
                       color: 'var(--accent)',
                     }}
                   >
@@ -176,7 +256,7 @@ export function ExperienceSection() {
           height: '500px',
           bottom: '10%',
           left: '-8%',
-          background: 'radial-gradient(circle, rgba(34,211,238,0.07) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
         }}
       />
 

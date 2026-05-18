@@ -2,25 +2,95 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maz -- Tech Lead</title>
+
+    <!-- ── Theme color (browser chrome + PWA) ────────────────────────── -->
+    <meta name="theme-color" content="#070B0F" />
+
+    <!-- ── Primary SEO ────────────────────────────────────────────────── -->
+    <title>Mazhar Syed Asan — Head of Engineering | Mobile, Full-Stack & AI</title>
+    <meta name="description" content="Mazhar Syed Asan is a Head of Engineering and Technical Lead with 10+ years building mobile and full-stack products. 20+ apps shipped across Healthcare, FinTech, Fitness, and SaaS. Based in Abu Dhabi, UAE." />
+    <meta name="keywords" content="Mazhar Syed Asan, Head of Engineering, Technical Lead, React Native developer, mobile engineer, full stack developer, Abu Dhabi, UAE, iOS, Android, GraphQL, TypeScript, AWS, healthcare app, fintech app, white-label platform" />
+    <meta name="author" content="Mazhar Syed Asan" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mazhar.pages.dev/" />
+
+    <!-- ── Open Graph (LinkedIn, Slack, Facebook previews) ───────────── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mazhar.pages.dev/" />
+    <meta property="og:title" content="Mazhar Syed Asan — Head of Engineering | Mobile, Full-Stack & AI" />
+    <meta property="og:description" content="10+ years building scalable mobile & full-stack products. 20+ apps shipped across Healthcare, FinTech, Fitness, and SaaS. Leading teams of 10+. Abu Dhabi, UAE." />
+    <meta property="og:image" content="https://mazhar.pages.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Mazhar Syed Asan — Portfolio" />
+
+    <!-- ── Twitter / X Card ──────────────────────────────────────────── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://mazhar.pages.dev/" />
+    <meta name="twitter:title" content="Mazhar Syed Asan — Head of Engineering | Mobile, Full-Stack & AI" />
+    <meta name="twitter:description" content="10+ years building scalable mobile & full-stack products. 20+ apps shipped. Leading teams of 10+. Abu Dhabi, UAE." />
+    <meta name="twitter:image" content="https://mazhar.pages.dev/og-image.png" />
+
+    <!-- ── Structured Data (JSON-LD Person) ──────────────────────────── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mazhar Syed Asan",
+      "jobTitle": "Head of Engineering",
+      "description": "Head of Engineering and Technical Lead with 10+ years building mobile and full-stack products across Healthcare, FinTech, Fitness, and SaaS.",
+      "url": "https://mazhar.pages.dev",
+      "image": "https://mazhar.pages.dev/maz-pic.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Abu Dhabi",
+        "addressCountry": "AE"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/mazghul/",
+        "https://github.com/mazghul"
+      ],
+      "knowsAbout": [
+        "React Native", "TypeScript", "Node.js", "GraphQL", "AWS",
+        "Mobile Engineering", "Technical Leadership", "iOS", "Android",
+        "FinTech", "Healthcare", "AI Integration", "System Architecture"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Birla Institute of Technology and Science, Pilani"
+      }
+    }
+    </script>
+
+    <!-- ── Favicons ───────────────────────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- ── Fonts ─────────────────────────────────────────────────────── -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-blocking font load: preload fetches the CSS off the critical path,
-         onload swaps it to a real stylesheet once ready. -->
+    <!-- Trimmed to 3 weights used in the design (was 300;400;500;600;700;900) -->
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap"
       />
     </noscript>
+
+    <!-- ── Preconnect for third-party icon CDN (TechTicker) ──────────── -->
+    <link rel="preconnect" href="https://cdn.simpleicons.org" />
   </head>
   <body>
     <div id="root"></div>

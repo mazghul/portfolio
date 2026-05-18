@@ -2,6 +2,14 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import createGlobe from 'cobe';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import { useTheme, useMode, THEMES } from '../lib/themes';
+
+function hexToRgb01(hex: string): [number, number, number] {
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  return [r, g, b];
+}
 
 export interface CityMarker {
   location: [number, number];
@@ -24,9 +32,9 @@ const MARKERS: CityMarker[] = [
     country: 'UAE',
     flag: '🇦🇪',
     company: 'Home Base',
-    role: 'Technical Lead',
+    role: 'Head of Engineering',
     period: 'Current',
-    detail: 'Based here since 2024. Leading mobile engineering at Fuze Holdings and consulting with regional fintech and media clients across the Emirates.',
+    detail: 'Based here since 2024. Head of Engineering at Fuze Holdings Dubai — building and scaling the team, roadmap, and 6 live white-label products.',
   },
   {
     location: [25.2048, 55.2708],
@@ -145,6 +153,8 @@ const MARKERS: CityMarker[] = [
 interface WorkGlobeProps {
   activeIndex: number | null;
   onMarkerClick: (index: number) => void;
+  accentRgb: [number, number, number];
+  isDark: boolean;
 }
 
 function buildMarkers(active: number | null) {
@@ -164,7 +174,7 @@ function buildMarkers(active: number | null) {
 const THETA = 0.3;        // fixed tilt — keeps globe slightly tilted north
 const INIT_PHI = 1.8;     // starts showing Middle East / UAE visible on front face
 
-export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
+export function WorkGlobe({ activeIndex, onMarkerClick, accentRgb, isDark }: WorkGlobeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const phiRef        = useRef(INIT_PHI);
   const targetPhiRef  = useRef<number | null>(null);
@@ -184,18 +194,18 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
     let width = canvas.offsetWidth || 300;
 
     globeRef.current = createGlobe(canvas, {
-      devicePixelRatio: 2,
+      devicePixelRatio: Math.min(window.devicePixelRatio, 2),
       width:  width * 2,
       height: width * 2,
       phi:   phiRef.current,
       theta: THETA,
-      dark: 1,
-      diffuse: 2.4,
+      dark: isDark ? 1 : 0,
+      diffuse: isDark ? 2.4 : 1.2,
       mapSamples: 20000,
-      mapBrightness: 10,
-      baseColor:   [0.08, 0.13, 0.18],
-      markerColor: [0.13, 0.85, 0.95],
-      glowColor:   [0.13, 0.85, 0.95],
+      mapBrightness: isDark ? 10 : 6,
+      baseColor:   isDark ? [0.08, 0.13, 0.18] as [number,number,number] : [0.78, 0.84, 0.90] as [number,number,number],
+      markerColor: accentRgb,
+      glowColor:   accentRgb,
       markers: markersRef.current,
     });
 
@@ -204,23 +214,25 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
 
       if (!isDraggingRef.current) {
         if (targetPhiRef.current !== null) {
-          // Fly-to: damp toward target
           const diff = targetPhiRef.current - phiRef.current;
           phiRef.current += diff * 0.07;
           if (Math.abs(diff) < 0.001) targetPhiRef.current = null;
         } else if (Date.now() >= pauseUntilRef.current) {
-          // Idle auto-rotate (phi increase = horizontal spin)
           phiRef.current += 0.003;
         }
       }
 
-      globeRef.current.update({
-        phi:    phiRef.current,
-        theta:  THETA,
-        width:  width * 2,
-        height: width * 2,
-        markers: markersRef.current,
-      });
+      try {
+        globeRef.current.update({
+          phi:    phiRef.current,
+          theta:  THETA,
+          width:  width * 2,
+          height: width * 2,
+          markers: markersRef.current,
+        });
+      } catch {
+        // WebGL context may be lost on tab switch / device sleep — skip frame
+      }
       rafRef.current = requestAnimationFrame(animate);
     };
     rafRef.current = requestAnimationFrame(animate);
@@ -229,11 +241,36 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
     const onResize = () => { if (canvas) width = canvas.offsetWidth || width; };
     window.addEventListener('resize', onResize);
 
+    // Pause animation when tab is hidden to save GPU
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafRef.current);
+      } else {
+        rafRef.current = requestAnimationFrame(animate);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // Pause animation when globe is scrolled out of view
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          rafRef.current = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(rafRef.current);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(canvas);
+
     return () => {
       const g = globeRef.current;
       globeRef.current = null;
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
+      observer.disconnect();
       g?.destroy();
     };
   }, []);
@@ -327,6 +364,8 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
         onPointerLeave={onPointerUp}
         onClick={onCanvasClick}
         className="w-full h-full"
+        role="img"
+        aria-label="Interactive globe showing work locations — click a marker to see details"
         style={{
           opacity: 0,
           transition: 'opacity 1s ease',
@@ -336,9 +375,10 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
         }}
       />
       <div
+        aria-hidden="true"
         className="absolute inset-0 rounded-full pointer-events-none"
         style={{
-          boxShadow: '0 0 60px rgba(34,211,238,0.12), inset 0 0 40px rgba(34,211,238,0.06)',
+          boxShadow: '0 0 60px var(--accent-glow), inset 0 0 40px var(--accent-glow)',
         }}
       />
     </div>
@@ -347,6 +387,11 @@ export function WorkGlobe({ activeIndex, onMarkerClick }: WorkGlobeProps) {
 
 export function GlobeSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const { theme } = useTheme();
+  const { mode } = useMode();
+
+  const accentRgb = hexToRgb01(THEMES.find(t => t.id === theme)?.color ?? '#22D3EE');
+  const isDark = mode === 'dark';
 
   const handleSelect = useCallback((i: number) => {
     setActiveIndex((prev) => (prev === i ? null : i));
@@ -389,7 +434,7 @@ export function GlobeSection() {
                   >
                     {country}
                   </span>
-                  <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.06)' }} />
+                  <div className="flex-1 h-px" style={{ background: 'var(--border)' }} />
                 </div>
                 {/* Cities in this country */}
                 <div className="flex flex-col gap-1.5 pl-2">
@@ -403,8 +448,8 @@ export function GlobeSection() {
                         onClick={() => handleSelect(i)}
                         className="w-full text-left rounded-xl px-3 py-2 cursor-pointer"
                         style={{
-                          background: isSelected ? 'rgba(34,211,238,0.09)' : 'rgba(255,255,255,0.02)',
-                          border: `1px solid ${isSelected ? 'rgba(34,211,238,0.45)' : 'rgba(255,255,255,0.05)'}`,
+                          background: isSelected ? 'var(--accent-glow)' : 'var(--surface)',
+                          border: `1px solid ${isSelected ? 'var(--border-bright)' : 'var(--border)'}`,
                           transition: 'all 0.18s ease',
                         }}
                         whileHover={{ scale: 1.01 }}
@@ -425,8 +470,8 @@ export function GlobeSection() {
                           <span
                             className="text-[9px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
                             style={{
-                              background: isSelected ? 'rgba(34,211,238,0.15)' : 'rgba(34,211,238,0.05)',
-                              border: `1px solid ${isSelected ? 'rgba(34,211,238,0.4)' : 'rgba(34,211,238,0.1)'}`,
+                              background: isSelected ? 'var(--accent-glow-strong)' : 'var(--accent-glow)',
+                              border: `1px solid ${isSelected ? 'var(--border-bright)' : 'var(--border)'}`,
                               color: 'var(--accent)',
                             }}
                           >
@@ -457,8 +502,8 @@ export function GlobeSection() {
                   transition={{ duration: 0.2 }}
                   className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold"
                   style={{
-                    background: 'rgba(34,211,238,0.1)',
-                    border: '1px solid rgba(34,211,238,0.35)',
+                    background: 'var(--accent-glow)',
+                    border: '1px solid var(--border-bright)',
                     color: 'var(--accent)',
                     backdropFilter: 'blur(8px)',
                   }}
@@ -470,8 +515,14 @@ export function GlobeSection() {
             </AnimatePresence>
           </div>
 
-          {/* Globe canvas */}
-          <WorkGlobe activeIndex={activeIndex} onMarkerClick={handleSelect} />
+          {/* Globe canvas — key forces remount on theme/mode change so WebGL colours update */}
+          <WorkGlobe
+            key={`${theme}-${mode}`}
+            activeIndex={activeIndex}
+            onMarkerClick={handleSelect}
+            accentRgb={accentRgb}
+            isDark={isDark}
+          />
 
           {/* Hint */}
           <p className="text-center text-[10px] mt-2 tracking-wider uppercase opacity-40"
@@ -490,8 +541,8 @@ export function GlobeSection() {
                 transition={{ duration: 0.22 }}
                 className="mt-3 rounded-2xl p-4"
                 style={{
-                  background: 'rgba(34,211,238,0.05)',
-                  border: '1px solid rgba(34,211,238,0.2)',
+                  background: 'var(--accent-glow)',
+                  border: '1px solid var(--border)',
                 }}
               >
                 <div className="flex items-center gap-2 mb-2">

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -10,18 +10,60 @@ interface Props {
   onClose: () => void;
 }
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
 export function ProjectModal({ project, onClose }: Props) {
   const { t } = useTranslation();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!project) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+
+    previousFocusRef.current = document.activeElement as HTMLElement;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
+
+    // Move focus into modal after animation frame
+    requestAnimationFrame(() => {
+      panelRef.current?.focus();
+    });
+
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      previousFocusRef.current?.focus();
     };
   }, [project, onClose]);
+
+  const titleId = 'modal-title';
 
   return (
     <AnimatePresence>
@@ -36,16 +78,25 @@ export function ProjectModal({ project, onClose }: Props) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
+            aria-hidden="true"
           />
 
-          {/* Panel */}
-          <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-8 pointer-events-none">
+          {/* Dialog container */}
+          <div
+            className="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-8 pointer-events-none"
+            role="presentation"
+          >
             <motion.div
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto pointer-events-auto rounded-3xl"
+              ref={panelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              tabIndex={-1}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto pointer-events-auto rounded-3xl outline-none"
               style={{
-                background: '#0D1117',
-                border: '1px solid rgba(34,211,238,0.2)',
-                boxShadow: '0 0 80px rgba(34,211,238,0.08), 0 32px 64px rgba(0,0,0,0.6)',
+                background: 'var(--bg)',
+                border: '1px solid var(--border)',
+                boxShadow: '0 0 80px var(--accent-glow), 0 32px 64px rgba(0,0,0,0.6)',
               }}
               initial={{ opacity: 0, y: 40, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -56,7 +107,7 @@ export function ProjectModal({ project, onClose }: Props) {
               {/* Header */}
               <div
                 className="sticky top-0 z-10 flex items-start justify-between p-6 md:p-8 pb-0"
-                style={{ background: '#0D1117' }}
+                style={{ background: 'var(--bg)' }}
               >
                 <div className="flex-1 pr-4">
                   <div className="flex flex-wrap gap-1.5 mb-2">
@@ -81,6 +132,7 @@ export function ProjectModal({ project, onClose }: Props) {
                     {project.role}
                   </span>
                   <h2
+                    id={titleId}
                     className="font-black mt-1 leading-tight"
                     style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', color: 'var(--text)' }}
                   >
@@ -89,6 +141,7 @@ export function ProjectModal({ project, onClose }: Props) {
                 </div>
                 <button
                   onClick={onClose}
+                  aria-label="Close modal"
                   className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 mt-1"
                   style={{
                     border: '1px solid var(--border)',
@@ -105,7 +158,7 @@ export function ProjectModal({ project, onClose }: Props) {
                     (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-muted)';
                   }}
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
 
@@ -134,6 +187,7 @@ export function ProjectModal({ project, onClose }: Props) {
                           <span
                             className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ background: 'var(--accent)' }}
+                            aria-hidden="true"
                           />
                           <span
                             className="text-sm font-light leading-relaxed"
@@ -166,30 +220,30 @@ export function ProjectModal({ project, onClose }: Props) {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200"
                             style={{
-                              background: 'rgba(34,211,238,0.07)',
-                              border: '1px solid rgba(34,211,238,0.2)',
+                              background: 'var(--accent-glow)',
+                              border: '1px solid var(--border)',
                               color: 'var(--text)',
                               textDecoration: 'none',
                             }}
                             onMouseEnter={(e) => {
-                              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(34,211,238,0.5)';
+                              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border-bright)';
                               (e.currentTarget as HTMLAnchorElement).style.color = 'var(--accent)';
                             }}
                             onMouseLeave={(e) => {
-                              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'rgba(34,211,238,0.2)';
+                              (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--border)';
                               (e.currentTarget as HTMLAnchorElement).style.color = 'var(--text)';
                             }}
                           >
                             {app.name}
-                            <ExternalLink size={12} />
+                            <ExternalLink size={12} aria-hidden="true" />
                           </a>
                         ) : (
                           <span
                             key={app.name}
                             className="px-4 py-2 rounded-full text-sm font-medium"
                             style={{
-                              background: 'rgba(34,211,238,0.05)',
-                              border: '1px solid rgba(34,211,238,0.12)',
+                              background: 'var(--surface)',
+                              border: '1px solid var(--border)',
                               color: 'var(--text-muted)',
                             }}
                           >
@@ -236,7 +290,7 @@ export function ProjectModal({ project, onClose }: Props) {
                     style={{ textDecoration: 'none' }}
                   >
                     {t('modal.visitProject')}
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </div>
