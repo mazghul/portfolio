@@ -25,6 +25,45 @@ const ALLOWED_ORIGINS = [
   'https://mazhar.pages.dev',
 ];
 
+// ── Rate limiting ────────────────────────────────────────────────────────────
+// Per-isolate in-memory store. Cloudflare may serve many isolates in parallel
+// so this is a "best-effort" first layer, not an absolute guarantee.
+// For hard limits, add a Cloudflare Rate Limiting Rule in the dashboard.
+const MAX_REQUESTS_PER_WINDOW = 20;   // requests
+const RATE_WINDOW_MS          = 60 * 60 * 1000; // 1 hour
+const MAX_BODY_BYTES          = 16 * 1024;       // 16 KB
+const MAX_MESSAGES            = 50;              // conversation depth cap
+const MAX_MESSAGE_CHARS       = 4000;            // per-message character cap
+
+/** ip → { count, resetAt } */
+const rateStore = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const entry = rateStore.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    rateStore.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+
+  if (entry.count >= MAX_REQUESTS_PER_WINDOW) {
+    return true;
+  }
+
+  entry.count++;
+  return false;
+}
+
+// Periodically prune expired entries so the Map doesn't grow unboundedly
+function pruneRateStore() {
+  const now = Date.now();
+  for (const [ip, entry] of rateStore) {
+    if (now > entry.resetAt) rateStore.delete(ip);
+  }
+}
+
+// ── CORS ─────────────────────────────────────────────────────────────────────
 function cors(origin) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
@@ -35,11 +74,12 @@ function cors(origin) {
   };
 }
 
+// ── Handler ──────────────────────────────────────────────────────────────────
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') ?? '';
 
-    // Handle CORS preflight
+    // CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors(origin) });
     }
@@ -48,16 +88,67 @@ export default {
       return new Response('Method not allowed', { status: 405 });
     }
 
-    // Block requests from disallowed origins in production
-    if (env.ENVIRONMENT === 'production' && !ALLOWED_ORIGINS.includes(origin)) {
+    // Origin check — always enforced; ALLOWED_ORIGINS includes localhost for dev
+    if (!ALLOWED_ORIGINS.includes(origin)) {
       return new Response('Forbidden', { status: 403 });
+    }
+
+    // IP rate limiting
+    const clientIP =
+      request.headers.get('CF-Connecting-IP') ??
+      request.headers.get('X-Forwarded-For')?.split(',')[0].trim() ??
+      'unknown';
+
+    pruneRateStore();
+
+    if (isRateLimited(clientIP)) {
+      return new Response('Too Many Requests', {
+        status: 429,
+        headers: {
+          ...cors(origin),
+          'Retry-After': '3600',
+          'X-RateLimit-Limit': String(MAX_REQUESTS_PER_WINDOW),
+        },
+      });
+    }
+
+    // Body size guard — reject oversized payloads before parsing
+    const contentLength = Number(request.headers.get('Content-Length') ?? 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return new Response('Payload Too Large', { status: 413, headers: cors(origin) });
     }
 
     let body;
     try {
-      body = await request.json();
+      const raw = await request.text();
+      if (raw.length > MAX_BODY_BYTES) {
+        return new Response('Payload Too Large', { status: 413, headers: cors(origin) });
+      }
+      body = JSON.parse(raw);
     } catch {
-      return new Response('Invalid JSON', { status: 400 });
+      return new Response('Invalid JSON', { status: 400, headers: cors(origin) });
+    }
+
+    // Request shape validation — must look like a legitimate chat request
+    if (
+      !body ||
+      typeof body !== 'object' ||
+      !Array.isArray(body.messages) ||
+      body.messages.length === 0 ||
+      body.messages.length > MAX_MESSAGES
+    ) {
+      return new Response('Bad Request', { status: 400, headers: cors(origin) });
+    }
+
+    // Validate individual messages
+    for (const msg of body.messages) {
+      if (
+        typeof msg !== 'object' ||
+        typeof msg.content !== 'string' ||
+        msg.content.length > MAX_MESSAGE_CHARS
+      ) {
+        return new Response('Bad Request', { status: 400, headers: cors(origin) });
+      }
     }
 
     // Forward to Groq — API key injected server-side, never visible to browser

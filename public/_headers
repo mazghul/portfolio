@@ -1,0 +1,24 @@
+/*
+  Cloudflare Pages security headers — applied to every response.
+  Update connect-src if you change your AI proxy endpoint.
+*/
+
+/*
+  Content-Security-Policy
+  - script-src 'self'              → only your own bundled JS
+  - style-src 'self' 'unsafe-inline' fonts.googleapis.com → Tailwind inline + Google Fonts CSS
+  - font-src  fonts.gstatic.com   → Google Fonts files
+  - img-src   'self' data: cdn.simpleicons.org → tech ticker icons
+  - connect-src *.workers.dev *.groq.com → AI proxy / direct Groq fallback
+  - frame-ancestors 'none'        → no iframe embedding (clickjacking protection)
+  - object-src 'none'             → no Flash/plugins
+  - base-uri 'self'               → prevent base tag injection
+*/
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.simpleicons.org https://mazhar.pages.dev https://avatars.githubusercontent.com; connect-src 'self' https://*.workers.dev https://api.groq.com https://api.github.com https://github-contributions-api.jogruber.de https://api.web3forms.com https://formspree.io; media-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

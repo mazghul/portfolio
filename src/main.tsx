@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import './i18n';
 import App from './App.tsx';
+import { initTheme } from './lib/themes';
+
+// Apply saved theme before first paint to avoid colour flash
+initTheme();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

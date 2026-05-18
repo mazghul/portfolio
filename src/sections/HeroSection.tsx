@@ -1,8 +1,11 @@
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, Bot, Sparkles, Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { ParticleCanvas } from '../components/ParticleCanvas';
+import { MorphBlob } from '../components/MorphBlob';
 import { openZAM } from '../lib/openZAM';
 
 const CV_URL = '/mazhar-cv.pdf';
@@ -14,48 +17,105 @@ const STAT_KEYS = [
   { to: 6,  suffix: '',  key: 'hero.stats.industries' },
 ];
 
-const NAME_WORDS = ['Mazhar', 'Syed Asan'];
+const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-const wordVariants = {
-  hidden: { y: '110%', opacity: 0 },
-  visible: (i: number) => ({
-    y: '0%',
-    opacity: 1,
-    transition: { delay: 0.1 + i * 0.18, duration: 0.75, ease: 'easeOut' as const },
-  }),
-};
+function useTextScramble(text: string, delayMs: number = 0) {
+  const [display, setDisplay] = useState(() =>
+    text.split('').map((c) => (c === ' ' ? ' ' : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)])).join('')
+  );
+
+  useEffect(() => {
+    let frame = 0;
+    let raf: number;
+    let timeout: ReturnType<typeof setTimeout>;
+    const totalFrames = text.length * 3 + 10;
+
+    const update = () => {
+      const revealUpTo = Math.max(0, Math.floor((frame - 10) / 3));
+      let result = '';
+      for (let i = 0; i < text.length; i++) {
+        if (i < revealUpTo) {
+          result += text[i];
+        } else if (text[i] === ' ') {
+          result += ' ';
+        } else {
+          result += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+      }
+      setDisplay(result);
+      frame++;
+      if (frame <= totalFrames) {
+        raf = requestAnimationFrame(update);
+      } else {
+        setDisplay(text);
+      }
+    };
+
+    timeout = setTimeout(() => { raf = requestAnimationFrame(update); }, delayMs);
+    return () => { clearTimeout(timeout); cancelAnimationFrame(raf); };
+  }, [text, delayMs]);
+
+  return display;
+}
+
+const SESSION_KEY = 'maz_intro_seen';
+
+function getIntroDelay() {
+  if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(SESSION_KEY) === '1') {
+    return 0; // intro already seen — animate immediately
+  }
+  // Intro is visible for 800ms then fades 400ms. Start scramble at the 800ms
+  // mark so text reveals during the exit — hero is fully readable by ~1.4s.
+  return 800;
+}
 
 export function HeroSection() {
   const { t } = useTranslation();
+  const { scrollYProgress } = useScroll();
+  const orb1Y = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const orb2Y = useTransform(scrollYProgress, [0, 1], [0, -140]);
+
+  const introDelay = getIntroDelay();
+  const word1 = useTextScramble('Mazhar', introDelay + 200);
+  const word2 = useTextScramble('Syed Asan', introDelay + 480);
 
   return (
     <section
       id="home"
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-16"
     >
-      {/* Orbs */}
+      {/* Orb 1 — top-left, parallax up */}
       <motion.div
         className="orb"
         animate={{ scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         style={{
+          y: orb1Y,
           width: 'clamp(400px, 55vw, 800px)',
           height: 'clamp(400px, 55vw, 800px)',
           top: '-15%', left: '-15%',
           background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)',
         }}
       />
+
+      {/* Orb 2 replaced by MorphBlob — bottom-right, parallax down */}
       <motion.div
-        className="orb"
-        animate={{ scale: [1, 1.12, 1], opacity: [0.7, 1, 0.7] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+        className="absolute pointer-events-none"
         style={{
+          y: orb2Y,
           width: 'clamp(300px, 45vw, 650px)',
           height: 'clamp(300px, 45vw, 650px)',
           bottom: '-10%', right: '-10%',
-          background: 'radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%)',
         }}
-      />
+      >
+        <MorphBlob
+          style={{ width: '100%', height: '100%' }}
+          color="rgba(99,102,241,0.10)"
+        />
+      </motion.div>
+
+      {/* Particle canvas */}
+      <ParticleCanvas className="absolute inset-0 z-[1] pointer-events-none" style={{ width: '100%', height: '100%' }} />
 
       {/* Grid overlay */}
       <div
@@ -82,25 +142,29 @@ export function HeroSection() {
           {t('hero.badge')}
         </motion.div>
 
-        {/* Name */}
+        {/* Name — scramble reveal */}
         <h1
           className="font-black leading-none tracking-tight"
-          style={{ fontSize: 'clamp(3.2rem, 9vw, 9.5rem)', overflow: 'hidden' }}
+          style={{ fontSize: 'clamp(3.2rem, 9vw, 9.5rem)' }}
         >
-          {NAME_WORDS.map((word, i) => (
-            <span key={word} className="block overflow-hidden">
-              <motion.span
-                className="block"
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={wordVariants}
-                style={{ color: i === 1 ? 'var(--accent)' : 'white' }}
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
+          <motion.span
+            className="block"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            style={{ color: 'var(--text)', fontVariantNumeric: 'tabular-nums' }}
+          >
+            {word1}
+          </motion.span>
+          <motion.span
+            className="block"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            style={{ color: 'var(--accent)', fontVariantNumeric: 'tabular-nums' }}
+          >
+            {word2}
+          </motion.span>
         </h1>
 
         {/* Role */}

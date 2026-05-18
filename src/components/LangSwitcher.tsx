@@ -44,6 +44,7 @@ export function LangSwitcher() {
       {/* Trigger */}
       <button
         type="button"
+        aria-label={`Change language — current: ${current.label}`}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150"
         style={{
           background: open ? 'var(--accent-glow)' : 'transparent',

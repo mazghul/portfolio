@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
+type FadeVariant = 'fade' | 'wipe' | 'slide';
+
 interface FadeInProps {
   children: ReactNode;
   delay?: number;
@@ -9,7 +11,13 @@ interface FadeInProps {
   y?: number;
   className?: string;
   as?: string;
+  variant?: FadeVariant;
 }
+
+const wipeVariants = {
+  hidden: { clipPath: 'inset(100% 0 0 0)', opacity: 1 },
+  visible: { clipPath: 'inset(0% 0 0 0)', opacity: 1 },
+};
 
 export function FadeIn({
   children,
@@ -19,8 +27,24 @@ export function FadeIn({
   y = 30,
   className,
   as = 'div',
+  variant = 'fade',
 }: FadeInProps) {
   const MotionComponent = motion[as as keyof typeof motion] as typeof motion.div;
+
+  if (variant === 'wipe') {
+    return (
+      <MotionComponent
+        className={className}
+        variants={wipeVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '40px', amount: 0 }}
+        transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {children}
+      </MotionComponent>
+    );
+  }
 
   return (
     <MotionComponent

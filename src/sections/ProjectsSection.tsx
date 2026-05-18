@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { FadeIn } from '../components/FadeIn';
@@ -8,15 +8,26 @@ import { HoloCard } from '../components/HoloCard';
 import { PROJECTS, CATEGORIES, CATEGORY_COLOR } from '../data/projects';
 import type { Project, Category } from '../data/projects';
 
+const INITIAL_VISIBLE = 6;
+
 export function ProjectsSection() {
   const { t } = useTranslation();
   const [active, setActive] = useState<Project | null>(null);
   const [filter, setFilter] = useState<Category>('All');
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
   const filtered =
     filter === 'All'
       ? PROJECTS
       : PROJECTS.filter((p) => p.categories.includes(filter as Exclude<Category, 'All'>));
+
+  const visible = filtered.slice(0, visibleCount);
+  const remaining = filtered.length - visibleCount;
+
+  const handleFilterChange = (cat: Category) => {
+    setFilter(cat);
+    setVisibleCount(INITIAL_VISIBLE);
+  };
 
   const primaryColor = (p: Project) => CATEGORY_COLOR[p.categories[0]];
 
@@ -62,7 +73,8 @@ export function ProjectsSection() {
             <div className="flex flex-wrap gap-2 mb-7">
               {CATEGORIES.map((cat) => {
                 const isActive = filter === cat;
-                const color = cat === 'All' ? '#22D3EE' : CATEGORY_COLOR[cat as Exclude<Category, 'All'>];
+                const isAll = cat === 'All';
+                const color = isAll ? null : CATEGORY_COLOR[cat as Exclude<Category, 'All'>];
                 const count =
                   cat === 'All'
                     ? PROJECTS.length
@@ -70,13 +82,17 @@ export function ProjectsSection() {
                 return (
                   <motion.button
                     key={cat}
-                    onClick={() => setFilter(cat)}
+                    onClick={() => handleFilterChange(cat)}
                     className="px-4 py-2 rounded-full text-xs md:text-sm font-medium uppercase tracking-wider cursor-pointer"
                     style={{
-                      background: isActive ? `${color}15` : 'var(--surface)',
-                      border: `1px solid ${isActive ? color : 'var(--border)'}`,
-                      color: isActive ? color : 'var(--text-muted)',
-                      boxShadow: isActive ? `0 0 16px ${color}22` : 'none',
+                      background: isActive
+                        ? (isAll ? 'var(--accent-glow)' : `${color}15`)
+                        : 'var(--surface)',
+                      border: `1px solid ${isActive ? (isAll ? 'var(--accent)' : color) : 'var(--border)'}`,
+                      color: isActive ? (isAll ? 'var(--accent)' : color!) : 'var(--text-muted)',
+                      boxShadow: isActive
+                        ? (isAll ? '0 0 16px var(--accent-glow-strong)' : `0 0 16px ${color}22`)
+                        : 'none',
                       transition: 'all 0.2s ease',
                     }}
                     whileHover={{ scale: 1.04 }}
@@ -108,16 +124,16 @@ export function ProjectsSection() {
           {/* Grid */}
           <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <AnimatePresence mode="popLayout">
-              {filtered.map((project) => {
+              {visible.map((project, idx) => {
                 const color = primaryColor(project);
                 return (
                   <motion.div
                     key={project.id}
                     layout
-                    initial={{ opacity: 0, scale: 0.93, y: 16 }}
+                    initial={{ opacity: 0, scale: 0.93, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.92, y: -8 }}
-                    transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] as [number, number, number, number], delay: idx * 0.05 }}
                   >
                     <HoloCard
                       className="project-card w-full text-left flex flex-col p-6 md:p-7 cursor-pointer"
@@ -205,6 +221,55 @@ export function ProjectsSection() {
             <div className="text-center py-20" style={{ color: 'var(--text-muted)' }}>
               {t('projects.empty')}
             </div>
+          )}
+
+          {/* Show more / collapse */}
+          {filtered.length > INITIAL_VISIBLE && (
+            <motion.div
+              className="flex justify-center mt-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+            >
+              {remaining > 0 ? (
+                <motion.button
+                  type="button"
+                  onClick={() => setVisibleCount((n) => n + 6)}
+                  className="flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold uppercase tracking-widest"
+                  style={{
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--accent)',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}
+                  whileHover={{ scale: 1.04, borderColor: 'var(--border-bright)' }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  <ChevronDown size={15} />
+                  Show {Math.min(remaining, 6)} more
+                  <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>
+                    ({remaining} remaining)
+                  </span>
+                </motion.button>
+              ) : (
+                <motion.button
+                  type="button"
+                  onClick={() => setVisibleCount(INITIAL_VISIBLE)}
+                  className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium uppercase tracking-widest"
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                  }}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  Collapse
+                </motion.button>
+              )}
+            </motion.div>
           )}
         </div>
       </section>
