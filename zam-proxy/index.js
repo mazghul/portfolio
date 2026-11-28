@@ -46,7 +46,7 @@ const INSTANT_NOTIFY_CAP = 10; // per day; the rest go in the daily digest
 export function readLimits(env = {}) {
   const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
   return {
-    ipHourly: num(env.ZAM_IP_HOURLY, 20),
+    ipHourly: num(env.ZAM_IP_HOURLY, 40),
     dailyRequests: num(env.ZAM_DAILY_REQUESTS, 300),
     dailyTokens: num(env.ZAM_DAILY_TOKENS, 400_000),
   };

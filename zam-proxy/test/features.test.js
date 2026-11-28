@@ -227,7 +227,7 @@ test('per-IP limit is durable and answers with a friendly message in the visitor
   assert.equal(res.status, 429);
   const data = await res.json();
   assert.equal(data.reason, 'ip');
-  assert.match(data.message, /Versuch es bitte nach \d\d:\d\d Uhr \(UTC\)/);
+  assert.match(data.message, /Versuch es bitte in \d+ Minuten wieder/);
   assert.ok(Number(res.headers.get('Retry-After')) > 0);
   // A different visitor is not affected
   assert.equal((await worker.fetch(chatReq(ask('hi'), '203.0.113.8'), env, makeCtx())).status, 200);
@@ -242,7 +242,7 @@ test('daily budget stops before the free limits, with real counts and reset time
   const data = await res.json();
   assert.equal(data.reason, 'daily');
   assert.match(data.message, /I've had a busy day: 3 questions so far today/);
-  assert.match(data.message, /try again after 00:00 \(UTC\)/);
+  assert.match(data.message, /try again in \d+ (minutes|hours?)/);
   assert.equal(groqBodies().length, before, 'no model call when over budget');
 });
 
@@ -254,9 +254,10 @@ test('daily token budget also counts', async () => {
 
 test('limit messages exist for all site languages', () => {
   for (const lang of ['en', 'ar', 'de', 'fr', 'ta']) {
-    const m = limitMessage('daily', { count: 42, resetAt: Date.UTC(2026, 0, 2), lang });
-    assert.ok(m.includes('42') && m.includes('00:00'), lang);
+    const m = limitMessage('daily', { count: 42, resetAt: Date.UTC(2026, 0, 2), now: Date.UTC(2026, 0, 1, 21), lang });
+    assert.ok(m.includes('42') && m.includes('3') && !m.includes('UTC'), lang);
   }
+  assert.match(limitMessage('ip', { resetAt: 46 * 60_000, now: 0 }), /try again in 46 minutes/);
 });
 
 // ── Health ───────────────────────────────────────────────────────────────────
