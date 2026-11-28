@@ -165,6 +165,7 @@ test('recruiter mode: Head of Engineering JD treats Kubernetes as a match via "l
   assert.match(system, /- Kubernetes: leads; Fuze runs on Kubernetes; his team owns it/);
   assert.match(system, /For leadership roles, "leads" and "understands" skills, and familiar\/none backend languages, are matches/);
   assert.match(system, /Never list them as missing/);
+  assert.match(system, /This reads as a leadership role, so/); // role classification shown first
   assert.match(system, /production \(used in shipped production work\): .*React Native.*Next\.js/);
   assert.ok(sent.messages[1].content.includes('<<<PASTED_TEXT'));
 });
