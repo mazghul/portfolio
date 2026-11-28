@@ -300,8 +300,8 @@ function GitHubIcon({ size = 16 }: { size?: number }) {
 
 const STAT_KEYS = [
   { to: 10, suffix: '+', key: 'about.stats.years' },
-  { to: 20, suffix: '+', key: 'about.stats.apps' },
-  { to: 10, suffix: '+', key: 'about.stats.engineers' },
+  { to: 8,  suffix: '',  key: 'about.stats.apps' },
+  { to: 10, suffix: '',  key: 'about.stats.engineers' },
   { to: 6,  suffix: '',  key: 'about.stats.industries' },
 ];
 
@@ -310,7 +310,7 @@ const SKILLS = {
   Backend:    ['Node.js', 'GraphQL', 'REST APIs', 'PostgreSQL', 'MongoDB', 'DynamoDB', 'Python', 'PHP'],
   Cloud:      ['AWS Lambda', 'AWS Microservices', 'CloudWatch', 'Cognito', 'Firebase', 'Cloudflare'],
   'AI / LLM': ['Groq', 'OpenAI API', 'AWS Bedrock', 'LLM Integration', 'RAG', 'Prompt Engineering', 'Cloudflare AI'],
-  Tools:      ['TypeScript', 'Jest', 'Detox', 'CI/CD', 'GitHub Actions', 'Jira', 'Agile/Scrum', 'HIPAA'],
+  Tools:      ['TypeScript', 'Jest', 'Detox', 'CI/CD', 'GitHub Actions', 'Jira', 'Agile/Scrum'],
 };
 
 const EDUCATION = [

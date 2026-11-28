@@ -18,8 +18,8 @@
     "zamDesc": "Mazs persönliche KI — frag alles",
     "stats": {
       "years": "Jahre",
-      "apps": "Apps geliefert",
-      "engineers": "Engineers geführt",
+      "apps": "Live-Apps",
+      "engineers": "Teamgröße",
       "industries": "Branchen"
     }
   },
@@ -31,8 +31,8 @@
     "skills": "Fähigkeiten & Technologien",
     "stats": {
       "years": "Jahre Erfahrung",
-      "apps": "Apps geliefert",
-      "engineers": "Engineers geführt",
+      "apps": "Live-Apps",
+      "engineers": "Teamgröße",
       "industries": "Branchen"
     }
   },
