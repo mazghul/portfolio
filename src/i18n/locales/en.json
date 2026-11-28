@@ -9,7 +9,7 @@
   },
   "hero": {
     "badge": "Open to New Opportunities",
-    "role": "Head of Engineering · Mobile, Full-Stack & AI",
+    "role": "Head of Engineering · Mobile, Web & Backend",
     "tagline": "10+ years building scalable mobile & full-stack products.",
     "tagline2": "AI-augmented. Leading teams. Shipping fast.",
     "viewProjects": "View Projects",
@@ -25,8 +25,8 @@
   },
   "about": {
     "heading": "About Me",
-    "bio1": "Head of Engineering with <highlight>10+ years</highlight> building products that move the needle. I've grown engineering teams from scratch, delivered <highlight>20% revenue uplifts</highlight>, turned stalled codebases into shipped products in weeks, and launched <highlight>20+ apps</highlight> across Healthcare, FinTech, Fitness, and SaaS — with measurable outcomes at every step.",
-    "bio2": "I own the full engineering function: hiring, roadmap, architecture, culture, and delivery. I use AI as a force multiplier — integrating Groq, OpenAI, and AWS Bedrock into real products — and I believe the best engineering leaders don't just write great code, they build the systems, teams, and culture that ship great products consistently.",
+    "bio1": "I'm Head of Engineering at Fuze, with <highlight>10+ years</highlight> of building mobile, web and backend products. When I joined, four brands ran on four copied codebases. I proposed one white-label platform and led the build, and it now runs <highlight>eight live apps</highlight>.",
+    "bio2": "I joined Fuze as a Senior Software Engineer in 2024 and became Head of Engineering within ten months. I lead a team of ten, own hiring, reviews, budget and releases, and still do hands-on mobile and web work. Before Fuze I worked with large companies in healthcare, finance, travel and e-commerce, and with startups that needed an app live in weeks.",
     "location": "Abu Dhabi, UAE",
     "skills": "Skills & Technologies",
     "stats": {
@@ -60,7 +60,7 @@
       },
       {
         "name": "Tech Leadership",
-        "description": "Leading engineering teams of 10+ — agile sprints, PRDs, RFCs, best practices, and full product lifecycle ownership."
+        "description": "Leading an engineering team of 10: hiring, performance reviews and release decisions through a change advisory board, while staying hands-on with complex mobile and web work."
       },
       {
         "name": "System Architecture",
@@ -72,7 +72,7 @@
       },
       {
         "name": "AI Integration",
-        "description": "Integrating LLMs (Groq, OpenAI, AWS Bedrock) into real products — chatbots, personalization engines, and AI-augmented workflows — secured via serverless proxies."
+        "description": "Bringing AI into real products, such as an AI coach, personalised recommendations and a creator assistant, using LLM APIs like Llama on Groq, with API keys kept behind serverless proxies."
       }
     ]
   },
