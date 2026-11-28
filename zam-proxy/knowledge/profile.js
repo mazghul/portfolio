@@ -41,12 +41,13 @@ When Maz joined Fuze, four brands ran on four copied codebases. He proposed one 
 export const SECTIONS = [
   {
     id: 'fuze',
-    keywords: ['fuze', 'white-label', 'white label', 'whitelabel', 'platform', 'head of engineering', 'current', 'currently', 'now', 'team', 'lead', 'leadership', 'manage', 'management', 'hiring', 'hire', 'budget', 'release', 'get it done', 'growgirl', 'proshop', 'golf', 'moon mind', 'voxa', 'inone', 'plate', 'creator', 'creators', 'pwa', 'fitness', 'promotion', 'promoted', 'cost', 'costs', 'saving', 'savings', 'social sdk', 'subscribers', 'apps'],
+    keywords: ['fuze', 'white-label', 'white label', 'whitelabel', 'platform', 'head of engineering', 'current', 'currently', 'now', 'team', 'lead', 'leadership', 'manage', 'management', 'hiring', 'hire', 'budget', 'release', 'get it done', 'growgirl', 'proshop', 'golf', 'moon mind', 'voxa', 'inone', 'plate', 'creator', 'creators', 'pwa', 'fitness', 'promotion', 'promoted', 'cost', 'costs', 'saving', 'savings', 'social sdk', 'subscribers', 'apps', 'kubernetes', 'k8s', 'argocd', 'argo', 'gitops', 'devops', 'infrastructure'],
     text: `
 ## Fuze Holdings, Dubai, UAE (June 2024 to present)
 Titles: Senior Software Engineer from June 2024, Tech Lead from November 2024, Head of Engineering from April 2025.
 - Four copied codebases meant every feature was built four times. Maz proposed one white-label React Native platform and led the team that built it. A new brand now takes three to four days of engineering and goes live in about a week, depending on app store review and legal documents.
 - Eight apps are live on it, from fitness brands like Get It Done and GrowGirl to Proshop for golf, with more than 2,000 active paying subscribers. Proshop added video coaching, round tracking and course maps for more than 40,000 courses. Voxa and InOne are being built on the platform, and Plate, a food social app, is close to launch. A small Fuze Social SDK is also part of the platform.
+- Fuze runs on Kubernetes, with ArgoCD for deploys. His team owns it; Maz leads it and owns the decisions around it, but the hands-on cluster work is done by his engineers.
 - Reports to the CEO and sets engineering priorities for a team of 10. Owns hiring, performance reviews, the engineering budget and release decisions, and runs release approval through a change advisory board. Stays hands-on with complex mobile and web work.
 - Hired most of the current engineering team, including the remote contract developers.
 - Replaced several paid third-party services with in-house builds, which cut costs and keeps the team lean (no confirmed savings figure). The team takes on hard deadlines and plans the work to meet them.
