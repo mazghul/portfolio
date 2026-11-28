@@ -102,6 +102,41 @@
     .row img{ display:none; }
   }
 
+  /* ── Archive ── */
+  .archive{ background:#0d0d0f; color:#fff; padding:130px 40px; }
+  .archive .wrap{ max-width:1300px; margin:0 auto; }
+  .archive h2{ font-size:clamp(44px,6.5vw,104px); font-weight:500; letter-spacing:-.05em; line-height:.92; }
+  .archive h2 em{ font-style:normal; color:#6b6b74; }
+  .filters{ margin-top:50px; display:flex; flex-wrap:wrap; gap:10px; }
+  .filters button{ font:inherit; font-size:14px; color:#fff; background:transparent; border:1px solid #3a3a40; border-radius:999px; padding:10px 18px; cursor:pointer; }
+  .filters button:hover{ border-color:#8a8a92; }
+  .filters button[aria-pressed="true"]{ background:#fff; color:#111; border-color:#fff; }
+  .count{ margin-top:18px; font-size:13px; color:#8a8a92; }
+  .cards{ margin-top:34px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; list-style:none; padding:0; }
+  .card{ background:#17171b; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+  .card[hidden]{ display:none; }
+  .card.in{ animation:fade .35s ease; }
+  @keyframes fade{ from{ opacity:0; } to{ opacity:1; } }
+  @media (prefers-reduced-motion:reduce){ .card.in{ animation:none; } }
+  .face{ height:210px; overflow:hidden; position:relative; background:#202026; display:flex; justify-content:center; }
+  .face img{ width:58%; height:auto; align-self:flex-start; margin-top:26px; border-radius:16px; box-shadow:0 20px 40px rgba(0,0,0,.45); }
+  .face.type{ align-items:flex-end; justify-content:flex-start; padding:22px 24px; background:linear-gradient(140deg, color-mix(in srgb, var(--c) 22%, #202026), #1b1b20 70%); }
+  .face.type span{ font-size:clamp(38px,3.6vw,54px); font-weight:500; letter-spacing:-.05em; line-height:.9; color:var(--c); opacity:.55; }
+  .card .body{ padding:24px 24px 26px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card .where{ font-size:13px; color:#8a8a92; }
+  .card h3{ font-size:26px; font-weight:500; letter-spacing:-.03em; line-height:1.05; }
+  .card .role{ font-size:14px; color:#c9c9cf; }
+  .card .desc{ font-size:15px; line-height:1.45; color:#b4b4bb; }
+  .chips, .proves{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .chips{ margin-top:auto; padding-top:6px; }
+  .chips li{ font-size:12px; color:#c9c9cf; background:#232329; border-radius:6px; padding:4px 8px; }
+  .proves li{ font-size:12px; font-weight:600; display:flex; align-items:center; gap:6px; margin-right:6px; }
+  .proves li::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--c); }
+  .t-arch{ --c:#e9f056; } .t-lead{ --c:#f4f2ee; } .t-native{ --c:#ffd400; } .t-sys{ --c:#3ce07c; } .t-ship{ --c:#e4572e; } .t-ai{ --c:#2fbfbf; }
+  @media (max-width:1100px){ .cards{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:900px){ .archive{ padding:84px 20px; } .filters{ margin-top:36px; } }
+  @media (max-width:640px){ .cards{ grid-template-columns:1fr; } .face{ height:190px; } .face img{ width:48%; } }
+
   /* ── Web band ── */
   .web{ background:#0f1012; padding:0 40px 120px; }
   .browser{ max-width:1100px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:0 50px 100px rgba(0,0,0,.5); background:#1c1c20; }
@@ -242,6 +277,7 @@
     <a href="/"><b>© Maz</b></a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#projects">Projects</a></li>
       <li><a href="#zam">Ask ZAM</a></li>
       <li class="hide-sm"><a href="#contact">Contact</a></li>
     </ul>
@@ -455,6 +491,260 @@
     </div>
   </div>
 </section>
+
+<section class="archive" id="projects">
+  <div class="wrap">
+    <div class="eyebrow">THE ARCHIVE</div>
+    <h2>Everything<br><em>I've built.</em></h2>
+    <div class="filters" role="group" aria-label="Filter projects by skill"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="arch" aria-pressed="false">Architecture</button><button type="button" data-f="lead" aria-pressed="false">Leadership</button><button type="button" data-f="native" aria-pressed="false">Native</button><button type="button" data-f="sys" aria-pressed="false">Money &amp; health</button><button type="button" data-f="ship" aria-pressed="false">Delivery</button><button type="button" data-f="ai" aria-pressed="false">AI</button></div>
+    <p class="count" aria-live="polite"><span id="shown">22</span> of 22 projects</p>
+    <ul class="cards">
+      <li class="card" data-skills="arch lead ship ai">
+        <div class="face"><img src="work/getitdone-4.webp" alt="Get It Done app on the Fuze platform" loading="lazy"></div>
+        <div class="body">
+          <div class="where">Fuze · Fitness</div>
+          <h3>Fuze white-label platform</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="desc">One React Native platform replaced four copied codebases. Eight apps are live on it, from Get It Done and GrowGirl to Proshop.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>GraphQL</li><li>AWS</li><li>Adapty</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-lead">Leadership</li><li class="t-ship">Delivery</li><li class="t-ai">AI</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch ship">
+        <div class="face"><img src="work/proshop-3.webp" alt="Proshop golf coaching app" loading="lazy"></div>
+        <div class="body">
+          <div class="where">Fuze · Golf</div>
+          <h3>Proshop</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="desc">Golf on the same platform: video coaching, round tracking and course maps for more than 40,000 courses.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>GraphQL</li><li>EAS</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-ship">Delivery</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="ai arch">
+        <div class="face type t-ai" aria-hidden="true"><span>Wellness</span></div>
+        <div class="body">
+          <div class="where">Fuze · Wellness</div>
+          <h3>Moon Mind</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="desc">A wellness app for daily rituals and breathwork, with personalised practice recommendations.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>AWS</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-ai">AI</li><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch">
+        <div class="face type t-arch" aria-hidden="true"><span>Platform</span></div>
+        <div class="body">
+          <div class="where">Fuze · Platform</div>
+          <h3>Fuze Social SDK</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="desc">Feeds, follows, comments and community groups as one module any Fuze app can plug in.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>TypeScript</li><li>GraphQL</li><li>Node.js</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch ai">
+        <div class="face type t-arch" aria-hidden="true"><span>Creators</span></div>
+        <div class="body">
+          <div class="where">Fuze · Creators · in progress</div>
+          <h3>Creator web platform</h3>
+          <p class="role">Head of Engineering</p>
+          <p class="desc">A creator sets up their own site and installable web app in a day or two, with no app store and no help from us.</p>
+          <ul class="chips" aria-label="Tech"><li>Next.js</li><li>React</li><li>PWA</li><li>Turborepo</li><li>Storybook</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-ai">AI</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="sys ship">
+        <div class="face"><img src="work/adss-1.webp" alt="ADSS trading app" loading="lazy"></div>
+        <div class="body">
+          <div class="where">ADSS · Fintech · via Turing</div>
+          <h3>ADSS Cash Equities</h3>
+          <p class="role">Lead Mobile Engineer</p>
+          <p class="desc">A new trading product inside the live ADSS app. MVP in under three months, live prices, 95% test coverage.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>WebSockets</li><li>RxJS</li><li>Jest</li><li>Cognito</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-sys">Money &amp; health</li><li class="t-ship">Delivery</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native ship">
+        <div class="face"><img src="work/corsica-2.webp" alt="Corsica Ferries app" loading="lazy"></div>
+        <div class="body">
+          <div class="where">Corsica Ferries · Travel · via Proxify</div>
+          <h3>Corsica Ferries</h3>
+          <p class="role">Lead Mobile Engineer</p>
+          <p class="desc">Rewrote a blocked app in TypeScript. Passengers unlock cabin doors over Bluetooth. Load times 60% faster.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>TypeScript</li><li>Kotlin</li><li>Swift</li><li>SALTO SDK</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-ship">Delivery</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native sys arch">
+        <div class="face type t-native" aria-hidden="true"><span>Healthcare</span></div>
+        <div class="body">
+          <div class="where">Alertive → Carbon Health · Healthcare</div>
+          <h3>Remote patient monitoring</h3>
+          <p class="role">Software Engineer II</p>
+          <p class="desc">Android patient app for six makers' Bluetooth devices, nine serverless services, and billing rebuilt for the 2021 Medicare rules.</p>
+          <ul class="chips" aria-label="Tech"><li>Kotlin</li><li>Bluetooth LE</li><li>TypeScript</li><li>AWS Lambda</li><li>Terraform</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-sys">Money &amp; health</li><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native ship">
+        <div class="face type t-native" aria-hidden="true"><span>Healthcare</span></div>
+        <div class="body">
+          <div class="where">Alertive · Healthcare</div>
+          <h3>Fever tracker</h3>
+          <p class="role">Software Engineer II</p>
+          <p class="desc">A COVID-era app that pairs with iHealth Bluetooth thermometers.</p>
+          <ul class="chips" aria-label="Tech"><li>Kotlin</li><li>Android</li><li>Bluetooth LE</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-ship">Delivery</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="ship sys">
+        <div class="face type t-ship" aria-hidden="true"><span>Healthcare</span></div>
+        <div class="body">
+          <div class="where">HealAZ · Healthcare · direct contract</div>
+          <h3>HealAZ</h3>
+          <p class="role">Sole developer</p>
+          <p class="desc">Design files to first TestFlight in two months: medication tracking, Apple Health and Health Connect.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>AppSync GraphQL</li><li>Cognito</li><li>Terraform</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-ship">Delivery</li><li class="t-sys">Money &amp; health</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native">
+        <div class="face type t-native" aria-hidden="true"><span>Physical therapy</span></div>
+        <div class="body">
+          <div class="where">Physical therapy · via Ventrk</div>
+          <h3>TheraCentric</h3>
+          <p class="role">Freelance</p>
+          <p class="desc">The Kotlin workout engine behind guided exercise sessions, published as a private Android package.</p>
+          <ul class="chips" aria-label="Tech"><li>Kotlin</li><li>Android</li><li>React Native</li><li>Detox</li><li>Bitrise</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native sys">
+        <div class="face"><img src="work/grover-2.webp" alt="Grover rental app" loading="lazy"></div>
+        <div class="body">
+          <div class="where">Grover · E-commerce</div>
+          <h3>Grover</h3>
+          <p class="role">Freelance</p>
+          <p class="desc">Native Apple Pay and Google Pay replaced the web checkout on Europe's largest tech rental platform.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Swift</li><li>Kotlin</li><li>Apple Pay</li><li>Google Pay</li><li>ixopay</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-sys">Money &amp; health</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="ai sys ship">
+        <div class="face type t-ai" aria-hidden="true"><span>B2B SaaS</span></div>
+        <div class="body">
+          <div class="where">Lemontaps · B2B SaaS</div>
+          <h3>Lemontaps</h3>
+          <p class="role">Freelance</p>
+          <p class="desc">The app sales teams use at trade shows: card and badge scanning, offline sync, AI contact enrichment, Salesforce export.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Auth0</li><li>Salesforce</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-ai">AI</li><li class="t-sys">Money &amp; health</li><li class="t-ship">Delivery</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="ship lead">
+        <div class="face type t-ship" aria-hidden="true"><span>Social</span></div>
+        <div class="body">
+          <div class="where">BlackBook · Social</div>
+          <h3>BlackBook</h3>
+          <p class="role">Freelance</p>
+          <p class="desc">Took over a broken codebase mid-migration and had the app live within three months.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>EAS</li><li>Firebase</li><li>Algolia</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-ship">Delivery</li><li class="t-lead">Leadership</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch lead">
+        <div class="face type t-arch" aria-hidden="true"><span>Gaming</span></div>
+        <div class="body">
+          <div class="where">Carde.io · Gaming</div>
+          <h3>Carde.io</h3>
+          <p class="role">Tech lead</p>
+          <p class="desc">A white-label tournament app released as Kryptik and MetaZoo from one codebase, with Stripe ticket sales.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Stripe</li><li>LaunchDarkly</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-lead">Leadership</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native arch">
+        <div class="face"><img src="work/tentkotta-1.webp" alt="Tentkotta streaming app" loading="lazy"></div>
+        <div class="body">
+          <div class="where">Vuedata · Streaming</div>
+          <h3>Tentkotta</h3>
+          <p class="role">Sole Android developer</p>
+          <p class="desc">Streaming on phones, Android TV, Fire Stick, Kindle and Lyca set-top boxes, plus the Node.js APIs behind it.</p>
+          <ul class="chips" aria-label="Tech"><li>Kotlin</li><li>Java</li><li>Android TV</li><li>ExoPlayer</li><li>Node.js</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="native">
+        <div class="face type t-native" aria-hidden="true"><span>Fitness</span></div>
+        <div class="body">
+          <div class="where">Vuedata · Fitness</div>
+          <h3>NEOU Fitness</h3>
+          <p class="role">Developer</p>
+          <p class="desc">Added live video classes to the app using Agora.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Agora</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="sys arch">
+        <div class="face type t-sys" aria-hidden="true"><span>B2B marketplace</span></div>
+        <div class="body">
+          <div class="where">Vuedata · B2B marketplace</div>
+          <h3>Ingredients Online</h3>
+          <p class="role">Lead developer</p>
+          <p class="desc">Warehouse-level stock, tiered pricing, and Salesforce and HubSpot for buyer leads.</p>
+          <ul class="chips" aria-label="Tech"><li>Vue Storefront</li><li>Magento 2</li><li>Node.js</li><li>Salesforce</li><li>HubSpot</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-sys">Money &amp; health</li><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch">
+        <div class="face type t-arch" aria-hidden="true"><span>E-commerce</span></div>
+        <div class="body">
+          <div class="where">Vuedata · E-commerce</div>
+          <h3>Relief Factor store</h3>
+          <p class="role">Developer</p>
+          <p class="desc">Moved the store to Magento 2 with a headless Vue Storefront front end.</p>
+          <ul class="chips" aria-label="Tech"><li>Vue Storefront</li><li>Magento 2</li><li>PHP</li><li>MySQL</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="lead native">
+        <div class="face type t-lead" aria-hidden="true"><span>E-commerce</span></div>
+        <div class="body">
+          <div class="where">Vuedata · E-commerce</div>
+          <h3>Relief Factor returns app</h3>
+          <p class="role">Team lead, team of six</p>
+          <p class="desc">A React Native returns app with a custom Android library inside, shipped to the Play Store.</p>
+          <ul class="chips" aria-label="Tech"><li>React Native</li><li>Kotlin</li><li>Android</li><li>Bitrise</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-lead">Leadership</li><li class="t-native">Native</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="arch sys">
+        <div class="face type t-arch" aria-hidden="true"><span>B2B e-commerce</span></div>
+        <div class="body">
+          <div class="where">Vuedata · B2B e-commerce</div>
+          <h3>Diamond Foundry</h3>
+          <p class="role">Developer</p>
+          <p class="desc">A B2B ordering portal with ShipStation shipping and a Magento integration service.</p>
+          <ul class="chips" aria-label="Tech"><li>Laravel</li><li>Next.js</li><li>Shopify</li><li>Docker</li><li>RabbitMQ</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-sys">Money &amp; health</li></ul>
+        </div>
+      </li>
+      <li class="card" data-skills="ai">
+        <div class="face type t-ai" aria-hidden="true"><span>Personal</span></div>
+        <div class="body">
+          <div class="where">Personal project</div>
+          <h3>This site and ZAM</h3>
+          <p class="role">Designer and developer</p>
+          <p class="desc">ZAM is MAZ backwards: an AI version of me that answers by voice or text in five languages.</p>
+          <ul class="chips" aria-label="Tech"><li>Llama 3.3</li><li>Groq</li><li>Cloudflare Workers</li><li>Web Speech API</li></ul>
+          <ul class="proves" aria-label="Skills it proves"><li class="t-ai">AI</li></ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<script src="filter.js" defer></script>
 
 <section class="stack">
   <div class="wrap">
