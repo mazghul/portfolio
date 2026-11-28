@@ -336,3 +336,18 @@ test('prompt: the skills inventory shows plain words, never raw level ids', () =
   assert.match(system, /Skills my team runs \(such as Kubernetes\) are never my own hands-on or production experience/);
   assert.match(system, /always write Mazhar as one word/);
 });
+
+// ── Chat transcript fixes (Nov 2026) ─────────────────────────────────────────
+test('prompt: "is maz any good" brings in recommendations and the confidence rule', () => {
+  const { prompt, route } = buildPrompt({ messages: [{ role: 'user', content: 'i meant is maz any good' }] });
+  assert.ok(route.about.some((a) => a.id === 'recommendations'));
+  assert.match(prompt, /are about my work, never about this chat/);
+  assert.match(prompt, /never "Maz has\.\.\."/);
+  assert.match(prompt, /Never claim to be the human Maz/);
+});
+
+test('prompt: only named live apps, and disclaimers only when asked', () => {
+  const { prompt } = buildPrompt({ messages: [{ role: 'user', content: 'What apps have you shipped?' }] });
+  assert.match(prompt, /Voxa, InOne and Plate are not live yet/);
+  assert.match(prompt, /Don't add disclaimers or the email to other answers/);
+});

@@ -86,7 +86,7 @@ export const ABOUT = [
   },
   {
     id: 'recommendations',
-    keywords: ['recommendation', 'recommendations', 'reference', 'references', 'endorsement', 'testimonial', 'colleagues say', 'manager say', 'khaleel', 'cassio', 'wael'],
+    keywords: ['recommendation', 'recommendations', 'reference', 'references', 'endorsement', 'testimonial', 'colleagues say', 'manager say', 'khaleel', 'cassio', 'wael', 'any good', 'is he good', 'are you good', 'good engineer', 'good leader', 'hire you', 'hire him', 'why should', 'stand out', 'what makes you', 'best at', 'worth hiring'],
     text: 'He has 13 LinkedIn recommendations, all quoted on his website. Khaleel Mughal (VP Engineering, his manager at Fuze) wrote: "He\'s the kind of person you want in the room when things get complex: calm under pressure, sharp with data, and always thinking about long-term impact." Wael Naamah (engineer on his Fuze team, 2026) wrote that he "consistently demonstrated strong leadership, ownership, and technical expertise". Cassio Pereira (reported to him at Carde.io) wrote that his leadership "was integral to our success". Formal references: ask Maz.',
   },
   {
