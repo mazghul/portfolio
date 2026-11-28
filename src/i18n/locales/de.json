@@ -9,7 +9,7 @@
   },
   "hero": {
     "badge": "Offen für neue Möglichkeiten",
-    "role": "Head of Engineering · Mobile, Full-Stack & KI",
+    "role": "Head of Engineering · Mobile, Web & Backend",
     "tagline": "Über 10 Jahre Erfahrung im Aufbau skalierbarer Mobile- und Full-Stack-Produkte.",
     "tagline2": "Teams führen. Schnell liefern.",
     "viewProjects": "Projekte ansehen",
@@ -25,8 +25,8 @@
   },
   "about": {
     "heading": "Über mich",
-    "bio1": "Ergebnisorientierter Tech Lead mit über <highlight>10 Jahren</highlight> Erfahrung in der Mobile- und Full-Stack-Entwicklung. Nachgewiesene Expertise in der Leitung von Engineering-Teams, Systemarchitektur und technischer Strategie in den Bereichen <highlight>Healthcare, E-Commerce, Medien und SaaS</highlight>.",
-    "bio2": "Ich spezialisiere mich auf den Aufbau skalierbarer, produktionsreifer Anwendungen — von Architekturentscheidungen bis zum App-Store-Launch — und fördere gleichzeitig Best Practices in Teams.",
+    "bio1": "Ich bin Head of Engineering bei Fuze und baue seit über <highlight>10 Jahren</highlight> Mobile-, Web- und Backend-Produkte. Als ich anfing, liefen vier Marken auf vier kopierten Codebasen. Ich habe eine gemeinsame White-Label-Plattform vorgeschlagen und ihren Aufbau geleitet; heute laufen darauf <highlight>acht Live-Apps</highlight>.",
+    "bio2": "Ich kam 2024 als Senior Software Engineer zu Fuze und wurde innerhalb von zehn Monaten Head of Engineering. Ich leite ein Team von zehn Personen, verantworte Recruiting, Mitarbeitergespräche, Budget und Releases und arbeite weiterhin selbst an Mobile- und Web-Themen. Vor Fuze habe ich mit großen Unternehmen aus Gesundheitswesen, Finanzen, Reisen und E-Commerce gearbeitet und mit Startups, die ihre App in wenigen Wochen live bringen mussten.",
     "location": "Abu Dhabi, VAE",
     "skills": "Fähigkeiten & Technologien",
     "stats": {
@@ -60,7 +60,7 @@
       },
       {
         "name": "Tech Leadership",
-        "description": "Leitung von Engineering-Teams mit 10+ Mitgliedern — agile Sprints, PRDs, RFCs, Best Practices und vollständige Ownership des Produktlebenszyklus."
+        "description": "Leitung eines Engineering-Teams von 10 Personen: Recruiting, Mitarbeitergespräche und Release-Entscheidungen über ein Change Advisory Board, bei eigener Mitarbeit an komplexen Mobile- und Web-Aufgaben."
       },
       {
         "name": "Systemarchitektur",
@@ -85,7 +85,7 @@
     "heading1": "Lass uns",
     "heading2": "etwas Großes bauen.",
     "description": "Ob Sie einen Tech Lead zur Skalierung Ihres Teams, einen Mobile-Architekten oder einen Senior Engineer für Ihr Produkt benötigen — lassen Sie uns sprechen.",
-    "footer": "© 2026 Mazhar Syed Asan · Tech Lead · Abu Dhabi, VAE"
+    "footer": "© 2026 Mazhar Syed Asan · Head of Engineering · Abu Dhabi, VAE"
   },
   "modal": {
     "keyContributions": "Wichtige Beiträge",
