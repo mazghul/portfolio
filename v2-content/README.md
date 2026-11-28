@@ -10,7 +10,7 @@ The resume (`resume.html` and `NOTES.md` in the resume repo) is the source of tr
 |---|---|
 | `profile.ts` | The single facts file: name, headline, contact links, jobs with exact titles and dates, freelance projects (undated), side projects, education, skills, and the list of numbers the site is allowed to use. Typed, and the site and ZAM should both read from it. |
 | `projects.ts` | Short entries for freelance work, earlier Vuedata client projects and Lab projects, each with a one or two sentence description, tags and an image slot. |
-| `testimonials.ts` | The twelve LinkedIn recommendations, copied unchanged from `src/data/testimonials.ts`. |
+| `testimonials.ts` | The thirteen LinkedIn recommendations, copied unchanged from `src/data/testimonials.ts`. |
 | `case-studies/fuze-white-label-platform.mdx` | Launch case study: four codebases into one platform. |
 | `case-studies/carbon-health-remote-monitoring.mdx` | Launch case study: remote patient monitoring and the billing rebuild. |
 | `case-studies/corsica-ferries-rewrite.mdx` | Launch case study: rewriting the stuck Corsica Ferries app. |

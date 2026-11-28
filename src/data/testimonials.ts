@@ -9,6 +9,14 @@ export interface Testimonial {
 
 export const TESTIMONIALS: Testimonial[] = [
   {
+    name: 'Wael Naamah',
+    title: 'Senior Software Engineer · MOHRE',
+    relationship: 'Worked on the same team',
+    date: 'May 2026',
+    linkedin: 'https://www.linkedin.com/in/wael-naamah-4a8816192',
+    quote: `I had the pleasure of working with Mazhar at Fuze, where he consistently demonstrated strong leadership, ownership, and technical expertise. He has the ability to guide teams effectively, support team members, and maintain a positive and collaborative work environment. Mazhar is dependable, proactive, and always focused on delivering high-quality results. I would confidently recommend him for any team.`,
+  },
+  {
     name: 'Khaleel Mughal',
     title: 'VP Engineering · Fuze Holdings',
     relationship: 'Managed Mazhar directly',
