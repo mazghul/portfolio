@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'magnolia',
     num: '08',
-    name: 'HealAZ (fka Magnolia Point)',
+    name: 'HealAZ (formerly Magnolia Point and Self Health America)',
     role: 'Sole Developer · Freelance · USA (remote)',
     categories: ['Healthcare'],
     tech: 'React Native · Expo · GraphQL · Node.js · TypeScript · AWS Cognito · Sentry · Redux Toolkit · Jest',
