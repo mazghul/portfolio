@@ -71,8 +71,8 @@ export const ABOUT = [
   },
   {
     id: 'education-detail',
-    keywords: ['degree', 'education', 'university', 'college', 'study', 'studied', 'engineering degree', 'instrumentation', 'electronics', 'bits', 'pilani', 'iot', 'national engineering college'],
-    text: 'Bachelor of Engineering in Electronics and Instrumentation from National Engineering College (Anna University), 2012 to 2016. PG Program in IoT from BITS Pilani WILP (2018 to 2019), covering embedded systems, ARM Cortex, Raspberry Pi, Arduino and cloud. Started in IoT and instrumentation before building apps pulled him into software.',
+    keywords: ['degree', 'education', 'university', 'college', 'study', 'studied', 'engineering degree', 'instrumentation', 'electronics', 'communication', 'bits', 'pilani', 'iot', 'national engineering college'],
+    text: 'Bachelor of Engineering in electronics from National Engineering College (Anna University), 2012 to 2016 (exact branch not confirmed). PG Program in IoT from BITS Pilani WILP (2018 to 2019), covering embedded systems, ARM Cortex, Raspberry Pi, Arduino and cloud. Started in IoT and instrumentation before building apps pulled him into software.',
     needsConfirmation: true,
   },
   {
@@ -96,7 +96,7 @@ export const ABOUT = [
   {
     id: 'early-projects',
     keywords: ['telematics', 'telematic', 'arduino', 'scraping', 'scraper', 'selenium', 'intesy', 'early projects', 'college project'],
-    text: 'Early personal projects from his older notes: an automotive telematics system (Android, Arduino, Firebase, Bluetooth sensors, 2015 to 2016), a Python and Selenium news scraper run as a Flask API on a schedule (2018 to 2019), and the website for Intesy, his college symposium (2016).',
+    text: 'Early personal projects from his older notes: a vehicle telematics system as his final-year project (Android, Arduino, Firebase, Bluetooth sensors, 2015 to 2016), a Python and Selenium news scraper run as a Flask API on a schedule (2018 to 2019), and the website for Intesy, his college symposium (2016).',
     needsConfirmation: true,
   },
   {
