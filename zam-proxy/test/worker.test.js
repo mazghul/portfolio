@@ -176,7 +176,7 @@ test('long pasted job description gets a bigger answer budget and is fenced', as
   const res = await worker.fetch(req({ messages: [{ role: 'user', content: jd }] }), env);
   await res.text();
   const sent = upstreamCalls[0].body;
-  assert.equal(sent.max_tokens, 1400);
+  assert.equal(sent.max_tokens, 2200);
   assert.ok(sent.messages[1].content.includes('<<<PASTED_TEXT'));
 });
 

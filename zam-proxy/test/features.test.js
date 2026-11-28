@@ -113,9 +113,9 @@ test('skills: every entry has a valid level; none entries are confirmed', () => 
 
 test('routing: a skill question includes that skill with its level', () => {
   const p = (q) => buildPrompt({ messages: [{ role: 'user', content: q }] }).prompt;
-  assert.match(p('Have you worked with Shopify?'), /- Shopify: worked; Diamond Foundry/);
-  assert.match(p('Do you know Java Spring?'), /- Java Spring: familiar; used early in his career, not deeply/);
-  assert.match(p('Do you use Kubernetes?'), /- Kubernetes: leads; Fuze runs on Kubernetes/);
+  assert.match(p('Have you worked with Shopify?'), /- Shopify: used on real projects, not a core skill; Diamond Foundry/);
+  assert.match(p('Do you know Java Spring?'), /- Java Spring: only small projects, not recent; used early in his career, not deeply/);
+  assert.match(p('Do you use Kubernetes?'), /- Kubernetes: my team runs it in production; I own the decisions; NOT my own hands-on work; Fuze runs on Kubernetes/);
   assert.match(p('Do you use Kubernetes?'), /adjacent hands-on: Docker/);
 });
 
@@ -154,20 +154,20 @@ Requirements:
 Nice to have: Kafka, Go.
 We offer equity, a learning budget and a hybrid setup in Dubai. Our interview process has three stages.`;
 
-test('recruiter mode: Head of Engineering JD treats Kubernetes as a match via "leads", not a gap', async () => {
+test('recruiter mode: Head of Engineering JD treats team-run Kubernetes as a match, not a gap', async () => {
   const env = makeEnv();
   const res = await worker.fetch(chatReq(ask(HEAD_OF_ENG_JD)), env, makeCtx());
   await res.text();
   const sent = groqBodies()[0];
   const system = sent.messages[0].content;
-  assert.equal(sent.max_tokens, 1400);
+  assert.equal(sent.max_tokens, 2200);
   assert.equal(sent.reasoning_effort, 'medium');
-  assert.match(system, /leads \(his team runs it in production under him/); // inventory, grouped by level
-  assert.match(system, /- Kubernetes: leads; Fuze runs on Kubernetes; his team owns it/);
-  assert.match(system, /For leadership roles, "leads" and "understands" skills, and familiar\/none backend languages, are matches/);
-  assert.match(system, /Never list them as missing/);
-  assert.match(system, /This reads as a leadership role, so/); // role classification shown first
-  assert.match(system, /production \(used in shipped production work\): .*React Native.*Next\.js/);
+  assert.match(system, /- Kubernetes: my team runs it in production; I own the decisions; NOT my own hands-on work; Fuze runs on Kubernetes; his team owns it/);
+  assert.match(system, /For leadership roles, team-run skills and lightly known languages are matches I can lead/);
+  assert.match(system, /never announce it/); // role type decided silently
+  assert.match(system, /never suggest interview questions/);
+  assert.doesNotMatch(system, /interview questions that test/);
+  assert.match(system, /hands-on in shipped production work: .*React Native.*Next\.js/);
   assert.ok(sent.messages[1].content.includes('<<<PASTED_TEXT'));
 });
 
@@ -228,7 +228,7 @@ test('per-IP limit is durable and answers with a friendly message in the visitor
   assert.equal(res.status, 429);
   const data = await res.json();
   assert.equal(data.reason, 'ip');
-  assert.match(data.message, /Versuch es bitte nach \d\d:\d\d Uhr \(UTC\)/);
+  assert.match(data.message, /Versuch es bitte in \d+ Minuten wieder/);
   assert.ok(Number(res.headers.get('Retry-After')) > 0);
   // A different visitor is not affected
   assert.equal((await worker.fetch(chatReq(ask('hi'), '203.0.113.8'), env, makeCtx())).status, 200);
@@ -243,7 +243,7 @@ test('daily budget stops before the free limits, with real counts and reset time
   const data = await res.json();
   assert.equal(data.reason, 'daily');
   assert.match(data.message, /I've had a busy day: 3 questions so far today/);
-  assert.match(data.message, /try again after 00:00 \(UTC\)/);
+  assert.match(data.message, /try again in \d+ (minutes|hours?)/);
   assert.equal(groqBodies().length, before, 'no model call when over budget');
 });
 
@@ -255,9 +255,10 @@ test('daily token budget also counts', async () => {
 
 test('limit messages exist for all site languages', () => {
   for (const lang of ['en', 'ar', 'de', 'fr', 'ta']) {
-    const m = limitMessage('daily', { count: 42, resetAt: Date.UTC(2026, 0, 2), lang });
-    assert.ok(m.includes('42') && m.includes('00:00'), lang);
+    const m = limitMessage('daily', { count: 42, resetAt: Date.UTC(2026, 0, 2), now: Date.UTC(2026, 0, 1, 21), lang });
+    assert.ok(m.includes('42') && m.includes('3') && !m.includes('UTC'), lang);
   }
+  assert.match(limitMessage('ip', { resetAt: 46 * 60_000, now: 0 }), /try again in 46 minutes/);
 });
 
 // ── Health ───────────────────────────────────────────────────────────────────
@@ -316,4 +317,44 @@ test('notify: ntfy, Telegram and generic JSON requests', () => {
   assert.deepEqual(JSON.parse(t.init.body).chat_id, '42');
   const j = buildNotifyRequest({ ZAM_NOTIFY_URL: 'https://hooks.example.com/x' }, msg);
   assert.match(JSON.parse(j.init.body).text, /T\nbody/);
+});
+
+// ── Fit-check fixes (Nov 2026 live test) ─────────────────────────────────────
+test('recruiter mode: a short job description still switches it on', async () => {
+  const env = makeEnv();
+  const jd = 'We are hiring a Senior Backend Engineer (hands-on). Requirements: 5+ years building backend services in Go, PostgreSQL, Kubernetes, gRPC, AWS. Nice to have: React Native.';
+  assert.ok(jd.length < 300);
+  const res = await worker.fetch(chatReq(ask(jd)), env, makeCtx());
+  await res.text();
+  assert.equal(groqBodies()[0].max_tokens, 2200);
+});
+
+test('prompt: the skills inventory shows plain words, never raw level ids', () => {
+  const system = buildPrompt({ messages: [{ role: 'user', content: 'What is your tech stack?' }], fitCheck: true }).prompt;
+  const inventory = system.slice(system.indexOf('KNOWLEDGE: skills inventory'));
+  for (const id of ['production', 'worked', 'leads', 'familiar', 'understands', 'none']) {
+    assert.doesNotMatch(inventory, new RegExp(`^(- [^:]+: )?${id}\\b`, 'm'), id);
+  }
+  assert.match(system, /Skills my team runs \(such as Kubernetes\) are never my own hands-on or production experience/);
+  assert.match(system, /always write Mazhar as one word/);
+});
+
+// ── Chat transcript fixes (Nov 2026) ─────────────────────────────────────────
+test('prompt: "is maz any good" brings in recommendations and the confidence rule', () => {
+  const { prompt, route } = buildPrompt({ messages: [{ role: 'user', content: 'i meant is maz any good' }] });
+  assert.ok(route.about.some((a) => a.id === 'recommendations'));
+  assert.match(prompt, /are about my work, never about this chat/);
+  assert.match(prompt, /never "Maz has\.\.\."/);
+  assert.match(prompt, /Never claim to be the human Maz/);
+});
+
+test('prompt: only named live apps, and disclaimers only when asked', () => {
+  const { prompt } = buildPrompt({ messages: [{ role: 'user', content: 'What apps have you shipped?' }] });
+  assert.match(prompt, /Voxa, InOne and Plate are not live yet/);
+  assert.match(prompt, /Don't add disclaimers or the email to other answers/);
+});
+
+test('skills: Redux-Saga is listed, so a job asking for it is a match', () => {
+  const p = buildPrompt({ messages: [{ role: 'user', content: 'Do you know Redux-Saga?' }] }).prompt;
+  assert.match(p, /- Redux-Saga: hands-on in shipped production work/);
 });

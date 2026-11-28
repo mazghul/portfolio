@@ -113,7 +113,7 @@ const JD_WORDS = /\b(requirements?|responsibilit(?:y|ies)|qualifications?|you wi
 
 /** True when a message reads like a job description (short ones included). */
 export function looksLikeJobDescription(text) {
-  if (!text || text.length < 300) return false;
+  if (!text || text.length < 150) return false;
   return (text.match(JD_WORDS) ?? []).length >= 2;
 }
 

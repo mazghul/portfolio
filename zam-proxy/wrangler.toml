@@ -35,7 +35,7 @@ ZAM_REASONING_EFFORT = "low"
 
 # Limits (defaults shown). Daily limits reset at 00:00 UTC and sit under the
 # free tiers of Groq + Workers AI combined. See README.md.
-ZAM_IP_HOURLY = "20"
+ZAM_IP_HOURLY = "40"
 ZAM_DAILY_REQUESTS = "300"
 ZAM_DAILY_TOKENS = "400000"
 ZAM_NOTIFY_MODE = "instant"

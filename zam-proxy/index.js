@@ -37,7 +37,7 @@ export const ALLOWED_ORIGINS = [
 ];
 
 const MAX_TOKENS_CHAT = 450;
-const MAX_TOKENS_FIT_CHECK = 1400; // recruiter mode answers are longer, and include some reasoning
+const MAX_TOKENS_FIT_CHECK = 2200; // recruiter mode answers are longer, and reasoning tokens count towards the limit
 
 const HOUR_MS = 60 * 60 * 1000;
 const INSTANT_NOTIFY_CAP = 10; // per day; the rest go in the daily digest
@@ -46,7 +46,7 @@ const INSTANT_NOTIFY_CAP = 10; // per day; the rest go in the daily digest
 export function readLimits(env = {}) {
   const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
   return {
-    ipHourly: num(env.ZAM_IP_HOURLY, 20),
+    ipHourly: num(env.ZAM_IP_HOURLY, 40),
     dailyRequests: num(env.ZAM_DAILY_REQUESTS, 300),
     dailyTokens: num(env.ZAM_DAILY_TOKENS, 400_000),
   };

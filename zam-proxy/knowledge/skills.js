@@ -42,6 +42,19 @@ export const LEVEL_MEANING = {
   none: 'explicitly no experience',
 };
 
+/**
+ * What the prompt shows for each level. Plain words only: the model tends to
+ * copy whatever label it sees, and level ids like "leads" read as jargon.
+ */
+export const LEVEL_PLAIN = {
+  production: 'hands-on in shipped production work',
+  worked: 'used on real projects, not a core skill',
+  leads: 'my team runs it in production; I own the decisions; NOT my own hands-on work',
+  familiar: 'only small projects, not recent',
+  understands: 'I know it well and can lead a team on it; not hands-on',
+  none: 'no experience',
+};
+
 export const SKILLS = [
   // ── Mobile ────────────────────────────────────────────────────────────────
   { name: 'React Native', aliases: ['rn'], level: 'production', where: 'Fuze, ADSS, Corsica Ferries, Carbon Health, Relief Factor, HealAZ, freelance apps' },
@@ -60,6 +73,7 @@ export const SKILLS = [
   { name: 'Bluetooth LE', aliases: ['ble', 'bluetooth'], level: 'production', where: 'Carbon Health medical devices, Corsica Ferries cabin doors' },
   { name: 'ExoPlayer', aliases: ['video streaming', 'media3'], level: 'production', where: 'Tentkotta' },
   { name: 'Redux and Redux Toolkit', aliases: ['redux', 'redux toolkit', 'rtk', 'rtk query'], level: 'production', where: 'Corsica Ferries, Carde.io, Vuedata' },
+  { name: 'Redux-Saga', aliases: ['redux saga', 'redux-saga', 'sagas', 'saga'], level: 'production', where: 'React Native apps before Redux Toolkit became the standard (confirmed by Maz)' },
   { name: 'TanStack Query / React Query', aliases: ['react query', 'tanstack', 'tanstack query'], level: 'production', where: 'Fuze, Carde.io' },
   { name: 'Tamagui', level: 'production', where: 'Fuze' },
 
@@ -196,7 +210,7 @@ export function matchSkills(text) {
 
 /** One compact line per skill for the prompt. */
 export function skillLine(s) {
-  let line = `- ${s.name}: ${s.level}`;
+  let line = `- ${s.name}: ${LEVEL_PLAIN[s.level]}`;
   if (s.where) line += `; ${s.where}`;
   if (s.notes) line += `; ${s.notes}`;
   if (s.adjacent) line += `; adjacent hands-on: ${s.adjacent}`;
@@ -209,12 +223,12 @@ export function renderInventory() {
     const items = SKILLS.filter((s) => s.level === level);
     if (!items.length) return '';
     if (level === 'production') {
-      return `${level} (${LEVEL_MEANING[level]}): ${items.map((s) => s.name).join(', ')}`;
+      return `${LEVEL_PLAIN[level]}: ${items.map((s) => s.name).join(', ')}`;
     }
     if (level === 'none') {
-      return `${level} (${LEVEL_MEANING[level]}): ${items.map((s) => (s.notes ? `${s.name} (${s.notes})` : s.name)).join(', ')}`;
+      return `${LEVEL_PLAIN[level]}: ${items.map((s) => (s.notes ? `${s.name} (${s.notes})` : s.name)).join(', ')}`;
     }
-    return `${level} (${LEVEL_MEANING[level]}):\n${items.map(skillLine).join('\n')}`;
+    return `${LEVEL_PLAIN[level]}:\n${items.map(skillLine).join('\n')}`;
   })
     .filter(Boolean)
     .join('\n');
