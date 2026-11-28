@@ -159,13 +159,29 @@
 
   /* ── Journey ── */
   .journey{ background:#fff; color:#111; padding:130px 40px; }
-  .tl{ margin-top:70px; }
-  .tl div{ display:grid; grid-template-columns:140px 1.2fr 1fr; gap:24px; padding:26px 0; border-top:1px solid #ddd; align-items:baseline; }
-  .tl div:last-child{ border-bottom:1px solid #ddd; }
+  .hint{ margin-top:22px; font-size:15px; color:#666; }
+  .tl{ margin-top:50px; border-bottom:1px solid #ddd; }
+  .tl details{ border-top:1px solid #ddd; }
+  .tl summary{ display:grid; grid-template-columns:140px 1.2fr 1fr 28px; gap:24px; padding:26px 0; align-items:baseline; cursor:pointer; list-style:none; }
+  .tl summary::-webkit-details-marker{ display:none; }
+  .tl summary::after{ content:"+"; font-size:26px; font-weight:400; line-height:1; color:#888; justify-self:end; }
+  .tl details[open] summary::after{ content:"–"; }
+  .tl summary:hover strong{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
   .tl b{ font-size:clamp(24px,2.4vw,36px); font-weight:500; letter-spacing:-.03em; }
   .tl strong{ font-size:clamp(20px,1.9vw,28px); font-weight:500; letter-spacing:-.02em; }
-  .tl span{ color:#666; font-size:16px; }
+  .tl summary span{ color:#666; font-size:16px; }
   .tl .now b, .tl .now strong{ color:#0f8a8a; }
+  .tl-body{ margin-left:164px; padding:0 0 34px; max-width:760px; }
+  .tl-body .titles{ font-size:15px; color:#0f8a8a; font-weight:500; margin-bottom:14px; }
+  .tl-body ul{ padding-left:18px; }
+  .tl-body li{ font-size:17px; line-height:1.45; margin-bottom:8px; }
+  .tl-body li::marker{ color:#0f8a8a; }
+  .tl-body .clients{ list-style:none; padding:0; margin-top:6px; }
+  .tl-body .clients li{ display:grid; grid-template-columns:170px 1fr; gap:16px; padding:10px 0; border-top:1px solid #eee; margin:0; }
+  .tl-body .clients b{ font-size:17px; font-weight:600; letter-spacing:0; }
+  .tl-body .clients span{ color:#444; }
+  .tl-tech{ margin-top:16px; font-size:14px; color:#666; line-height:1.55; }
+  .tl-tech b{ font-size:13px; font-weight:600; letter-spacing:.04em; color:#111; margin-right:6px; }
 
   /* ── Words ── */
   .words{ background:#14254a; color:#fff; padding:130px 40px; }
@@ -192,7 +208,11 @@
     .stack, .journey, .words{ padding:84px 20px; }
     .stack-grid{ grid-template-columns:repeat(2,1fr); gap:30px 20px; margin-top:48px; }
     .tl{ margin-top:48px; }
-    .tl div{ grid-template-columns:1fr; gap:4px; padding:20px 0; }
+    .tl summary{ grid-template-columns:1fr 24px; gap:4px 12px; padding:20px 0; }
+    .tl summary b{ grid-column:1; } .tl summary strong{ grid-column:1; } .tl summary span{ grid-column:1; }
+    .tl summary::after{ grid-column:2; grid-row:1; }
+    .tl-body{ margin-left:0; padding-bottom:26px; }
+    .tl-body .clients li{ grid-template-columns:1fr; gap:2px; }
     .quotes{ grid-template-columns:1fr; gap:44px; margin-top:48px; }
     .contact{ padding:90px 20px 40px; }
     .zam{ flex-direction:column; align-items:flex-start; padding:26px; }
@@ -766,13 +786,58 @@
   <div class="wrap">
     <div class="eyebrow">THE JOURNEY</div>
     <h2>10+ years,<br>one step at a time.</h2>
+    <p class="hint">Open any role for the detail.</p>
     <div class="tl">
-      <div class="now"><b>2025</b><strong>Head of Engineering</strong><span>Fuze · Dubai · team of 10</span></div>
-      <div><b>2024</b><strong>Senior Engineer → Tech Lead</strong><span>Fuze · promoted twice in 10 months</span></div>
-      <div><b>2023</b><strong>Lead Mobile Engineer</strong><span>ADSS (fintech) · Corsica Ferries (travel)</span></div>
-      <div><b>2021</b><strong>Software Engineer II</strong><span>Alertive → Carbon Health · US healthcare</span></div>
-      <div><b>2016</b><strong>Software Engineer → Senior</strong><span>Vuedata · Chennai · led a team of 6</span></div>
-      <div><b>2014</b><strong>A college bus tracker</strong><span>Taught myself Android. Never stopped.</span></div>
+      <details class="now">
+        <summary><b>2024</b><strong>Head of Engineering</strong><span>Fuze Holdings · Dubai · Jun 2024 – Present</span></summary>
+        <div class="tl-body">
+        <p class="titles">Senior Software Engineer, Jun 2024 → Tech Lead, Nov 2024 → Head of Engineering, Apr 2025</p>
+        <ul><li>Proposed one white-label React Native platform to replace four copied codebases, and led the build.</li><li>Eight apps live on it. A new brand takes 3–4 days of engineering and goes live in about a week.</li><li>Report to the CEO. Own hiring, reviews, budget and release decisions for a team of 10.</li><li>Hired most of the current team, including the remote contract developers.</li><li>Leading a web platform where smaller creators launch their own site and web app in a day or two.</li></ul>
+        <p class="tl-tech"><b>Tech</b> React Native, Expo, EAS, TypeScript, Tamagui, TanStack Query, Next.js, Turborepo, Node.js, GraphQL, PostgreSQL, Stripe, Adapty, Customer.io, Sentry, GitHub Actions, Claude Code</p>
+        </div>
+      </details>
+      <details>
+        <summary><b>2024</b><strong>Lead Mobile Engineer</strong><span>Corsica Ferries · Travel · via Proxify · Feb – Jun 2024</span></summary>
+        <div class="tl-body">
+        <ul><li>Joined a team blocked on a legacy migration and rewrote the whole app in TypeScript.</li><li>Rebuilt booking, check-in, boarding passes and login.</li><li>Wrote native Kotlin and Swift modules so passengers unlock cabin doors over Bluetooth.</li><li>Native work on startup and screen loading cut load times by 60%.</li></ul>
+        <p class="tl-tech"><b>Tech</b> React Native, TypeScript, Redux Toolkit, RTK Query, React Native Paper, Kotlin, Swift, SALTO Bluetooth SDK, Jest, EAS, Sentry</p>
+        </div>
+      </details>
+      <details>
+        <summary><b>2023</b><strong>Lead Mobile Engineer</strong><span>ADSS · Fintech · Abu Dhabi · via Turing · Feb 2023 – Jun 2024</span></summary>
+        <div class="tl-body">
+        <ul><li>Built the new Cash Equities product from scratch inside the live ADSS trading app.</li><li>Owned it end to end and delivered the MVP in under three months.</li><li>Live prices on screen, with test coverage kept at 95%.</li></ul>
+        <p class="tl-tech"><b>Tech</b> React Native, Expo, EAS, TypeScript, WebSockets, RxJS, Jest, AWS Cognito, Firebase, Sentry, Tailwind</p>
+        </div>
+      </details>
+      <details>
+        <summary><b>2021</b><strong>Software Engineer II</strong><span>Alertive Healthcare → Carbon Health · USA, remote · May 2021 – Feb 2023</span></summary>
+        <div class="tl-body">
+        <p class="titles">Alertive Healthcare, formerly Sentinel Healthcare, acquired by Carbon Health in Sep 2021</p>
+        <ul><li>One of three engineers Carbon Health interviewed to judge the product before buying Alertive.</li><li>Built the Kotlin Android patient app for Bluetooth devices from six manufacturers.</li><li>Built much of the backend: nine serverless TypeScript services on AWS, managed with Terraform.</li><li>Rebuilt billing around each patient's own 30-day cycle after the 2021 Medicare rule change.</li><li>Connected cellular devices from BodyTrace and Tellihealth, and hospital records through Redox and Elation.</li></ul>
+        <p class="tl-tech"><b>Tech</b> Kotlin, Android, Bluetooth LE, React Native, TypeScript, Node.js, AWS Lambda, DynamoDB, EventBridge, SQS, Cognito, MySQL, Terraform, PubNub, Firebase, Redox, Twilio, Jest, Detox</p>
+        </div>
+      </details>
+      <details>
+        <summary><b>2016</b><strong>Software Engineer → Senior</strong><span>Vuedata Technologies · Chennai · Oct 2016 – May 2021</span></summary>
+        <div class="tl-body">
+        <p class="titles">Software Engineer, Oct 2016 → Senior Software Engineer, 2018 · client projects in the US and India</p>
+        <ul class="clients"><li><b>Tentkotta</b><span>Sole Android developer for a streaming service on phones, TV and set-top boxes.</span></li><li><b>Ingredients Online</b><span>Lead developer on a B2B marketplace with Salesforce and HubSpot.</span></li><li><b>Relief Factor</b><span>Moved the store to Magento 2, and led a team of six on the returns app.</span></li><li><b>Diamond Foundry</b><span>A B2B ordering portal with Laravel, Next.js and Shopify.</span></li><li><b>NEOU Fitness</b><span>Added live video classes with Agora.</span></li></ul>
+        <p class="tl-tech"><b>Tech</b> Kotlin, Java, Android TV, ExoPlayer, React Native, Vue Storefront, Magento 2, Shopify, Next.js, Laravel, Node.js, MySQL, MongoDB, RabbitMQ, Docker, Salesforce, HubSpot, Agora, Bitrise, Fastlane</p>
+        </div>
+      </details>
+      <details>
+        <summary><b><abbr title="Undated" style="text-decoration:none">—</abbr></b><strong>Freelance &amp; contract</strong><span>Remote clients in the US, UK and Germany</span></summary>
+        <div class="tl-body">
+        <ul class="clients"><li><b>Carde.io</b><span>Tech lead. One codebase, two branded tournament apps.</span></li><li><b>Lemontaps</b><span>Most of the trade-show lead capture app, with AI enrichment.</span></li><li><b>Grover</b><span>Native Apple Pay and Google Pay in place of the web checkout.</span></li><li><b>BlackBook</b><span>Rescued a broken codebase and had it live within three months.</span></li><li><b>HealAZ</b><span>Direct contract, sole developer. Design files to TestFlight in two months.</span></li><li><b>TheraCentric</b><span>Via Ventrk. A Kotlin workout engine as a private Android package.</span></li></ul>
+        </div>
+      </details>
+      <details>
+        <summary><b>2014</b><strong>A college bus tracker</strong><span>Taught myself Android. Never stopped.</span></summary>
+        <div class="tl-body">
+        <ul><li>Nobody knew when the college bus would arrive.</li><li>The app used the driver's phone as a GPS tracker and showed every bus live on a map.</li><li>That app is how I got into software.</li></ul>
+        </div>
+      </details>
     </div>
   </div>
 </section>
