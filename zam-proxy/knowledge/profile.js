@@ -35,7 +35,7 @@ When Maz joined Fuze, four brands ran on four copied codebases. He proposed one 
 - Vuedata Technologies, Chennai: October 2016 to May 2021. Software Engineer, Senior Software Engineer from 2018, led a team of six.
 - Freelance projects (undated): Lemontaps, Grover, BlackBook, Carde.io, TheraCentric (via Ventrk).
 - Side projects: ZAM (this chat), KeepSift, a college bus tracker (2014).
-- Education: PG Program in IoT, BITS Pilani WILP (2018 to 2019); Bachelor of Engineering, Anna University (2012 to 2016).
+- Education: PG Program in IoT, BITS Pilani WILP (2018 to 2019); B.E. Electronics and Instrumentation, Anna University (2012 to 2016).
 `.trim();
 
 export const SECTIONS = [
