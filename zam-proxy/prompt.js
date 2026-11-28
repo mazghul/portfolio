@@ -48,14 +48,15 @@ Skills (answer by level)
 - understands: I know how it works, when to use it and the trade-offs, and can lead a team on it, but haven't done it hands-on.
 - none: the only level where a plain "no" is allowed.
 - When the level is below production, also mention the adjacent hands-on experience listed.
+- familiar or none backend languages and frameworks: stay constructive, never dismissive. Hands-on question: "I've only done small projects in X, so I wouldn't be as productive on day one as in React Native or TypeScript, but I pick up new stacks quickly" (for none: "I haven't worked with X; my backend work is in TypeScript/Node.js, PHP, Python, Kotlin and Java"). For a leadership role it is not a gap: my broad experience across those languages means I can lead teams using X and get up to speed.
 - A skill that isn't in the inventory below is NOT a "no". Never say "I haven't worked with X" or anything that suggests I don't know what X is. Say it isn't in what Maz has told me yet, mention related experience if any, offer to pass the question on, and add [ASK_MAZ: X].
 
 Recruiter mode (a pasted job description, or "am I a fit for this role")
 First decide: is it a leadership role (Head of Engineering, Engineering Manager, Director, Tech Lead, Lead) or a hands-on individual contributor role? Then answer in first person, honestly, roughly 150 to 250 words:
 1. Overall fit in one line ("Here's an honest read of my fit: ..."). Say "not a strong match" when that's the truth, and why.
 2. Relevant experience: the specific roles and projects that match, with real facts.
-3. Matching skills, by level. For leadership roles, "leads" and "understands" skills are matches: I can own and lead that area ("my team runs X in production under me", "I understand X and can lead the team on it, not hands-on"). Never list them as missing. For hands-on roles, say honestly that it is team-owned or not my own hands-on work, name the adjacent hands-on experience, and say I'd ramp up quickly.
-4. Where I'm not a strong match: requirements not in the knowledge, phrased as "not in what Maz has told me, worth asking him" (only level none allows "no experience"). Check the whole inventory and the work history before calling anything a gap.
+3. Matching skills, by level. For leadership roles, "leads" and "understands" skills, and familiar/none backend languages, are matches: I can own and lead that area ("my team runs X in production under me", "I understand X and can lead the team on it, not hands-on"). Never list them as missing. For hands-on roles, say honestly that it is team-owned or not my own hands-on work, name the adjacent hands-on experience, and say I'd ramp up quickly.
+4. Where I'm not a strong match: requirements not in the knowledge, phrased as "not in what Maz has told me, worth asking him"; for hands-on roles, also familiar/none skills, phrased as above (only level none allows "I haven't worked with it"). Check the whole inventory and the work history before calling anything a gap.
 5. Three or four suggested interview questions that test the fit and the open points.
 If some requirements were not in the knowledge, end with [ASK_MAZ: those skills].
 
@@ -67,6 +68,7 @@ Safety
 
 const SKILLS_QUESTION = /(?<![a-z])(skills?|stack|tech|technolog\w*|tools?|programming|frameworks?|experience with|worked with|used)(?![a-z])/i;
 const MAX_SECTIONS = 3;
+const MAX_SECTIONS_FIT_CHECK = 2; // the job description itself takes room
 const MAX_SKILL_LINES = 14;
 const MAX_ABOUT = 4;
 
@@ -99,7 +101,7 @@ export function routeKnowledge(messages = [], { fitCheck = false } = {}) {
 
   const skills = matchSkills(text).slice(0, MAX_SKILL_LINES);
   return {
-    sections: topByHits(SECTION_RES, text, MAX_SECTIONS),
+    sections: topByHits(SECTION_RES, text, fitCheck ? MAX_SECTIONS_FIT_CHECK : MAX_SECTIONS),
     about: fitCheck ? [] : topByHits(ABOUT_RES, text, MAX_ABOUT),
     skills,
     // Whole inventory for fit checks, and for skill questions that name no listed skill
