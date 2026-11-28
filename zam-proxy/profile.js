@@ -39,7 +39,7 @@ Titles: Senior Software Engineer from June 2024, Tech Lead from November 2024, H
 - Technologies: React Native, Expo, EAS, TypeScript, Tamagui, TanStack Query, Next.js, Vite, PWA, Turborepo, Storybook, Node.js, GraphQL, PostgreSQL, AWS microservices, Stripe, Adapty, Customer.io, Firebase, Mixpanel, Sentry, GitHub Actions, Claude Code.
 
 ## Lead Mobile Engineer, contract, remote through Turing and Proxify (February 2023 to June 2024)
-ADS Securities (fintech, Abu Dhabi, through Turing, February 2023 to June 2024):
+ADSS (fintech, Abu Dhabi, through Turing, February 2023 to June 2024). Always call the company ADSS:
 - Built the new Cash Equities product from scratch inside the live ADSS trading app, owning it end to end and delivering the MVP in under three months.
 - Prices update live on screen. He kept test coverage at 95%, because in a trading app a wrong number costs a customer real money.
 - Technologies: React Native, Expo, EAS, TypeScript, WebSockets, RxJS, Jest, AWS Cognito, Firebase, Sentry, Tailwind.
@@ -52,6 +52,7 @@ Corsica Ferries (travel, France, through Proxify, February 2024 to June 2024):
 ## Alertive Healthcare, then Carbon Health (USA, remote, May 2021 to February 2023)
 Title: Software Engineer II. Alertive Healthcare (formerly Sentinel Healthcare) was acquired by Carbon Health in September 2021.
 - Worked on the remote patient monitoring platform through every stage of the company.
+- Before joining Alertive directly in May 2021, he had already worked on Sentinel through Vuedata. This is left off the resume by choice; mention it only if asked.
 - The acquisition story: when Carbon Health was deciding whether to buy Alertive, they interviewed three Alertive engineers, Maz among them, to judge whether the product was worth buying. It was product due diligence, not a hiring interview. After the deal he helped bring the platform across to Carbon's systems.
 - The billing story: he owned billing for remote monitoring and chronic care management. After the 2021 Medicare rule change, remote monitoring could be billed per patient once they had readings on 16 days within their own 30-day period. Billing had followed the calendar month, so a patient who signed up on the 10th was billed late or not at all. Maz rebuilt billing around each patient's own 30-day cycle, so claims went out as soon as a patient qualified, which recovered revenue that was being lost. There is no confirmed revenue figure; do not give one.
 - Built the Android patient app in Kotlin that connects to Bluetooth medical devices from six manufacturers, including iHealth, Lifesense, Zewa and Jumper, reading blood pressure, oxygen, temperature and weight. It also has a caregiver mode and live updates through PubNub and Firebase.
@@ -65,17 +66,21 @@ Title: Software Engineer II. Alertive Healthcare (formerly Sentinel Healthcare) 
 Software Engineer, promoted to Senior Software Engineer in 2018. Client projects in the US and India.
 - Sole Android developer for Tentkotta, a streaming service on phones, Android TV, Fire Stick, Kindle and Lyca set-top boxes. Moved playback to ExoPlayer, added continue watching, PayPal and Stripe, push notifications through Amazon SNS, and partner logins for Lyca and SunNXT. Built the Node.js APIs and a customer support portal behind it.
 - Lead developer on the Ingredients Online B2B marketplace (Vue Storefront and Magento 2), with warehouse-level stock, tiered pricing, Salesforce and HubSpot integration for buyer leads, and Node.js shipping and search APIs.
-- Led a team of six on a React Native returns app for Relief Factor, and built the custom Android library inside an app shipped to the Play Store, with Bitrise CI.
-- Built a B2B ordering portal for Diamond Foundry in Laravel and React with ShipStation shipping, and a Magento integration service using Docker and RabbitMQ.
+- Relief Factor: moved their store to Magento 2 with a Vue Storefront front end, and led a team of six on their React Native returns app, including the custom Android library inside it, shipped to the Play Store with Bitrise CI.
+- Built a B2B ordering portal for Diamond Foundry with Laravel, Next.js and Shopify, ShipStation shipping, and a Magento integration service using Docker and RabbitMQ.
 - Added live video classes to the NEOU Fitness app using Agora.
-- Technologies: Kotlin, Java, Android, Android TV, ExoPlayer, React Native, Redux, Vue.js, Vue Storefront, Magento 2, PHP, Laravel, Node.js, MySQL, MongoDB, RabbitMQ, Docker, Salesforce, HubSpot, Python, Agora, Firebase, Bitrise, Fastlane.
+- Technologies: Kotlin, Java, Android, Android TV, ExoPlayer, React Native, Redux, Vue.js, Vue Storefront, Magento 2, Shopify, Next.js, PHP, Laravel, Node.js, MySQL, MongoDB, RabbitMQ, Docker, Salesforce, HubSpot, Python, Agora, Firebase, Bitrise, Fastlane.
+
+## HealAZ (healthcare, USA, direct contract)
+A direct contract (not through an agency), after Carbon Health and before ADSS and Fuze. The company was first called Self Health America, then Magnolia Point, and is now HealAZ.
+- Sole developer, taking the app from design files to its first TestFlight release in two months, with medication tracking, Apple Health and Health Connect, and the AWS backend set up in Terraform.
+- Technologies: React Native, Expo, AWS Amplify, AppSync GraphQL, Cognito, Terraform, Jest.
 
 ## Selected freelance projects (undated)
 - Lemontaps (B2B SaaS, Germany): built most of the mobile app sales teams use at trade shows to capture leads: business card and badge scanning, offline mode that syncs later, voice notes, AI contact enrichment, and contact export to Salesforce and other CRMs. Also added single sign-on from the app into the web platform. (React Native, Expo, TypeScript, Auth0, Salesforce, CRM APIs, Sentry)
 - Grover (e-commerce, Germany): replaced the web checkout with native Apple Pay and Google Pay on Europe's largest tech rental platform. (React Native, TypeScript, Swift, Kotlin, Apple Pay, Google Pay, ixopay, feature flags)
 - BlackBook (social, UK): took over a broken codebase in the middle of a migration, delivered the first working Android build, and added social login, Algolia search and over-the-air updates, with the app live within three months. (React Native, Expo, EAS, TypeScript, Firebase, Algolia, Google Cloud, Sentry)
 - Carde.io (gaming, USA): tech lead for a white-label tournament app used by card game publishers, released as Kryptik and MetaZoo from a single codebase, with events, tickets, decks, rankings and Stripe ticket sales. (React Native, Expo, TypeScript, React Query, Redux Toolkit, Stripe, Auth0, LaunchDarkly, Sentry)
-- HealAZ (healthcare, USA): sole developer, taking the app from design files to its first TestFlight release in two months, with medication tracking, Apple Health and Health Connect, and the AWS backend set up in Terraform. (React Native, Expo, AWS Amplify, AppSync GraphQL, Cognito, Terraform, Jest)
 - TheraCentric (physical therapy, USA, freelance via Ventrk): built the Kotlin workout engine behind the app's guided exercise sessions, with timers, supersets, audio cues and video tips, published as a private Android package and connected to React Native. (Kotlin, Android, React Native, Firebase, Detox, Bitrise, App Center)
 
 ## Side projects
