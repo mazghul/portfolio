@@ -1,6 +1,6 @@
 # Mazhar Syed Asan — Portfolio
 
-Personal portfolio for **Mazhar Syed Asan**, Tech Lead and Mobile Engineer based in Abu Dhabi.
+Personal portfolio for **Mazhar Syed Asan**, Head of Engineering (mobile, web and backend) based in Abu Dhabi.
 
 Portfolio: [mazhar.pages.dev](https://mazhar.pages.dev)
 
@@ -10,7 +10,7 @@ This site presents Mazhar's work, projects, technical background, and availabili
 
 - A WebGL globe showing places connected to Mazhar's work history.
 - Animated sections and project cards.
-- A project gallery covering mobile, trading, healthcare, OTT, fitness, real estate, and startup work.
+- A project gallery covering mobile, trading, healthcare, OTT, fitness, e-commerce, and startup work.
 - ZAM, a small AI assistant that answers questions about Mazhar's background and experience.
 - Browser-based voice input for asking ZAM questions.
 - WhatsApp handoff for hiring or availability conversations.
@@ -128,7 +128,7 @@ npm run lint     # run ESLint
 ## Contact
 
 **Mazhar Syed Asan**  
-Tech Lead and Mobile Engineer  
+Head of Engineering  
 Abu Dhabi, UAE
 
 [Email](mailto:mazghul@gmail.com) · [Phone](tel:+971545722994) · [Portfolio](https://mazhar.pages.dev)
