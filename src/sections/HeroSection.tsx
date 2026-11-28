@@ -8,7 +8,7 @@ import { ParticleCanvas } from '../components/ParticleCanvas';
 import { MorphBlob } from '../components/MorphBlob';
 import { openZAM } from '../lib/openZAM';
 
-const CV_URL = '/mazhar-cv.pdf';
+const CV_URL = '/Maz-Resume-2026.pdf';
 
 const STAT_KEYS = [
   { to: 10, suffix: '+', key: 'hero.stats.years' },
@@ -200,7 +200,7 @@ export function HeroSection() {
             </motion.a>
             <motion.a
               href={CV_URL}
-              download="Mazhar-CV.pdf"
+              download="Maz Resume 2026.pdf"
               className="btn-ghost px-7 py-3 text-sm uppercase tracking-widest font-medium inline-flex items-center gap-2"
               whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
             >
