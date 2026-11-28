@@ -179,7 +179,7 @@ export function AskMaz() {
       {
         id: nextId.current++,
         role: 'maz',
-        text: `Thanks ${leadName.trim()}! Maz will be in touch at ${leadEmail.trim()} 🙌 You can also reach him directly at mazghul@gmail.com or via WhatsApp below.`,
+        text: `Thanks ${leadName.trim()}! I'll be in touch at ${leadEmail.trim()} 🙌 You can also reach me directly at mazghul@gmail.com or via WhatsApp below.`,
         local: true,
       },
     ]);
@@ -279,13 +279,13 @@ export function AskMaz() {
                 <Bot size={18} style={{ color: 'var(--accent)' }} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-sm" style={{ color: 'var(--text)' }}>
-                  Maz <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px' }}>· via ZAM</span>
+                <p className="font-bold text-sm truncate" style={{ color: 'var(--text)' }}>
+                  ZAM <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '11px' }}>· {t('zam.aiVersion')}</span>
                 </p>
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />
                   <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
-                    AI · {isZamLive() ? t('zam.poweredBy') : t('zam.fallback')}
+                    AI · {t('zam.mistakes')}{isZamLive() ? '' : ` · ${t('zam.fallback')}`}
                   </p>
                 </div>
               </div>
@@ -304,7 +304,7 @@ export function AskMaz() {
                 <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}
                   className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
-                    className="max-w-[85%] px-4 py-2.5 text-sm font-light leading-relaxed"
+                    className="max-w-[85%] px-4 py-2.5 text-sm font-light leading-relaxed whitespace-pre-wrap break-words"
                     style={m.role === 'user'
                       ? { background: 'var(--accent-glow)', border: '1px solid var(--border-bright)', color: 'var(--text)', borderRadius: '16px 16px 4px 16px' }
                       : { background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)', color: 'var(--text-muted)', borderRadius: '16px 16px 16px 4px' }
@@ -346,7 +346,7 @@ export function AskMaz() {
                     }}
                   >
                     <p className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                      Leave your details and Maz will follow up personally
+                      Leave your details and I'll follow up personally
                     </p>
 
                     {/* Name */}
