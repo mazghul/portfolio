@@ -94,15 +94,15 @@
     "visitProject": "Voir le projet"
   },
   "zam": {
-    "greeting": "Salut ! 👋 Je suis Maz — posez-moi n'importe quelle question sur mon travail, mon parcours ou ma disponibilité.",
+    "greeting": "Bonjour ! 👋 Je suis ZAM, l'assistant IA de Maz. Posez-moi vos questions sur son travail, ses projets ou son parcours. Recruteurs : collez une offre d'emploi et je vous dirai honnêtement s'il correspond au poste.",
     "placeholder": "Posez-moi n'importe quelle question…",
     "listeningPlaceholder": "À l'écoute…",
     "listeningBanner": "À l'écoute… parlez maintenant",
     "voiceNotSupported": "La saisie vocale nécessite Chrome ou Safari.",
     "micDenied": "Accès au microphone refusé. Autorisez-le dans les paramètres du navigateur.",
     "micError": "Impossible de capturer l'audio. Réessayez.",
-    "poweredBy": "Groq · Llama 3.1",
-    "fallback": "Mode hors-ligne — ajoutez une clé API",
+    "poweredBy": "réponses tirées du CV de Maz",
+    "fallback": "réponses hors ligne",
     "liveLabel": "En direct",
     "whatsapp": "Écrire à Maz sur WhatsApp",
     "whatsappDesc": "S'ouvre avec le contexte de votre conversation",

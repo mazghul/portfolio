@@ -94,15 +94,15 @@
     "visitProject": "Projekt besuchen"
   },
   "zam": {
-    "greeting": "Hey! 👋 Ich bin Maz — frag mich alles über meine Arbeit, meinen Hintergrund oder meine Verfügbarkeit.",
+    "greeting": "Hallo! 👋 Ich bin ZAM, der KI-Assistent von Maz. Frag mich nach seiner Arbeit, seinen Projekten oder seinem Werdegang. Recruiter: Fügt eine Stellenbeschreibung ein und ich sage ehrlich, wie gut er passt.",
     "placeholder": "Frag mich alles…",
     "listeningPlaceholder": "Höre zu…",
     "listeningBanner": "Höre zu… jetzt sprechen",
     "voiceNotSupported": "Spracheingabe erfordert Chrome oder Safari.",
     "micDenied": "Mikrofonzugriff verweigert. Erlauben Sie ihn in den Browsereinstellungen.",
     "micError": "Audio konnte nicht aufgenommen werden. Erneut versuchen.",
-    "poweredBy": "Groq · Llama 3.1",
-    "fallback": "Keyword-Fallback — API-Schlüssel hinzufügen",
+    "poweredBy": "Antworten aus Maz' Lebenslauf",
+    "fallback": "Offline-Antworten",
     "liveLabel": "Live",
     "whatsapp": "Maz auf WhatsApp schreiben",
     "whatsappDesc": "Öffnet mit vorausgefülltem Gesprächskontext",

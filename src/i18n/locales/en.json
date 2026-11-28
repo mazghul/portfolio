@@ -98,15 +98,15 @@
     "visitProject": "Visit Project"
   },
   "zam": {
-    "greeting": "Hey! 👋 I'm Maz — ask me anything about my work, background, or availability.",
+    "greeting": "Hi! 👋 I'm ZAM, Maz's AI assistant. Ask me about his work, projects or background. Recruiters: paste a job description and I'll give you an honest fit check.",
     "placeholder": "Ask me anything…",
     "listeningPlaceholder": "Listening…",
     "listeningBanner": "Listening… speak now",
     "voiceNotSupported": "Voice input requires Chrome or Safari.",
     "micDenied": "Microphone access denied. Allow it in browser settings.",
     "micError": "Could not capture audio. Try again.",
-    "poweredBy": "Groq · Llama 3.1",
-    "fallback": "keyword fallback — add API key",
+    "poweredBy": "answers from Maz's resume",
+    "fallback": "offline answers",
     "liveLabel": "Live",
     "whatsapp": "Message Maz on WhatsApp",
     "whatsappDesc": "Opens with your conversation context pre-filled",
