@@ -179,3 +179,108 @@ export function textToSSEStream(text) {
     },
   });
 }
+
+// ── "Ask Maz" marker ─────────────────────────────────────────────────────────
+// The model ends a reply with [ASK_MAZ: topic] when its knowledge didn't cover
+// the question. This filter removes the marker from the stream (the visitor
+// never sees it) and reports it once the reply is complete.
+
+const MARKER = '[ASK_MAZ';
+const MARKER_RE = /\s*\[ASK_MAZ(?::\s*([^\]\n]{0,200}))?\]/g;
+const MAX_MARKER_LEN = 220;
+
+/** Split text into what is safe to show now and what must be held back (a possible marker start). */
+export function splitMarkerTail(text) {
+  const i = text.lastIndexOf('[');
+  if (i === -1) return [text, ''];
+  const tail = text.slice(i);
+  const couldBeMarker = tail.length < MARKER.length
+    ? MARKER.startsWith(tail)
+    : tail.startsWith(MARKER) && !tail.includes(']') && tail.length < MAX_MARKER_LEN;
+  return couldBeMarker ? [text.slice(0, i), tail] : [text, ''];
+}
+
+/**
+ * TransformStream over normalised SSE: strips [ASK_MAZ...] markers and calls
+ * onDone({ flagged, topics, text }) when the reply ends.
+ */
+export function askMazFilter(onDone = () => {}) {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let pending = '';
+  let full = '';
+  const topics = [];
+  let flagged = false;
+  let finished = false;
+
+  const stripMarkers = () => {
+    pending = pending.replace(MARKER_RE, (_, topic) => {
+      flagged = true;
+      if (topic && topic.trim()) topics.push(topic.trim());
+      return '';
+    });
+  };
+
+  const emitSafe = (controller, final) => {
+    stripMarkers();
+    let out;
+    if (final) {
+      // An unterminated marker at the very end still counts.
+      const i = pending.indexOf(MARKER);
+      if (i !== -1) {
+        flagged = true;
+        const topic = pending.slice(i + MARKER.length).replace(/^:\s*/, '').trim();
+        if (topic) topics.push(topic);
+        pending = pending.slice(0, i);
+      }
+      out = pending.replace(/\s+$/, '');
+      pending = '';
+    } else {
+      [out, pending] = splitMarkerTail(pending);
+    }
+    if (out) {
+      full += out;
+      controller.enqueue(sseChunk(out));
+    }
+  };
+
+  const finish = (controller) => {
+    if (finished) return;
+    finished = true;
+    emitSafe(controller, true);
+    controller.enqueue(SSE_DONE);
+    try {
+      onDone({ flagged, topics, text: full });
+    } catch {
+      // never break the reply because of logging
+    }
+  };
+
+  return new TransformStream({
+    transform(chunk, controller) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      for (const line of lines) {
+        if (finished || !line.startsWith('data: ')) continue;
+        const data = line.slice(6).trim();
+        if (data === '[DONE]') {
+          finish(controller);
+          continue;
+        }
+        try {
+          const text = JSON.parse(data).choices?.[0]?.delta?.content ?? '';
+          if (text) {
+            pending += text;
+            emitSafe(controller, false);
+          }
+        } catch {
+          // ignore
+        }
+      }
+    },
+    flush(controller) {
+      finish(controller);
+    },
+  });
+}
