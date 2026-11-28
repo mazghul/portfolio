@@ -27,10 +27,9 @@
 
   .line{ position:absolute; z-index:2; left:40px; top:34%; max-width:340px; font-weight:500; font-size:clamp(18px,1.9vw,26px); line-height:1.3; }
 
-  .name{ position:absolute; z-index:2; left:0; bottom:7vh; white-space:nowrap; display:flex;
-    font-size:17vw; font-weight:500; letter-spacing:-.05em; line-height:.8; animation:slide 32s linear infinite; }
-  .name span{ padding-right:.25em; }
-  @keyframes slide{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+  .name{ position:absolute; z-index:2; left:32px; right:32px; bottom:6vh; white-space:nowrap;
+    font-size:11.4vw; font-weight:500; letter-spacing:-.05em; line-height:.82; }
+  .br-sm{ display:none; }
 
   .meta{ position:absolute; z-index:2; right:40px; bottom:20px; font-size:12px; opacity:.75; }
 
@@ -41,10 +40,11 @@
     nav ul{ gap:18px; }
     nav li.hide-sm{ display:none; }
     .line{ left:22px; right:22px; top:auto; bottom:23vh; max-width:none; font-size:19px; }
-    .name{ font-size:27vw; bottom:6vh; }
+    .name{ left:18px; right:18px; font-size:20vw; bottom:6vh; }
+    .br-sm{ display:inline; }
+    .line{ bottom:31vh; }
     .meta{ left:22px; right:auto; bottom:2.2vh; }
   }
-  @media (prefers-reduced-motion:reduce){ .name{ animation:none; } }
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@
 
   <h1 class="line">Head of Engineering.<br>I build apps, and the teams that build them.</h1>
 
-  <div class="name" aria-hidden="true"><span>Mazhar Syed Asan —</span><span>Mazhar Syed Asan —</span></div>
+  <div class="name" aria-hidden="true">Mazhar <br class="br-sm">Syed Asan</div>
   <p class="meta">Abu Dhabi · scroll ↓</p>
 </header>
 </body>
