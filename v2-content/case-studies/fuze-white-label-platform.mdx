@@ -1,0 +1,86 @@
+---
+title: "Four codebases, one platform"
+company: "Fuze Holdings"
+role: "Senior Software Engineer → Tech Lead → Head of Engineering"
+period: "Jun 2024 – Present"
+summary: "When I joined Fuze, four brands ran on four copied codebases. I proposed one white-label React Native platform and led the team that built it. Eight apps now run on it, and a new brand takes three to four days of engineering."
+tags: ["React Native", "Expo", "White-label", "Architecture", "Leadership", "TypeScript", "AWS"]
+cover: "/media/fuze/cover.jpg"
+draft: true
+---
+
+## The problem
+
+When I joined Fuze in June 2024, the company had four brands, and each one ran on its own copied codebase. That meant every feature was built four times.
+
+It was slow and expensive, and every new brand would have meant another copy to build and keep up to date.
+
+> **TODO (Maz):** confirm how the four copies came about (one app copied three times, or separate builds that started from the same base) and roughly how far apart they had drifted.
+
+## Constraints
+
+A release to one shared platform reaches every app at once. A mistake that used to break one app could now break all of them, so the release process had to get stricter, not looser.
+
+We keep the team lean and we take on hard deadlines, so the work has to be planned to meet them.
+
+Launch dates also depend on things outside engineering, mainly app store review and each brand's legal documents.
+
+> **TODO (Maz):** confirm the team size when the platform work started, whether the existing apps had to keep shipping during the build, and whether there was a fixed deadline for the first brand on the new platform.
+
+> **TODO (Maz):** confirm what has to differ per brand (name, look, content, subscription setup, features) so this section can describe it accurately.
+
+## What I decided and why
+
+I proposed replacing the four copies with one white-label React Native platform. A brand becomes configuration and content on top of a shared core, instead of a separate codebase.
+
+The reasoning was simple. If a feature is built once, every brand gets it. If a bug is fixed once, it is fixed everywhere. And a new brand stops being a new project and becomes a setup task.
+
+> **TODO (Maz):** confirm why React Native and Expo were the right base for the platform (for example, whether the four existing apps already used them).
+
+Because one change now reaches all eight apps, I run release approval through a change advisory board. Engineers use AI agents for first drafts and tests, but every change is read and owned by an engineer, gets an automated AI review, and passes the board before it ships.
+
+> **TODO (Maz):** confirm how a brand is defined on the platform (for example a config file per brand, theme tokens in Tamagui, feature flags, remote config) and how per-brand builds are produced with EAS.
+
+## What I built
+
+I led the team that built the platform, and I stayed hands-on with the complex mobile and web work.
+
+The apps are built with React Native, Expo and TypeScript, with Tamagui for the shared UI and TanStack Query for data. The backend is a set of AWS microservices with GraphQL, Node.js and PostgreSQL. Subscriptions run through Adapty and Stripe, messaging through Customer.io, and Firebase, Mixpanel and Sentry cover analytics and errors. Builds and checks run on EAS and GitHub Actions.
+
+Replacing several paid third-party services with our own builds cut our costs and keeps the team lean.
+
+> **TODO (Maz):** name which third-party services were replaced, and add an approximate saving if you are happy to share one.
+
+The platform is not only for fitness. Proshop takes it into golf, with video coaching, round tracking and course maps for more than 40,000 courses. Voxa and InOne are being built on it now, and Plate, a food social app, is close to launch.
+
+We also brought AI into the products: an AI coach in the fitness apps, personalised recommendations in Moon Mind, and an assistant for creators.
+
+The newest piece is a web platform for smaller creators. A creator can set up their own site and installable web app in a day or two, with no app store or company registration and without needing our team. When a creator grows, they move up to a full white-label app. It is a Turborepo monorepo with Next.js, React and a shared design system.
+
+> **Diagram (built in code):** four separate app codebases folding into one shared core with brand configuration on top, then branching out to the live apps. See `assets-checklist.md`.
+
+## Result
+
+A new brand now takes three to four days of engineering and goes live in about a week, depending on app store review and legal documents.
+
+Eight apps are live on the platform, from fitness brands like Get It Done and GrowGirl to Proshop for golf. Together they have more than 2,000 active paying subscribers.
+
+Along the way my role changed. I joined as a Senior Software Engineer in June 2024, became Tech Lead in November 2024 and Head of Engineering in April 2025. I report to the CEO and lead a team of ten. I own hiring, performance reviews, the engineering budget and release decisions, and I hired most of the current team, including the remote contract developers.
+
+> **TODO (Maz):** confirm the names of all eight live apps before they appear here or on the product wall.
+
+---
+
+## TODO (Maz): Alternatives I considered
+
+Leave this for Maz to write in his own words. Some questions to start from:
+
+- Did you consider merging the four copies step by step, or keeping them and sharing code through packages, instead of building one platform? Why did you rule that out?
+- Was going native, Flutter or a web-first approach ever on the table for the platform, or was staying on React Native and Expo obvious from the start?
+- How did you convince the CEO and the team that this was worth the time, while the existing apps still had to ship?
+
+## TODO (Maz): What I'd do differently today
+
+- What would you set up earlier if you started the platform again: the release process, automated tests, the brand configuration model, something else?
+- Is there a part of the platform that turned out harder to customise per brand than you expected?
+- Knowing the creator web platform was coming, would you have shaped the mobile platform differently?
