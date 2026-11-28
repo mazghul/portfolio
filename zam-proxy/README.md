@@ -160,18 +160,15 @@ Everything marked `needsConfirmation: true` in the knowledge files. ZAM already 
 
 **About you (`knowledge/about.js`)** — restored from ZAM's old prompt:
 - Background: roots in Tirunelveli, grew up in Jeddah, dad at Saudi Aramco.
-- Languages: Tamil (native), English (fluent), Arabic (grew up with it). How good is your Arabic?
+- Languages: Tamil (native), English (fluent), Arabic (grew up with it), Hindi (on Proxify). How good are your Arabic and Hindi?
 - Age: early 30s, graduated 2016.
-- Availability: open to roles, notice about 1 to 2 weeks (ZAM hedges this as "may have changed").
+- Availability: open to roles, notice about 1 to 2 weeks (ZAM hedges this as "may have changed"). LinkedIn says open to work (recruiters only), Proxify says unavailable. Which is current?
 - Target roles: Head of Engineering, Head of Mobile, Tech Lead, Principal, senior hands-on; CTO at the right early-stage company; full-time, contract or hybrid.
 - Location: Abu Dhabi; relocation not written down. Would you relocate?
 - Work style and preferences: TypeScript, React Native, AWS, async work, unblocking stuck teams.
 - Interests: Arabic food, travel list, mountains, gym.
-- Degree: your old notes say Electronics and **Instrumentation**, a newer answer says Electronics and **Communication**. Which is right? (ZAM currently says "electronics" only.)
-- Internships: Scania 2015 is confirmed; is the "Android app for after-sales work hours" detail right? Saudi Aramco Luberef instrumentation internship 2015?
-- Certifications: HIPAA, Security Awareness (Accountable HQ 2023), Cambridge Business English. Still want them mentioned?
-- LinkedIn recommendations from Khaleel M. and Cassio Pereira: OK to quote?
-- Early projects: telematics final-year project, Python/Selenium scraper, Intesy symposium website.
+
+Confirmed from LinkedIn on 29 Nov 2026 (no longer flagged): degree (Electronics and Instrumentation), internships (Luberef 2015, Scania 2016), certificates, recommendations (public on the site), early projects.
 
 **Profile**
 - Amanah Gold (2025 to 2026): ZAM says it exists but has no details. Add a line when you're ready.
