@@ -1,0 +1,98 @@
+# ZAM worker: test on every PR, deploy to Cloudflare when zam-proxy/ changes on main.
+# One-time setup (repo secrets etc.) is described in zam-proxy/README.md.
+# The website itself deploys through Cloudflare Pages and is not touched here.
+name: ZAM worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'zam-proxy/**'
+      - '.github/workflows/zam-worker.yml'
+  pull_request:
+    paths:
+      - 'zam-proxy/**'
+      - '.github/workflows/zam-worker.yml'
+  workflow_dispatch:
+    inputs:
+      sync_secrets:
+        description: 'Also copy the ZAM secrets from GitHub to the worker (only the ones that are set)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_VERSION: 4.169.0
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zam-proxy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: npm test
+      - name: Check the bundle builds
+        run: npx --yes wrangler@${{ env.WRANGLER_VERSION }} deploy --dry-run --outdir dist
+
+  deploy:
+    name: Deploy
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: zam-worker-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: zam-proxy
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Cloudflare secrets are set
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets (see zam-proxy/README.md)."
+            exit 1
+          fi
+      - name: Deploy worker
+        run: npx --yes wrangler@${{ env.WRANGLER_VERSION }} deploy
+
+      # Manual runs only: copy ZAM's own secrets to the worker. Values go in on
+      # stdin, never on the command line, and empty ones are skipped.
+      - name: Sync worker secrets
+        if: github.event_name == 'workflow_dispatch' && inputs.sync_secrets
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ZAM_ADMIN_TOKEN: ${{ secrets.ZAM_ADMIN_TOKEN }}
+          ZAM_NOTIFY_URL: ${{ secrets.ZAM_NOTIFY_URL }}
+          ZAM_TELEGRAM_CHAT_ID: ${{ secrets.ZAM_TELEGRAM_CHAT_ID }}
+          ZAM_IP_SALT: ${{ secrets.ZAM_IP_SALT }}
+        run: |
+          for name in GROQ_API_KEY ZAM_ADMIN_TOKEN ZAM_NOTIFY_URL ZAM_TELEGRAM_CHAT_ID ZAM_IP_SALT; do
+            value="${!name}"
+            if [ -n "$value" ]; then
+              printf '%s' "$value" | npx --yes wrangler@${{ env.WRANGLER_VERSION }} secret put "$name"
+              echo "Set $name"
+            else
+              echo "Skipped $name (not set in GitHub)"
+            fi
+          done
+
+      - name: Smoke test
+        run: |
+          sleep 5
+          curl -fsS https://zam-proxy.mazghul.workers.dev/health
