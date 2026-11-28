@@ -102,6 +102,7 @@ export function AskMaz() {
   const [leadSubmitting, setLeadSubmitting] = useState(false);
 
   const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<ISpeechRecognition | null>(null);
 
   const speechSupported =
@@ -111,6 +112,14 @@ export function AskMaz() {
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, leadStep]);
+
+  // Grow the input with its content (up to its max height), shrink after sending
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  }, [input, open]);
 
   useEffect(() => {
     const handler = () => setOpen(true);
@@ -513,16 +522,23 @@ export function AskMaz() {
             {/* Input row */}
             <div className="flex items-center gap-2 px-4 py-3"
               style={{ borderTop: (listening || micError) ? 'none' : '1px solid var(--border)' }}>
-              <input
-                type="text"
+              <textarea
+                ref={inputRef}
+                rows={1}
                 placeholder={listening ? t('zam.listeningPlaceholder') : t('zam.placeholder')}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter' && !busy) send(input); }}
+                onKeyDown={(e) => {
+                  // Enter sends, Shift+Enter adds a new line (pasted job descriptions keep theirs)
+                  if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    if (!busy) send(input);
+                  }
+                }}
                 disabled={busy}
                 maxLength={10000}
-                className="flex-1 bg-transparent text-sm outline-none"
-                style={{ color: 'var(--text)', fontFamily: 'Kanit, sans-serif' }}
+                className="flex-1 bg-transparent text-sm outline-none resize-none leading-relaxed"
+                style={{ color: 'var(--text)', fontFamily: 'Kanit, sans-serif', maxHeight: '120px', overflowY: 'auto' }}
               />
 
               {/* Mic */}
