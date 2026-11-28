@@ -16,6 +16,7 @@
  */
 import { buildSystemPrompt } from './prompt.js';
 import { LIMITS, validateChatBody, fencePastedText, looksLikeLongPaste } from './validate.js';
+export { ZamState } from './store.js';
 import { readConfig, modelLabel, providerChain, callProvider } from './providers.js';
 
 // Allowed origins — add your deployed portfolio URL here

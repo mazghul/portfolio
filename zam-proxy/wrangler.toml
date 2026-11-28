@@ -1,12 +1,23 @@
 name = "zam-proxy"
 main = "index.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2025-06-01"
 
 # Cloudflare Workers AI. Free daily allowance, no API key. Used as the
 # fallback when Groq fails or hits its free-tier limit (or as the primary
 # provider with ZAM_PROVIDER = "workers-ai").
 [ai]
 binding = "AI"
+
+# Durable state: rate limits, daily budget, unanswered questions, health.
+# SQLite-backed Durable Object, available on the free plan. The migration
+# creates it on the first deploy; nothing to set up by hand.
+[[durable_objects.bindings]]
+name = "ZAM_STATE"
+class_name = "ZamState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ZamState"]
 
 # Model settings. Change these and run `npx wrangler deploy` to switch models,
 # no code changes needed. See README.md.
