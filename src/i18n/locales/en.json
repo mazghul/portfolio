@@ -18,8 +18,8 @@
     "zamDesc": "Maz's personal AI — ask anything",
     "stats": {
       "years": "Years",
-      "apps": "Apps Shipped",
-      "engineers": "Engineers Led",
+      "apps": "Live Apps",
+      "engineers": "Team Size",
       "industries": "Industries"
     }
   },
@@ -31,8 +31,8 @@
     "skills": "Skills & Technologies",
     "stats": {
       "years": "Years Experience",
-      "apps": "Apps Shipped",
-      "engineers": "Engineers Led",
+      "apps": "Live Apps",
+      "engineers": "Team Size",
       "industries": "Industries"
     }
   },

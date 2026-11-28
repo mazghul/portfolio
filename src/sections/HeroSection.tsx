@@ -12,8 +12,8 @@ const CV_URL = '/Maz-Resume-2026.pdf';
 
 const STAT_KEYS = [
   { to: 10, suffix: '+', key: 'hero.stats.years' },
-  { to: 20, suffix: '+', key: 'hero.stats.apps' },
-  { to: 10, suffix: '+', key: 'hero.stats.engineers' },
+  { to: 8,  suffix: '',  key: 'hero.stats.apps' },
+  { to: 10, suffix: '',  key: 'hero.stats.engineers' },
   { to: 6,  suffix: '',  key: 'hero.stats.industries' },
 ];
 

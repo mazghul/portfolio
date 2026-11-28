@@ -18,8 +18,8 @@
     "zamDesc": "L'IA personnelle de Maz — posez n'importe quelle question",
     "stats": {
       "years": "Ans",
-      "apps": "Apps livrées",
-      "engineers": "Ingénieurs encadrés",
+      "apps": "Apps en ligne",
+      "engineers": "Taille de l'équipe",
       "industries": "Secteurs"
     }
   },
@@ -31,8 +31,8 @@
     "skills": "Compétences & Technologies",
     "stats": {
       "years": "Ans d'expérience",
-      "apps": "Apps livrées",
-      "engineers": "Ingénieurs encadrés",
+      "apps": "Apps en ligne",
+      "engineers": "Taille de l'équipe",
       "industries": "Secteurs"
     }
   },
