@@ -23,7 +23,7 @@ export const ABOUT = [
   {
     id: 'languages',
     keywords: ['language', 'languages', 'speak', 'speaks', 'arabic', 'tamil', 'english', 'hindi', 'fluent', 'mother tongue', 'native language', 'bilingual'],
-    text: 'Speaks Tamil (native), English (fluent, works in it every day) and Arabic (grew up with it in Saudi Arabia). Exact Arabic level not written down.',
+    text: 'Speaks Tamil (native), English (fluent, works in it every day), Arabic (grew up with it in Saudi Arabia) and Hindi. Exact Arabic and Hindi levels not written down.',
     needsConfirmation: true,
   },
   {
@@ -72,32 +72,27 @@ export const ABOUT = [
   {
     id: 'education-detail',
     keywords: ['degree', 'education', 'university', 'college', 'study', 'studied', 'engineering degree', 'instrumentation', 'electronics', 'communication', 'bits', 'pilani', 'iot', 'national engineering college'],
-    text: 'Bachelor of Engineering in electronics from National Engineering College (Anna University), 2012 to 2016 (exact branch not confirmed). PG Program in IoT from BITS Pilani WILP (2018 to 2019), covering embedded systems, ARM Cortex, Raspberry Pi, Arduino and cloud. Started in IoT and instrumentation before building apps pulled him into software.',
-    needsConfirmation: true,
+    text: 'Bachelor of Engineering in Electronics and Instrumentation Engineering from National Engineering College, Kovilpatti (Anna University), 2012 to 2016, First Class with Distinction. PG Program in IoT from BITS Pilani WILP (2018 to 2019), covering embedded systems, ARM Cortex, Raspberry Pi, Arduino and cloud, with a six-week capstone IoT prototype. Started in IoT and instrumentation before building apps pulled him into software.',
   },
   {
     id: 'internships',
     keywords: ['intern', 'internship', 'internships', 'scania', 'first job', 'early career', 'luberef', 'aramco'],
-    text: 'Did an internship at Scania in 2015 (confirmed; not on the resume). His older notes say he built an Android app there for the after-sales team to log work hours, and that he did an instrumentation internship at Saudi Aramco Luberef in Jeddah in 2015.',
-    needsConfirmation: true,
+    text: 'Two internships, not on the resume. Saudi Aramco Base Oil Company (Luberef), Jeddah, April to June 2015: instrumentation and control, working with PLC, Yokogawa DCS and SCADA systems. Scania Commercial Vehicles India, Bengaluru, March to May 2016: built an Android app with Firebase for the after-sales team to log on-site attendance, daily work and photos of serviced vehicles.',
   },
   {
     id: 'certifications',
     keywords: ['certificate', 'certificates', 'certification', 'certifications', 'certified', 'hipaa', 'cambridge', 'security awareness'],
-    text: 'HIPAA certificate (Accountable HQ, 2023), Security Awareness certificate (Accountable HQ, 2023) and the Cambridge Business English Certificate.',
-    needsConfirmation: true,
+    text: 'HIPAA certificate (Accountable HQ, November 2023, valid to 2033), the Cambridge Business English Certificate, and a Security Awareness certificate (Accountable HQ, 2023, now expired).',
   },
   {
     id: 'recommendations',
-    keywords: ['recommendation', 'recommendations', 'reference', 'references', 'endorsement', 'testimonial', 'colleagues say', 'manager say', 'khaleel', 'cassio'],
-    text: 'On LinkedIn, Khaleel M. (his manager at Fuze) wrote: "He\'s the kind of person you want in the room when things get complex: calm under pressure, sharp with data, always thinking about long-term impact." Cassio Pereira (colleague at Carde.io) wrote that his leadership "was integral to our success". Formal references: ask Maz.',
-    needsConfirmation: true,
+    keywords: ['recommendation', 'recommendations', 'reference', 'references', 'endorsement', 'testimonial', 'colleagues say', 'manager say', 'khaleel', 'cassio', 'wael'],
+    text: 'He has 13 LinkedIn recommendations, all quoted on his website. Khaleel Mughal (VP Engineering, his manager at Fuze) wrote: "He\'s the kind of person you want in the room when things get complex: calm under pressure, sharp with data, and always thinking about long-term impact." Wael Naamah (engineer on his Fuze team, 2026) wrote that he "consistently demonstrated strong leadership, ownership, and technical expertise". Cassio Pereira (reported to him at Carde.io) wrote that his leadership "was integral to our success". Formal references: ask Maz.',
   },
   {
     id: 'early-projects',
     keywords: ['telematics', 'telematic', 'arduino', 'scraping', 'scraper', 'selenium', 'intesy', 'early projects', 'college project'],
-    text: 'Early personal projects from his older notes: a vehicle telematics system as his final-year project in 2016 (Android, Arduino, Firebase; he remembers little of the detail), a Python and Selenium news scraper run as a Flask API on a schedule (2018 to 2019), and the website for Intesy, his college symposium (2016).',
-    needsConfirmation: true,
+    text: 'Early projects: an automotive telematics system at college (July 2015 to May 2016), two Android apps talking to an Arduino and sensors over Bluetooth and to Firebase, to track a vehicle\'s location and speed and send it commands; a Python, LXML and Selenium news scraper at Vuedata, run as a scheduled Flask API (2018 to 2019); and the website for Intesy, his college symposium, which he built and hosted end to end (2016).',
   },
   {
     id: 'private',
