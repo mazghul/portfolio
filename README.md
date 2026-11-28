@@ -53,7 +53,9 @@ The worker adds Mazhar's profile (`zam-proxy/profile.js`, written from the resum
 ZAM supports:
 
 - Streaming AI responses (Groq free tier, with Cloudflare Workers AI as fallback).
-- Recruiter mode: paste a job description for an honest fit check.
+- Speaks as the AI version of Maz, in the first person, clearly labelled as an AI.
+- Recruiter mode: paste a job description for an honest fit check, with skills answered by level.
+- Logs questions it couldn't answer and notifies Maz, so the knowledge grows over time.
 - Voice input through `SpeechRecognition` / `webkitSpeechRecognition`.
 - Short offline answers when the worker is not configured or unreachable.
 - Hiring-intent detection.
@@ -99,15 +101,7 @@ VITE_ZAM_PROXY_URL=
 
 ## Deployment
 
-Deploy the Worker proxy:
-
-```bash
-cd zam-proxy
-npx wrangler deploy
-npx wrangler secret put GROQ_API_KEY
-```
-
-Full steps, including how to switch models, are in `zam-proxy/README.md`.
+The ZAM worker deploys automatically: the GitHub Action `.github/workflows/zam-worker.yml` tests it on pull requests and runs `wrangler deploy` when `zam-proxy/` changes on `main`. The one-time setup (Cloudflare token and account ID as GitHub secrets) and how to switch models are in `zam-proxy/README.md`.
 
 Deploy the portfolio:
 
