@@ -154,7 +154,7 @@ export default {
     for (const name of chain) {
       const activeCfg = { ...cfg, provider: name };
       const messages = [
-        { role: 'system', content: buildSystemPrompt({ lang: checked.lang, modelLabel: modelLabel(activeCfg) }) },
+        { role: 'system', content: buildSystemPrompt({ lang: checked.lang, modelLabel: modelLabel(activeCfg), messages: checked.messages, fitCheck: looksLikeLongPaste(checked.messages) }) },
         ...fencePastedText(checked.messages),
       ];
       try {
