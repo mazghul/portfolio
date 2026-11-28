@@ -163,9 +163,10 @@ test('recruiter mode: Head of Engineering JD treats team-run Kubernetes as a mat
   assert.equal(sent.max_tokens, 2200);
   assert.equal(sent.reasoning_effort, 'medium');
   assert.match(system, /- Kubernetes: my team runs it in production; I own the decisions; NOT my own hands-on work; Fuze runs on Kubernetes; his team owns it/);
-  assert.match(system, /For leadership roles, skills my team runs, skills I know well but not hands-on, and small-project or no-experience backend languages, are matches/);
-  assert.match(system, /Never list them as missing/);
-  assert.match(system, /This reads as a leadership role, so/); // role classification shown first
+  assert.match(system, /For leadership roles, team-run skills and lightly known languages are matches I can lead/);
+  assert.match(system, /never announce it/); // role type decided silently
+  assert.match(system, /never suggest interview questions/);
+  assert.doesNotMatch(system, /interview questions that test/);
   assert.match(system, /hands-on in shipped production work: .*React Native.*Next\.js/);
   assert.ok(sent.messages[1].content.includes('<<<PASTED_TEXT'));
 });
@@ -351,4 +352,9 @@ test('prompt: only named live apps, and disclaimers only when asked', () => {
   const { prompt } = buildPrompt({ messages: [{ role: 'user', content: 'What apps have you shipped?' }] });
   assert.match(prompt, /Voxa, InOne and Plate are not live yet/);
   assert.match(prompt, /Don't add disclaimers or the email to other answers/);
+});
+
+test('skills: Redux-Saga is listed, so a job asking for it is a match', () => {
+  const p = buildPrompt({ messages: [{ role: 'user', content: 'Do you know Redux-Saga?' }] }).prompt;
+  assert.match(p, /- Redux-Saga: hands-on in shipped production work/);
 });

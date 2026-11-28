@@ -73,6 +73,7 @@ export const SKILLS = [
   { name: 'Bluetooth LE', aliases: ['ble', 'bluetooth'], level: 'production', where: 'Carbon Health medical devices, Corsica Ferries cabin doors' },
   { name: 'ExoPlayer', aliases: ['video streaming', 'media3'], level: 'production', where: 'Tentkotta' },
   { name: 'Redux and Redux Toolkit', aliases: ['redux', 'redux toolkit', 'rtk', 'rtk query'], level: 'production', where: 'Corsica Ferries, Carde.io, Vuedata' },
+  { name: 'Redux-Saga', aliases: ['redux saga', 'redux-saga', 'sagas', 'saga'], level: 'production', where: 'React Native apps before Redux Toolkit became the standard (confirmed by Maz)' },
   { name: 'TanStack Query / React Query', aliases: ['react query', 'tanstack', 'tanstack query'], level: 'production', where: 'Fuze, Carde.io' },
   { name: 'Tamagui', level: 'production', where: 'Fuze' },
 
