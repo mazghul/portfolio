@@ -9,11 +9,14 @@
  * Levels (strongest first):
  *   production   used in shipped production work
  *   worked       used on real projects, but not a core skill
+ *   leads        his team uses it in production under his leadership; he owns
+ *                the decisions, reviews and priorities around it; not hands-on
  *   familiar     some hands-on exposure, not recent
  *   understands  knows what it is, how it works, when to use it and the
  *                trade-offs; can make the architecture call and direct a team
  *                using it; has not done it hands-on
- *   none         explicitly not (the only level that allows a plain "no")
+ *   none         explicitly not (the only level that allows a plain "no").
+ *                Only Maz adds these; candidates are listed in README.md.
  *
  * Fields:
  *   name      display name
@@ -28,11 +31,12 @@
  * the resume"). Add skills freely; keep entries short, every line is tokens.
  */
 
-export const LEVELS = ['production', 'worked', 'familiar', 'understands', 'none'];
+export const LEVELS = ['production', 'worked', 'leads', 'familiar', 'understands', 'none'];
 
 export const LEVEL_MEANING = {
   production: 'used in shipped production work',
   worked: 'used on real projects, not a core skill',
+  leads: 'his team runs it in production under him; he owns the decisions, reviews and priorities; not hands-on himself',
   familiar: 'some hands-on exposure, not recent',
   understands: 'knows how it works, when to use it and the trade-offs, can make the call and lead a team on it; not hands-on',
   none: 'explicitly no experience',
@@ -97,11 +101,19 @@ export const SKILLS = [
   { name: 'Google Cloud', aliases: ['gcp'], level: 'worked', where: 'BlackBook' },
   {
     name: 'Kubernetes',
-    aliases: ['k8s', 'eks', 'gke', 'aks', 'helm', 'argocd', 'argo cd'],
-    level: 'understands',
-    needsConfirmation: true,
-    notes: "knows how it works and when to use it; hasn't run clusters hands-on; would direct DevOps work on it and could pick it up quickly",
+    aliases: ['k8s', 'eks', 'gke', 'aks', 'helm', 'container orchestration'],
+    level: 'leads',
+    where: 'Fuze runs on Kubernetes; his team owns it',
+    notes: 'he leads it and owns the decisions around it; the hands-on cluster work is done by his engineers',
     adjacent: 'Docker, AWS Lambda and serverless, Terraform, CI/CD with GitHub Actions and EAS',
+  },
+  {
+    name: 'ArgoCD and GitOps',
+    aliases: ['argocd', 'argo cd', 'argo', 'gitops'],
+    level: 'leads',
+    where: 'Fuze deploys with ArgoCD; his team owns it',
+    notes: 'he owns the release decisions; the hands-on setup is done by his engineers',
+    adjacent: 'CI/CD with GitHub Actions and EAS, release approval through a change advisory board',
   },
 
   // ── Integrations ──────────────────────────────────────────────────────────
