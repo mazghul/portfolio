@@ -66,7 +66,7 @@ const EXPERIENCES = [
     highlights: [
       'Sole Android developer for Tentkotta, a streaming service on phones, Android TV, Fire Stick, Kindle and Lyca set-top boxes, with ExoPlayer, PayPal and Stripe.',
       'Lead developer on the Ingredients Online B2B marketplace, built on Vue Storefront and Magento 2, with Salesforce and HubSpot integration.',
-      'Led a team of six on a React Native returns app for Relief Factor, and built the custom Android library inside it.',
+      'For Relief Factor, worked on the move to a Magento 2 and Vue Storefront store, and led a team of six on a React Native returns app with a custom Android library inside it.',
       'Added live video classes to the NEOU Fitness app using Agora.',
     ],
   },
