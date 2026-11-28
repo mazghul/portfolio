@@ -6,7 +6,7 @@ import worker from '../index.js';
 import { LIMITS, validateChatBody, fencePastedText } from '../validate.js';
 import { normaliseSSE, groqBody, readConfig, providerChain } from '../providers.js';
 import { buildSystemPrompt, PASTE_CLOSE } from '../prompt.js';
-import { PROFILE } from '../profile.js';
+import { PROFILE } from '../knowledge/profile.js';
 
 const ORIGIN = 'https://mazhar.pages.dev';
 let ipCounter = 0;

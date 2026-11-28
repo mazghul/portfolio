@@ -3,7 +3,7 @@
  * controls it. Knowledge lives in profile.js; this file holds ZAM's voice,
  * honesty rules and recruiter mode.
  */
-import { PROFILE } from './profile.js';
+import { PROFILE } from './knowledge/profile.js';
 
 /** Language hints the site's language switcher can send. */
 export const LANG_NAMES = {
