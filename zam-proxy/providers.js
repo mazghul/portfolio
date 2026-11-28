@@ -237,6 +237,12 @@ export function askMazFilter(onDone = () => {}) {
       pending = '';
     } else {
       [out, pending] = splitMarkerTail(pending);
+      // Hold back trailing whitespace too, so a marker at the end leaves no dangling space.
+      const ws = out.match(/\s+$/);
+      if (ws) {
+        pending = ws[0] + pending;
+        out = out.slice(0, -ws[0].length);
+      }
     }
     if (out) {
       full += out;
