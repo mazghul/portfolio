@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maz · Products</title>
+<meta name="description" content="Mazhar Syed Asan (Maz), Head of Engineering at Fuze. Mobile, web and backend products shipped across healthcare, trading, travel, fitness and golf.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<script>
+  // Apply a saved theme before first paint. Default follows the OS.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --sheet: #ececea;
+  --ink: #0f1114;
+  --ink-2: #474c55;
+  --ink-3: #61666f;
+  --rule: #dadad6;
+  --rule-2: #c9c9c4;
+  --navy: #14254a;
+  --teal: #0f8a8a;
+  --teal-ink: #0b6e6e;
+  --link: #14254a;
+  --bezel: #16181c;
+  --bezel-edge: #2c2f35;
+  --stage-a: #ededeb;
+  --stage-b: #e2e2df;
+  --shadow: 0 1px 1px rgb(0 0 0 / .06), 0 18px 30px -18px rgb(0 0 0 / .35);
+  --sheet-story: #ffffff;
+  /* placeholder screen recipe (hue comes from each tile's --h) */
+  --ph-l: 96.5%; --ph-c: .016;
+  --ph-ink-l: 42%; --ph-acc-l: 56%; --ph-soft-l: 90%; --ph-name-l: 30%;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: 16px;
+  --max: 1280px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c0e; --surface: #131418; --sheet: #101114;
+    --ink: #eceef1; --ink-2: #aab0b9; --ink-3: #8b919b;
+    --rule: #23262b; --rule-2: #31353b;
+    --navy: #a9bbe6; --teal: #43b5ae; --teal-ink: #5cc6bf; --link: #c3d0f0;
+    --bezel: #050506; --bezel-edge: #34373d;
+    --stage-a: #15171a; --stage-b: #0f1012;
+    --shadow: 0 1px 0 rgb(255 255 255 / .04) inset, 0 22px 36px -20px rgb(0 0 0 / .9);
+    --sheet-story: #1b1d22;
+    --ph-l: 23%; --ph-c: .02; --ph-ink-l: 76%; --ph-acc-l: 72%; --ph-soft-l: 31%; --ph-name-l: 90%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0c0e; --surface: #131418; --sheet: #101114;
+  --ink: #eceef1; --ink-2: #aab0b9; --ink-3: #8b919b;
+  --rule: #23262b; --rule-2: #31353b;
+  --navy: #a9bbe6; --teal: #43b5ae; --teal-ink: #5cc6bf; --link: #c3d0f0;
+  --bezel: #050506; --bezel-edge: #34373d;
+  --stage-a: #15171a; --stage-b: #0f1012;
+  --shadow: 0 1px 0 rgb(255 255 255 / .04) inset, 0 22px 36px -20px rgb(0 0 0 / .9);
+  --sheet-story: #1b1d22;
+  --ph-l: 23%; --ph-c: .02; --ph-ink-l: 76%; --ph-acc-l: 72%; --ph-soft-l: 31%; --ph-name-l: 90%;
+  color-scheme: dark;
+}
+@media (min-width: 720px) { :root { --gutter: 32px; } }
+@media (min-width: 1100px) { :root { --gutter: 48px; } }
+
+/* ── Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.55;
+  font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink-3); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* ── Header ─────────────────────────────────────────────── */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--navy); display: grid; place-items: center; }
+.brand-mark::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+:root[data-theme="dark"] .brand-mark, :root:not([data-theme="light"]) .brand-mark { }
+.nav { display: none; gap: 22px; margin-left: 8px; }
+.nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.nav a:hover { color: var(--ink); }
+.top-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--rule-2); background: transparent; color: var(--ink);
+  font: 500 14px/1 var(--font); text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--ink-3); }
+.btn--solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn--solid:hover { opacity: .9; }
+.theme-btn { width: 34px; padding: 0; justify-content: center; }
+.theme-btn svg { width: 16px; height: 16px; }
+@media (min-width: 760px) { .nav { display: flex; } }
+
+/* ── Intro ──────────────────────────────────────────────── */
+.intro { padding: 44px 0 40px; }
+.byline { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; }
+.byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.byline-name { font-weight: 600; line-height: 1.25; }
+.byline-role { color: var(--ink-3); font-size: 14px; line-height: 1.3; }
+.intro h1 {
+  font-size: clamp(40px, 9.6vw, 100px); line-height: .98; letter-spacing: -.045em; font-weight: 600;
+  margin: 0; max-width: 16ch; text-wrap: balance;
+}
+.intro h1 .soft { color: var(--ink-3); font-weight: 400; }
+.intro-grid { display: grid; gap: 28px; margin-top: 32px; }
+.lede {
+  font-family: var(--serif); font-size: clamp(21px, 2.2vw, 26px); line-height: 1.42; color: var(--ink);
+  margin: 0; max-width: 34em; font-optical-sizing: auto;
+}
+.lede::first-letter { }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+.facts li { padding: 14px 0 14px; border-bottom: 1px solid var(--rule); }
+.facts li:nth-child(odd) { padding-right: 12px; }
+.facts li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+.facts b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.facts span { color: var(--ink-3); font-size: 14px; line-height: 1.35; display: block; margin-top: 2px; }
+@media (min-width: 960px) {
+  .intro { padding: 72px 0 56px; }
+  .intro-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; margin-top: 44px; align-items: start; }
+  .facts { margin-top: 6px; }
+}
+
+/* ── Product wall (contact sheet) ───────────────────────── */
+.wall { padding: 8px 0 72px; }
+.sheet { position: relative; background: var(--sheet); border-radius: 4px; padding: 22px 14px 18px; }
+.crop { position: absolute; width: 14px; height: 14px; border-color: var(--ink-3); border-style: solid; border-width: 0; opacity: .55; }
+.crop.tl { top: -7px; left: -7px; border-top-width: 1px; border-left-width: 1px; }
+.crop.tr { top: -7px; right: -7px; border-top-width: 1px; border-right-width: 1px; }
+.crop.bl { bottom: -7px; left: -7px; border-bottom-width: 1px; border-left-width: 1px; }
+.crop.br { bottom: -7px; right: -7px; border-bottom-width: 1px; border-right-width: 1px; }
+.wall-head { display: grid; gap: 14px; padding: 0 2px 22px; }
+.wall-head h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.05; margin: 0; font-weight: 600; }
+.wall-head p { margin: 0; color: var(--ink-2); max-width: 46em; }
+.sheet-meta { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); padding: 8px 2px; margin-bottom: 18px; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 22px; }
+.chip {
+  font: 500 13px/1 var(--font); color: var(--ink-2); background: transparent; cursor: pointer;
+  border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 12px;
+}
+.chip:hover { color: var(--ink); border-color: var(--ink-3); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; grid-auto-flow: row dense;
+}
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 18px; } .sheet { padding: 28px 24px 22px; } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 28px; } .sheet { padding: 36px 40px 28px; } .wall-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+.tile--tv { grid-column: span 2; }
+.tile { transition: opacity .25s ease; }
+.tile.is-dim { opacity: .22; }
+.tile-btn {
+  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; margin: 0;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.tile-btn:focus-visible { outline-offset: 6px; border-radius: 10px; }
+
+/* Devices */
+.device { position: relative; isolation: isolate; display: block; background: var(--bezel); box-shadow: var(--shadow); }
+.device::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--bezel-edge); pointer-events: none; z-index: 2; }
+.device--phone { aspect-ratio: 9 / 19; border-radius: 13% / 6.2%; padding: 3.2%; }
+.device--phone .screen { border-radius: 10.5% / 5%; }
+.device--phone::after { /* camera pill */
+  content: ""; position: absolute; top: 3.2%; left: 50%; transform: translate(-50%, 70%);
+  width: 28%; height: 2.3%; border-radius: 99px; background: var(--bezel); z-index: 3;
+}
+.tile--tv .tile-btn { justify-content: flex-start; }
+.device--tv { aspect-ratio: 16 / 9.6; border-radius: 6px; padding: 1.6%; margin-top: auto; }
+.device--tv .screen { border-radius: 2px; }
+.tile--tv .device--tv { margin: 0; }
+.tile--tv .tv-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.device--tv + .stand, .stand { display: block; width: 22%; height: 10px; margin: 0 auto; border-bottom: 2px solid var(--rule-2); border-left: 2px solid transparent; }
+
+.screen {
+  position: relative; display: block; height: 100%; overflow: hidden; container-type: inline-size;
+  --ph-bg: oklch(var(--ph-l) var(--ph-c) var(--h));
+  --m: oklch(var(--ph-ink-l) .03 var(--h));
+  --m-acc: oklch(var(--ph-acc-l) .085 var(--h));
+  --m-soft: oklch(var(--ph-soft-l) .03 var(--h));
+  background: var(--ph-bg);
+}
+.ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 18cqw 9cqw 9cqw; color: var(--m); }
+.ph-name { font-weight: 600; font-size: max(9px, 8.4cqw); letter-spacing: -.02em; line-height: 1.1; text-align: center; color: oklch(var(--ph-name-l) .03 var(--h)); }
+.ph svg { width: 100%; flex: 1; min-height: 0; margin: 7cqw 0; overflow: visible; }
+.ph-tag { font-family: var(--mono); font-size: max(8px, 5.4cqw); letter-spacing: .02em; color: var(--m); border-top: 1px dashed currentColor; padding-top: 4cqw; width: 100%; text-align: center; }
+.device--tv .ph { padding: 4cqw 4cqw 3cqw; }
+.device--tv .ph-name { font-size: max(9px, 3.4cqw); }
+.device--tv .ph svg { margin: 2cqw 0; }
+.device--tv .ph-tag { font-size: max(8px, 2.2cqw); padding-top: 1.6cqw; }
+.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* motif strokes */
+.ph svg, .mot { fill: none; stroke: var(--m); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.mot .a { stroke: var(--m-acc); stroke-width: 2; }
+.mot .f { fill: var(--m-soft); }
+.mot .af { fill: var(--m-acc); stroke: none; }
+.mot .d { stroke-dasharray: 2 3; }
+
+/* Story sheet: slides up inside the screen, like a native bottom sheet */
+.story {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  background: var(--sheet-story); color: var(--ink); border-radius: 14px 14px 0 0;
+  padding: 12px 12px 14px; font-size: 13.5px; line-height: 1.4; text-wrap: pretty;
+  border-top: 1px solid var(--rule);
+  transform: translateY(8px); opacity: 0; visibility: hidden;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), opacity .2s ease, visibility 0s linear .28s;
+}
+.story::before { content: ""; display: block; width: 26px; height: 3px; border-radius: 3px; background: var(--rule-2); margin: -4px auto 9px; }
+.story-co { display: block; font-family: var(--mono); font-size: 11px; color: var(--teal-ink); margin-bottom: 4px; letter-spacing: .01em; }
+.device--tv .story { border-radius: 6px 6px 0 0; }
+@media (hover: hover) { .tile-btn:hover .story { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; } }
+.tile-btn:focus-visible .story, .tile-btn[aria-expanded="true"] .story { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+
+.cap { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; margin-top: 12px; align-items: baseline; }
+.cap-n { font-family: var(--mono); font-size: 11px; color: var(--ink-3); grid-row: span 2; }
+.cap-name { font-weight: 600; font-size: 15px; line-height: 1.25; letter-spacing: -.01em; }
+.cap-ind { color: var(--ink-3); font-size: 13px; line-height: 1.3; }
+.wall-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--rule-2); margin-top: 30px; padding-top: 10px; }
+
+/* ── Selected work: one showcase row ────────────────────── */
+.work { padding: 24px 0 96px; }
+.work-label { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 28px; }
+.work-label h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0; }
+.show { display: grid; gap: 32px; }
+.stage {
+  position: relative; border-radius: 22px; overflow: hidden; min-height: 380px;
+  background: linear-gradient(180deg, var(--stage-a), var(--stage-b));
+  display: flex; justify-content: center; align-items: flex-end; gap: 0; padding: 44px 12px 30px;
+}
+.stage-phone { margin: 0; text-align: center; flex: 0 0 auto; }
+.stage-phone .device { width: clamp(96px, 25vw, 172px); }
+.stage-phone--c .device { width: clamp(118px, 31vw, 218px); }
+.stage-phone--l { margin-right: -2.5%; margin-bottom: 18px; }
+.stage-phone--r { margin-left: -2.5%; margin-bottom: 18px; }
+.stage-phone--c { position: relative; z-index: 1; }
+.stage-phone figcaption { font-size: 12px; color: var(--ink-3); margin-top: 10px; font-family: var(--mono); }
+.stage-note { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 12px; }
+.show-text .kicker { color: var(--teal-ink); font-family: var(--mono); font-size: 12px; margin: 0 0 14px; }
+.show-text h3 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 18px; font-weight: 600; text-wrap: balance; }
+.show-text p { color: var(--ink-2); margin: 0 0 16px; max-width: 36em; }
+.show-facts { list-style: none; padding: 0; margin: 24px 0 28px; border-top: 1px solid var(--rule); }
+.show-facts li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.show-facts b { font-weight: 600; }
+.show-facts span { color: var(--ink-2); }
+.more { font-weight: 500; text-decoration: none; color: var(--ink); display: inline-flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.more:hover { gap: 12px; }
+@media (min-width: 960px) {
+  .work { padding: 40px 0 120px; }
+  .show { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+  .stage { min-height: 600px; padding-bottom: 44px; }
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.foot { border-top: 1px solid var(--rule); padding: 56px 0 40px; }
+.foot h2 { font-size: clamp(30px, 4.6vw, 56px); letter-spacing: -.04em; line-height: 1.02; margin: 0 0 14px; font-weight: 600; }
+.foot p { color: var(--ink-2); margin: 0 0 22px; max-width: 34em; }
+.mail { font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.foot-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); }
+@media (min-width: 960px) { .foot-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; } .foot-links { justify-content: flex-end; margin-top: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#wall">Skip to the product wall</a>
+
+<!-- Motif sprite: abstract, line-drawn suggestions of each product's UI. Not real screens. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="calrow"><circle cx="20" cy="0" r="3.2"/><circle cx="30" cy="0" r="3.2"/><circle cx="40" cy="0" r="3.2"/><circle cx="50" cy="0" r="3.2"/><circle cx="60" cy="0" r="3.2"/><circle cx="70" cy="0" r="3.2"/><circle cx="80" cy="0" r="3.2"/></g>
+  </defs>
+  <symbol id="m-rings" viewBox="0 0 100 120" class="mot">
+    <circle cx="50" cy="44" r="27"/><path class="a" d="M50 17a27 27 0 1 1-25.6 35.5"/>
+    <circle cx="50" cy="44" r="18"/><path class="a" d="M50 26a18 18 0 0 1 15.6 27"/>
+    <rect x="16" y="86" width="68" height="6" rx="3"/><rect class="af" x="16" y="86" width="44" height="6" rx="3"/>
+    <rect x="16" y="100" width="68" height="6" rx="3"/><rect class="af" x="16" y="100" width="22" height="6" rx="3"/>
+  </symbol>
+  <symbol id="m-cal" viewBox="0 0 100 120" class="mot">
+    <path d="M17 14h36"/><path d="M17 22h22" opacity=".6"/>
+    <use href="#calrow" y="38"/><use href="#calrow" y="50"/><use href="#calrow" y="62"/><use href="#calrow" y="74"/><use href="#calrow" y="86"/>
+    <circle class="af" cx="30" cy="38" r="3.2"/><circle class="af" cx="50" cy="38" r="3.2"/><circle class="af" cx="60" cy="50" r="3.2"/><circle class="af" cx="20" cy="62" r="3.2"/><circle class="af" cx="40" cy="62" r="3.2"/><circle class="af" cx="70" cy="62" r="3.2"/><circle class="af" cx="50" cy="74" r="3.2"/>
+    <rect x="16" y="100" width="68" height="12" rx="6"/>
+  </symbol>
+  <symbol id="m-map" viewBox="0 0 100 120" class="mot">
+    <path class="f" d="M30 110C22 92 40 80 36 64 32 48 52 42 58 30c4-8 16-10 18-2 3 10-10 18-12 32-2 16-10 30-12 50z"/>
+    <circle class="f" cx="70" cy="25" r="10"/><ellipse cx="46" cy="76" rx="5" ry="3"/><ellipse cx="80" cy="44" rx="4" ry="2.5"/>
+    <path d="M70 25V9l9 3.5-9 3.5"/>
+    <path class="a d" d="M42 106Q32 74 50 56T70 25"/><circle class="af" cx="42" cy="106" r="3"/>
+  </symbol>
+  <symbol id="m-cards" viewBox="0 0 100 120" class="mot">
+    <path class="af" d="M56 12a15 15 0 1 0 12 25 12 12 0 1 1-12-25z"/>
+    <rect class="f" x="14" y="52" width="72" height="20" rx="5"/><path d="M22 60h30M22 66h18" />
+    <rect x="14" y="78" width="72" height="20" rx="5"/><path d="M22 86h38M22 92h22"/>
+    <rect x="14" y="104" width="46" height="10" rx="5"/>
+  </symbol>
+  <symbol id="m-chart" viewBox="0 0 100 120" class="mot">
+    <path d="M12 16h30" /><path d="M12 24h18" opacity=".6"/>
+    <path class="f" stroke="none" d="M12 78l12-9 10 4 12-18 10 6 12-18 10 6 10-14v43H12z"/>
+    <path class="a" d="M12 78l12-9 10 4 12-18 10 6 12-18 10 6 10-14"/>
+    <path d="M12 82h76" opacity=".5"/>
+    <rect x="12" y="98" width="36" height="14" rx="7"/><rect class="af" x="52" y="98" width="36" height="14" rx="7"/>
+  </symbol>
+  <symbol id="m-ticket" viewBox="0 0 100 120" class="mot">
+    <path class="f" d="M14 16h72v38a6 6 0 0 0 0 12v40H14V66a6 6 0 0 0 0-12z"/>
+    <path class="d" d="M22 60h56"/>
+    <path d="M24 28h30M24 36h20"/><path class="a" d="M24 46c6-4 10 4 16 0s10 4 16 0 10 4 16 0"/>
+    <rect x="24" y="74" width="10" height="10" rx="1"/><rect x="38" y="74" width="10" height="10" rx="1"/><rect x="24" y="88" width="10" height="10" rx="1"/><rect class="af" x="38" y="88" width="10" height="10" rx="1"/>
+    <rect x="62" y="80" width="14" height="12" rx="2"/><path d="M65 80v-4a4 4 0 0 1 8 0v4"/>
+  </symbol>
+  <symbol id="m-vitals" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="12" y="14" width="36" height="42" rx="6"/><path class="a" d="M17 40h6l3-9 5 15 3-7h9"/>
+    <rect x="52" y="14" width="36" height="42" rx="6"/><circle cx="70" cy="35" r="10"/><path class="a" d="M70 25a10 10 0 0 1 9 14"/>
+    <rect x="12" y="62" width="36" height="42" rx="6"/><path d="M30 72v16"/><circle cx="30" cy="92" r="4"/>
+    <rect x="52" y="62" width="36" height="42" rx="6"/><path d="M60 92a10 10 0 0 1 20 0"/><path class="a" d="M70 92l4-6"/>
+    <path d="M12 112h50" opacity=".6"/>
+  </symbol>
+  <symbol id="m-temp" viewBox="0 0 100 120" class="mot">
+    <path d="M18 20a6 6 0 0 1 12 0v54a10 10 0 1 1-12 0z"/><circle class="af" cx="24" cy="82" r="5"/><path class="a" d="M24 78V44"/>
+    <path class="d" d="M42 36h46M42 56h46M42 76h46" opacity=".6"/>
+    <path class="a" d="M42 80l9-10 8 4 9-24 9 8 11-3"/>
+    <path d="M18 106h70" opacity=".6"/>
+  </symbol>
+  <symbol id="m-pills" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="14" y="16" width="16" height="8" rx="4"/><path d="M38 20h30"/><circle class="af" cx="82" cy="20" r="4"/>
+    <rect class="f" x="14" y="40" width="16" height="8" rx="4"/><path d="M38 44h24"/><circle class="af" cx="82" cy="44" r="4"/>
+    <rect x="14" y="64" width="16" height="8" rx="4"/><path d="M38 68h34"/><circle cx="82" cy="68" r="4"/>
+    <rect x="14" y="88" width="16" height="8" rx="4"/><path d="M38 92h20"/><circle cx="82" cy="92" r="4"/>
+    <path d="M14 110h72" opacity=".5"/>
+  </symbol>
+  <symbol id="m-timer" viewBox="0 0 100 120" class="mot">
+    <circle cx="50" cy="48" r="32"/><path class="a" d="M50 16a32 32 0 1 1-30.4 42"/>
+    <path d="M40 46h20M44 54h12"/>
+    <rect class="af" x="14" y="98" width="20" height="8" rx="4"/><rect x="40" y="98" width="20" height="8" rx="4"/><rect x="66" y="98" width="20" height="8" rx="4"/>
+  </symbol>
+  <symbol id="m-tv" viewBox="0 0 160 90" class="mot">
+    <rect class="f" x="8" y="6" width="96" height="44" rx="4"/><path d="M16 38h40M16 44h24"/><path class="af" d="M74 22l10 6-10 6z"/>
+    <path d="M112 12h36M112 20h28" /><path class="d" d="M112 30h36"/>
+    <rect x="8" y="58" width="24" height="18" rx="2"/><rect x="38" y="58" width="24" height="18" rx="2"/><rect x="68" y="58" width="24" height="18" rx="2"/><rect x="98" y="58" width="24" height="18" rx="2"/><rect x="128" y="58" width="24" height="18" rx="2"/>
+    <path d="M8 82h54" opacity=".5"/><path class="a" d="M8 82h22"/>
+  </symbol>
+  <symbol id="m-scan" viewBox="0 0 100 120" class="mot">
+    <path d="M16 32v-8h10M84 32v-8H74M16 82v8h10M84 82v8H74"/>
+    <rect class="f" x="26" y="42" width="48" height="30" rx="3"/><path d="M32 52h20M32 58h28M32 64h14"/>
+    <path class="a" d="M20 57h60" opacity=".8"/>
+    <circle cx="50" cy="106" r="8"/><circle class="af" cx="50" cy="106" r="5"/>
+  </symbol>
+  <symbol id="m-pay" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="14" y="12" width="72" height="42" rx="6"/><rect x="38" y="20" width="24" height="26" rx="3"/>
+    <path d="M14 66h40M72 66h14M14 76h30M74 76h12"/><path d="M14 86h72" opacity=".5"/>
+    <rect class="af" x="14" y="96" width="72" height="16" rx="8"/>
+  </symbol>
+  <symbol id="m-bracket" viewBox="0 0 100 120" class="mot">
+    <rect x="10" y="16" width="24" height="10" rx="2"/><rect x="10" y="34" width="24" height="10" rx="2"/><rect x="10" y="66" width="24" height="10" rx="2"/><rect x="10" y="84" width="24" height="10" rx="2"/>
+    <path d="M34 21h8v18h-8M34 71h8v18h-8"/><path d="M42 30h8M42 80h8"/>
+    <rect class="f" x="50" y="25" width="20" height="10" rx="2"/><rect class="f" x="50" y="75" width="20" height="10" rx="2"/>
+    <path class="a" d="M70 30h6v50h-6M76 55h4"/><rect class="af" x="80" y="50" width="12" height="10" rx="2"/>
+    <path d="M10 110h50" opacity=".5"/>
+  </symbol>
+  <symbol id="m-feed" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="12" y="10" width="76" height="13" rx="6.5"/><circle cx="21" cy="16.5" r="3"/>
+    <circle class="af" cx="20" cy="42" r="7"/><path d="M34 39h40M34 46h26"/>
+    <circle cx="20" cy="64" r="7"/><path d="M34 61h34M34 68h20"/>
+    <circle cx="20" cy="86" r="7"/><path d="M34 83h44M34 90h28"/>
+    <circle cx="20" cy="108" r="7"/><path d="M34 105h30"/>
+  </symbol>
+  <symbol id="m-live" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="10" y="12" width="80" height="58" rx="6"/><path d="M45 32l14 9-14 9z"/>
+    <circle class="af" cx="20" cy="22" r="3"/><path class="a" d="M26 22h10"/>
+    <circle cx="20" cy="88" r="6"/><circle cx="36" cy="88" r="6"/><circle cx="52" cy="88" r="6"/><circle class="af" cx="68" cy="88" r="6"/>
+    <path d="M10 108h60" opacity=".5"/>
+  </symbol>
+  <symbol id="m-grid" viewBox="0 0 100 120" class="mot">
+    <rect class="f" x="12" y="10" width="23" height="23" rx="3"/><rect x="38.5" y="10" width="23" height="23" rx="3"/><rect class="f" x="65" y="10" width="23" height="23" rx="3"/>
+    <rect x="12" y="37" width="23" height="23" rx="3"/><rect class="f" x="38.5" y="37" width="23" height="23" rx="3"/><rect x="65" y="37" width="23" height="23" rx="3"/>
+    <rect class="f" x="12" y="64" width="23" height="23" rx="3"/><rect x="38.5" y="64" width="23" height="23" rx="3"/><rect class="f" x="65" y="64" width="23" height="23" rx="3"/>
+    <circle class="af" cx="30" cy="15" r="3.5"/><circle class="af" cx="56.5" cy="42" r="3.5"/><circle class="af" cx="83" cy="69" r="3.5"/>
+    <rect x="12" y="98" width="76" height="14" rx="7"/><path class="a" d="M22 105h20"/>
+  </symbol>
+  <symbol id="m-chat" viewBox="0 0 100 120" class="mot">
+    <rect class="af" x="44" y="12" width="44" height="14" rx="7" opacity=".85"/>
+    <rect class="f" x="12" y="34" width="62" height="30" rx="8"/><path d="M20 44h40M20 50h46M20 56h26"/>
+    <rect class="af" x="56" y="72" width="32" height="14" rx="7" opacity=".85"/>
+    <rect x="12" y="98" width="76" height="14" rx="7"/><circle class="af" cx="80" cy="105" r="4"/>
+  </symbol>
+  <symbol id="m-route" viewBox="0 0 100 120" class="mot">
+    <path class="d" d="M10 40h80M10 80h80M34 10v100M70 10v100" opacity=".45"/>
+    <path class="a" d="M20 108c0-24 52-18 52-42S28 52 30 28 70 14 82 14"/>
+    <circle cx="20" cy="108" r="3"/><circle cx="57" cy="78" r="3"/><circle cx="38" cy="47" r="3"/><circle cx="82" cy="14" r="3"/>
+    <circle class="f" cx="66" cy="18" r="8"/><circle class="af" cx="66" cy="18" r="4"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Maz, home"><span class="brand-mark" aria-hidden="true"></span>Maz</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#wall">Products</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="top-end">
+      <a class="btn" href="/Maz-Resume-2026.pdf">CV <span class="sr-only">(PDF)</span></a>
+      <button class="btn theme-btn" type="button" id="theme" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="intro" aria-labelledby="intro-h">
+    <div class="wrap">
+      <p class="byline">
+        <img src="maz.jpg" alt="Portrait of Maz" width="44" height="44">
+        <span><span class="byline-name">Mazhar Syed Asan</span><br><span class="byline-role">Head of Engineering · Mobile, Web &amp; Backend · Abu Dhabi</span></span>
+      </p>
+      <h1 id="intro-h">From a college bus tracker <span class="soft">to eight live apps.</span></h1>
+      <div class="intro-grid">
+        <p class="lede">I’m Maz. In 2014 nobody at my college knew when the bus would arrive, so I taught myself Android and built an app that showed every college bus live on a map. That app is how I got into software. More than ten years later I lead engineering at Fuze, where the white-label platform I proposed now runs eight live apps, and I still build my own apps when something bothers me.</p>
+        <ul class="facts">
+          <li><b>10+ years</b><span>building mobile, web and backend products</span></li>
+          <li><b>Apr 2025</b><span>Head of Engineering at Fuze, within ten months of joining</span></li>
+          <li><b>Team of 10</b><span>I hire, review and still do hands-on work</span></li>
+          <li><b>8 live apps</b><span>on one white-label platform</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" id="wall" aria-labelledby="wall-h">
+    <div class="wrap">
+      <div class="sheet">
+        <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span><span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+        <div class="wall-head">
+          <h2 id="wall-h">Things I’ve shipped</h2>
+          <p>Apps I built or helped build, across healthcare, trading, travel, fitness, golf and my own projects. Tap any of them to see what it is and what I did on it.</p>
+        </div>
+        <div class="sheet-meta mono" aria-hidden="true"><span>Sheet 01 · 19 products</span><span>2014 – today</span></div>
+        <div class="chips" role="group" aria-label="Filter by industry"><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="health" aria-pressed="false">Healthcare</button><button type="button" class="chip" data-filter="trading" aria-pressed="false">Trading</button><button type="button" class="chip" data-filter="travel" aria-pressed="false">Travel</button><button type="button" class="chip" data-filter="fitness" aria-pressed="false">Fitness & golf</button><button type="button" class="chip" data-filter="commerce" aria-pressed="false">Commerce</button><button type="button" class="chip" data-filter="media" aria-pressed="false">Media & games</button><button type="button" class="chip" data-filter="personal" aria-pressed="false">Personal</button></div>
+        <p class="sr-only" aria-live="polite" id="wall-status"></p>
+        <ul class="grid" id="grid">
+      <li class="tile tile--phone" data-ind="fitness">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-proshop">
+          <span class="device device--phone"><span class="screen" style="--h:145"><span class="ph" aria-hidden="true"><span class="ph-name">Proshop</span><svg viewBox="0 0 100 120"><use href="#m-map"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/proshop.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-proshop"><span class="story-co">Fuze platform</span>Took the platform into golf: video coaching, round tracking and course maps for more than 40,000 courses.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">01</span><span class="cap-name">Proshop</span><span class="cap-ind">Golf</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="health">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-carbon">
+          <span class="device device--phone"><span class="screen" style="--h:192"><span class="ph" aria-hidden="true"><span class="ph-name">Carbon Health</span><svg viewBox="0 0 100 120"><use href="#m-vitals"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/carbon.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-carbon"><span class="story-co">Alertive Healthcare → Carbon Health</span>An Android app in Kotlin that reads blood pressure, oxygen, temperature and weight from Bluetooth devices by six manufacturers.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">02</span><span class="cap-name">Carbon Health</span><span class="cap-ind">Healthcare</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="trading">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-adss">
+          <span class="device device--phone"><span class="screen" style="--h:258"><span class="ph" aria-hidden="true"><span class="ph-name">ADSS Cash Equities</span><svg viewBox="0 0 100 120"><use href="#m-chart"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/adss.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-adss"><span class="story-co">ADSS · contract</span>Built Cash Equities from scratch inside the live trading app. MVP in under three months, test coverage kept at 95%.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">03</span><span class="cap-name">ADSS Cash Equities</span><span class="cap-ind">Trading</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="travel">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-corsica">
+          <span class="device device--phone"><span class="screen" style="--h:222"><span class="ph" aria-hidden="true"><span class="ph-name">Corsica Ferries</span><svg viewBox="0 0 100 120"><use href="#m-ticket"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/corsica.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-corsica"><span class="story-co">Corsica Ferries · contract</span>Rewrote the stuck app in TypeScript and wrote the native modules that unlock cabin doors over Bluetooth.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">04</span><span class="cap-name">Corsica Ferries</span><span class="cap-ind">Travel</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="fitness">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-getitdone">
+          <span class="device device--phone"><span class="screen" style="--h:28"><span class="ph" aria-hidden="true"><span class="ph-name">Get It Done</span><svg viewBox="0 0 100 120"><use href="#m-rings"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/getitdone.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-getitdone"><span class="story-co">Fuze platform</span>A fitness brand on the white-label platform I proposed, with an AI coach built in.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">05</span><span class="cap-name">Get It Done</span><span class="cap-ind">Fitness</span></span>
+        </button>
+      </li>
+      <li class="tile tile--tv" data-ind="media">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-tentkotta">
+          <span class="tv-wrap"><span class="device device--tv"><span class="screen" style="--h:330"><span class="ph" aria-hidden="true"><span class="ph-name">Tentkotta</span><svg viewBox="0 0 160 90"><use href="#m-tv"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/tentkotta.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-tentkotta"><span class="story-co">Vuedata Technologies</span>Sole Android developer for a streaming service on phones, Android TV, Fire Stick, Kindle and set-top boxes.</span>
+          </span></span><span class="stand"></span></span>
+          <span class="cap"><span class="cap-n">06</span><span class="cap-name">Tentkotta</span><span class="cap-ind">Streaming</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="personal">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-keepsift">
+          <span class="device device--phone"><span class="screen" style="--h:285"><span class="ph" aria-hidden="true"><span class="ph-name">KeepSift</span><svg viewBox="0 0 100 120"><use href="#m-grid"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/keepsift.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-keepsift"><span class="story-co">Side project · iOS</span>My own phone cleaner, in Swift and SwiftUI, instead of paying a subscription. No photo ever leaves the phone.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">07</span><span class="cap-name">KeepSift</span><span class="cap-ind">Personal</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="health">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-healaz">
+          <span class="device device--phone"><span class="screen" style="--h:192"><span class="ph" aria-hidden="true"><span class="ph-name">HealAZ</span><svg viewBox="0 0 100 120"><use href="#m-pills"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/healaz.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-healaz"><span class="story-co">Freelance · USA</span>Sole developer, from design files to the first TestFlight release in two months.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">08</span><span class="cap-name">HealAZ</span><span class="cap-ind">Healthcare</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="fitness">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-growgirl">
+          <span class="device device--phone"><span class="screen" style="--h:350"><span class="ph" aria-hidden="true"><span class="ph-name">GrowGirl</span><svg viewBox="0 0 100 120"><use href="#m-cal"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/growgirl.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-growgirl"><span class="story-co">Fuze platform</span>Another fitness brand on the same platform: one shared core, its own look.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">09</span><span class="cap-name">GrowGirl</span><span class="cap-ind">Fitness</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="commerce">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-lemontaps">
+          <span class="device device--phone"><span class="screen" style="--h:75"><span class="ph" aria-hidden="true"><span class="ph-name">Lemontaps</span><svg viewBox="0 0 100 120"><use href="#m-scan"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/lemontaps.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-lemontaps"><span class="story-co">Freelance · Germany</span>Trade-show lead capture: card and badge scanning, offline mode that syncs later, export to Salesforce.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">10</span><span class="cap-name">Lemontaps</span><span class="cap-ind">B2B SaaS</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="personal">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-bus">
+          <span class="device device--phone"><span class="screen" style="--h:285"><span class="ph" aria-hidden="true"><span class="ph-name">Bus tracker</span><svg viewBox="0 0 100 120"><use href="#m-route"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/bus.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-bus"><span class="story-co">College project · Android</span>The first thing I shipped. The driver’s phone became a GPS tracker, so every college bus showed live on a map.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">11</span><span class="cap-name">Bus tracker</span><span class="cap-ind">Personal · 2014</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="health">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-fever">
+          <span class="device device--phone"><span class="screen" style="--h:192"><span class="ph" aria-hidden="true"><span class="ph-name">Fever tracker</span><svg viewBox="0 0 100 120"><use href="#m-temp"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/fever.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-fever"><span class="story-co">Alertive Healthcare</span>Built during COVID. Pairs with iHealth Bluetooth thermometers.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">12</span><span class="cap-name">Fever tracker</span><span class="cap-ind">Healthcare</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="media">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-kryptik">
+          <span class="device device--phone"><span class="screen" style="--h:330"><span class="ph" aria-hidden="true"><span class="ph-name">Kryptik &amp; MetaZoo</span><svg viewBox="0 0 100 120"><use href="#m-bracket"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/kryptik.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-kryptik"><span class="story-co">Carde.io · freelance</span>Tech lead on a white-label tournament app: two brands from one codebase, with Stripe ticket sales.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">13</span><span class="cap-name">Kryptik &amp; MetaZoo</span><span class="cap-ind">Gaming</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="fitness">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-moonmind">
+          <span class="device device--phone"><span class="screen" style="--h:288"><span class="ph" aria-hidden="true"><span class="ph-name">Moon Mind</span><svg viewBox="0 0 100 120"><use href="#m-cards"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/moonmind.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-moonmind"><span class="story-co">Fuze platform</span>Personalised recommendations, part of bringing AI into our products.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">14</span><span class="cap-name">Moon Mind</span><span class="cap-ind">Wellbeing</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="commerce">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-grover">
+          <span class="device device--phone"><span class="screen" style="--h:75"><span class="ph" aria-hidden="true"><span class="ph-name">Grover</span><svg viewBox="0 0 100 120"><use href="#m-pay"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/grover.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-grover"><span class="story-co">Freelance · Germany</span>Replaced the web checkout with native Apple Pay and Google Pay.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">15</span><span class="cap-name">Grover</span><span class="cap-ind">E-commerce</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="health">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-theracentric">
+          <span class="device device--phone"><span class="screen" style="--h:192"><span class="ph" aria-hidden="true"><span class="ph-name">TheraCentric</span><svg viewBox="0 0 100 120"><use href="#m-timer"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/theracentric.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-theracentric"><span class="story-co">Freelance via Ventrk</span>The Kotlin workout engine behind guided sessions: timers, supersets, audio cues and video tips.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">16</span><span class="cap-name">TheraCentric</span><span class="cap-ind">Physical therapy</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="media">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-blackbook">
+          <span class="device device--phone"><span class="screen" style="--h:330"><span class="ph" aria-hidden="true"><span class="ph-name">BlackBook</span><svg viewBox="0 0 100 120"><use href="#m-feed"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/blackbook.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-blackbook"><span class="story-co">Freelance · UK</span>Took over a broken codebase mid-migration. Live within three months.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">17</span><span class="cap-name">BlackBook</span><span class="cap-ind">Social</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="fitness">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-neou">
+          <span class="device device--phone"><span class="screen" style="--h:28"><span class="ph" aria-hidden="true"><span class="ph-name">NEOU Fitness</span><svg viewBox="0 0 100 120"><use href="#m-live"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/neou.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-neou"><span class="story-co">Vuedata Technologies</span>Added live video classes to the app, using Agora.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">18</span><span class="cap-name">NEOU Fitness</span><span class="cap-ind">Fitness</span></span>
+        </button>
+      </li>
+      <li class="tile tile--phone" data-ind="personal">
+        <button class="tile-btn" type="button" aria-expanded="false" aria-describedby="st-zam">
+          <span class="device device--phone"><span class="screen" style="--h:285"><span class="ph" aria-hidden="true"><span class="ph-name">ZAM</span><svg viewBox="0 0 100 120"><use href="#m-chat"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/zam.webp" alt="" loading="lazy"> -->
+            <span class="story" id="st-zam"><span class="story-co">Side project · AI</span>MAZ spelled backwards: an AI version of me that answers questions about my work.</span>
+          </span></span>
+          <span class="cap"><span class="cap-n">19</span><span class="cap-name">ZAM</span><span class="cap-ind">Personal</span></span>
+        </button>
+      </li>
+        </ul>
+        <div class="wall-foot mono"><span>Screens are placeholders until the real store screenshots are in.</span><span>Client work: public store screens only</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="work-label"><h2 id="work-h">Selected work</h2><span class="mono">01 / 03</span></div>
+      <article class="show">
+        <div class="stage">
+          <div class="stage-note mono" aria-hidden="true"><span>One core, many brands</span><span>3 of 8 live apps</span></div>
+          <figure class="stage-phone stage-phone--l"><span class="device device--phone"><span class="screen" style="--h:28"><span class="ph" aria-hidden="true"><span class="ph-name">Get It Done</span><svg viewBox="0 0 100 120"><use href="#m-rings"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/getitdone.webp" alt="" loading="lazy"> --></span></span><figcaption>Get It Done</figcaption></figure><figure class="stage-phone stage-phone--c"><span class="device device--phone"><span class="screen" style="--h:145"><span class="ph" aria-hidden="true"><span class="ph-name">Proshop</span><svg viewBox="0 0 100 120"><use href="#m-map"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/proshop.webp" alt="" loading="lazy"> --></span></span><figcaption>Proshop</figcaption></figure><figure class="stage-phone stage-phone--r"><span class="device device--phone"><span class="screen" style="--h:350"><span class="ph" aria-hidden="true"><span class="ph-name">GrowGirl</span><svg viewBox="0 0 100 120"><use href="#m-cal"/></svg><span class="ph-tag">Screenshot to come</span></span><!-- <img class="shot" src="media/growgirl.webp" alt="" loading="lazy"> --></span></span><figcaption>GrowGirl</figcaption></figure>
+        </div>
+        <div class="show-text">
+          <p class="kicker">Fuze Holdings · Jun 2024 – today</p>
+          <h3>Four codebases, one platform</h3>
+          <p>When I joined Fuze, four brands ran on four copied codebases, so every feature was built four times. I proposed one white-label React Native platform and led the team that built it.</p>
+          <p>A brand is now configuration and content on top of a shared core. Build a feature once and every brand gets it. Fix a bug once and it is fixed everywhere.</p>
+          <ul class="show-facts">
+            <li><b>8 live apps</b><span>from fitness brands like Get It Done and GrowGirl to Proshop for golf</span></li>
+            <li><b>3–4 days</b><span>of engineering for a new brand, live in about a week</span></li>
+            <li><b>2,000+</b><span>active paying subscribers across the apps</span></li>
+          </ul>
+          <a class="more" href="/work/fuze-white-label-platform">Read the story <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Get in touch</h2>
+        <p>The easiest way to reach me is email. I’m also on LinkedIn and GitHub, and my current CV is here as a PDF.</p>
+        <a class="mail" href="mailto:mazghul@gmail.com">mazghul@gmail.com</a>
+      </div>
+      <div class="foot-links">
+        <a class="btn" href="https://linkedin.com/in/mazghul">LinkedIn</a>
+        <a class="btn" href="https://github.com/mazghul">GitHub</a>
+        <a class="btn btn--solid" href="/Maz-Resume-2026.pdf">Download CV (PDF)</a>
+      </div>
+    </div>
+    <div class="foot-base mono"><span>© Mazhar Syed Asan · Abu Dhabi, UAE</span><span>mazhar.pages.dev</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Theme toggle: OS preference by default, explicit choice saved per viewer.
+  var root = document.documentElement, btn = document.getElementById('theme');
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() { return root.dataset.theme || (mq.matches ? 'dark' : 'light'); }
+  function label() { btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+  label(); mq.addEventListener && mq.addEventListener('change', label);
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next; label();
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Wall: tap a product to open its one-line story (one at a time).
+  var grid = document.getElementById('grid');
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.tile-btn'); if (!b) return;
+    var open = b.getAttribute('aria-expanded') === 'true';
+    grid.querySelectorAll('.tile-btn[aria-expanded="true"]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+    b.setAttribute('aria-expanded', open ? 'false' : 'true');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') grid.querySelectorAll('.tile-btn[aria-expanded="true"]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+  });
+
+  // Wall: filter by industry. Non-matching products dim instead of disappearing,
+  // so the sheet keeps its shape and you can see where each industry sits.
+  var chips = document.querySelectorAll('.chip'), status = document.getElementById('wall-status');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.dataset.filter, n = 0, tiles = grid.querySelectorAll('.tile');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      tiles.forEach(function (t) {
+        var on = f === 'all' || t.dataset.ind.split(' ').indexOf(f) > -1;
+        t.classList.toggle('is-dim', !on); if (on) n++;
+      });
+      status.textContent = f === 'all' ? 'Showing all products' : 'Highlighting ' + n + ' of ' + tiles.length + ': ' + c.textContent;
+    });
+  });
+})();
+</script>
+</body>
+</html>
