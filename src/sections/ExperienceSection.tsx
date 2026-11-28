@@ -22,7 +22,7 @@ const EXPERIENCES = [
   },
   {
     role: 'Lead Mobile Engineer · Contract',
-    company: 'ADS Securities',
+    company: 'ADSS',
     location: 'Abu Dhabi, UAE (remote, through Turing)',
     period: 'Feb 2023 — Jun 2024',
     tech: 'React Native · Expo · EAS · TypeScript · WebSockets · RxJS · Jest · AWS Cognito · Firebase · Sentry',
