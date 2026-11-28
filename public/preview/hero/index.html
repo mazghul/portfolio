@@ -153,6 +153,48 @@
     .zam{ flex-direction:column; align-items:flex-start; padding:26px; }
   }
 
+  /* ── Skills ── */
+  .skill{ position:relative; overflow:hidden; padding:120px 40px; }
+  .skill .inner{ max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1.05fr 1fr; gap:64px; align-items:center; }
+  .skill.flip .inner > :first-child{ order:2; }
+  .skill .n{ font-size:13px; letter-spacing:.06em; opacity:.65; }
+  .skill h3{ margin-top:16px; font-size:clamp(50px,7vw,112px); font-weight:500; letter-spacing:-.055em; line-height:.88; }
+  .skill h3 em{ font-style:normal; }
+  .skill .lead{ margin-top:24px; font-size:20px; line-height:1.4; max-width:460px; opacity:.85; }
+  .proof{ list-style:none; padding:0; margin:34px 0 0; border-top:1px solid rgba(127,127,127,.35); }
+  .proof li{ display:grid; grid-template-columns:130px 1fr; gap:16px; padding:15px 0; border-bottom:1px solid rgba(127,127,127,.35); font-size:16px; line-height:1.4; }
+  .proof li b{ font-weight:600; }
+  .proof li span{ opacity:.8; }
+  .big{ display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  .big div{ background:rgba(127,127,127,.12); padding:30px 28px; }
+  .big b{ display:block; font-size:clamp(46px,5vw,80px); font-weight:500; letter-spacing:-.05em; line-height:1; }
+  .big span{ font-size:14px; opacity:.75; }
+  .phones{ position:relative; height:min(70svh,640px); }
+  .phones img{ position:absolute; height:100%; border-radius:26px; box-shadow:0 40px 90px rgba(0,0,0,.35); }
+  .phones.p3 img:nth-child(1){ left:0; top:12%; height:76%; }
+  .phones.p3 img:nth-child(2){ left:50%; transform:translateX(-50%); z-index:2; }
+  .phones.p3 img:nth-child(3){ right:0; top:12%; height:76%; }
+  .phones.p2 img:nth-child(1){ left:6%; top:6%; height:88%; }
+  .phones.p2 img:nth-child(2){ right:6%; top:0; }
+  .k-arch{ background:#0f1012; color:#fff; } .k-arch em{ color:#e9f056; }
+  .k-lead{ background:#f4f2ee; color:#111; } .k-lead em{ color:#0f8a8a; }
+  .k-native{ background:#ffd400; color:#13254f; }
+  .k-sys{ background:#06231a; color:#eafff3; } .k-sys em{ color:#3ce07c; }
+  .k-ship{ background:#fff; color:#111; } .k-ship em{ color:#e4572e; }
+  .k-ai{ background:#0f8a8a; color:#fff; }
+  .quote-card{ background:rgba(127,127,127,.1); padding:38px; border-radius:22px; }
+  .quote-card p{ font-size:clamp(22px,2vw,30px); line-height:1.3; letter-spacing:-.015em; }
+  .quote-card footer{ margin-top:20px; font-size:14px; opacity:.7; }
+  @media (max-width:900px){
+    .skill{ padding:80px 20px; }
+    .skill .inner{ grid-template-columns:1fr; gap:44px; }
+    .skill.flip .inner > :first-child{ order:0; }
+    .skill h3{ font-size:clamp(46px,14vw,80px); }
+    .proof li{ grid-template-columns:1fr; gap:2px; }
+    .phones{ height:72vw; }
+    .phones img{ border-radius:16px; }
+  }
+
   @media (max-width:700px){
     .hero img{ object-position:center top; }
     .hero::after{ background:linear-gradient(0deg, rgba(var(--shade),.25), transparent 30%); }
@@ -196,96 +238,134 @@
 </header>
 
 <main>
-<section class="intro" id="work"><h2>Apps people use<br><em>every day.</em></h2></section>
+<section class="intro" id="work"><h2>What I do,<br><em>and the proof.</em></h2></section>
 
-<section class="panel p-fuze">
-  <div class="ghost" aria-hidden="true">FUZE</div>
+<section class="skill k-arch">
   <div class="inner">
     <div>
-      <div class="num">01 — Fuze · 2024 to today</div>
-      <h3>Many brands.<br><em>One core.</em></h3>
-      <p>I proposed one white-label platform and led the team that built it.</p>
-      <div class="facts"><div><b>8</b><span>live apps</span></div><div><b>3–4</b><span>days per new brand</span></div><div><b>10</b><span>engineers</span></div></div>
+      <div class="n">01 — ARCHITECTURE</div>
+      <h3>I design<br><em>platforms.</em></h3>
+      <p class="lead">Systems that grow with the business, not against it.</p>
+      <ul class="proof">
+        <li><b>Fuze</b><span>Four copied codebases became one white-label platform. A new brand takes 3–4 days of engineering.</span></li>
+        <li><b>Carde.io</b><span>One codebase released as two branded tournament apps.</span></li>
+        <li><b>Web</b><span>A Turborepo monorepo with a shared design system for the creator web platform.</span></li>
+      </ul>
     </div>
-    <div class="stage s3">
-      <img src="work/getitdone-2.webp" alt="Get It Done Fitness app" loading="lazy">
-      <img src="work/proshop-4.webp" alt="ProShop golf app" loading="lazy">
-      <img src="work/growgirl-3.webp" alt="Grow Girl app" loading="lazy">
+    <div class="phones p3">
+      <img src="work/getitdone-2.webp" alt="Get It Done app, one of the brands on the platform" loading="lazy">
+      <img src="work/proshop-4.webp" alt="ProShop app on the same platform" loading="lazy">
+      <img src="work/growgirl-3.webp" alt="Grow Girl app on the same platform" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="web">
-  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>proshop.app</span></div><img src="work/proshop-web.webp" alt="The ProShop website" loading="lazy"></div>
-  <p>Same platform on the web: sites and web apps for each brand.</p>
-</section>
-
-<section class="panel p-adss">
-  <div class="ghost" aria-hidden="true">ADSS</div>
+<section class="skill k-lead flip">
   <div class="inner">
     <div>
-      <div class="num">02 — ADSS · Fintech · Abu Dhabi</div>
-      <h3>Trading,<br><em>from zero.</em></h3>
-      <p>Cash Equities, built inside the live ADSS app.</p>
-      <div class="facts"><div><b>&lt;3</b><span>months to MVP</span></div><div><b>95%</b><span>test coverage</span></div></div>
+      <div class="n">02 — LEADERSHIP</div>
+      <h3>I build<br><em>teams.</em></h3>
+      <p class="lead">Hands-on, and accountable for people, budget and releases.</p>
+      <ul class="proof">
+        <li><b>Team of 10</b><span>Hired most of the current Fuze team, including remote contractors.</span></li>
+        <li><b>Ownership</b><span>Hiring, performance reviews, engineering budget and release decisions.</span></li>
+        <li><b>Process</b><span>Every store release goes through a change advisory board I run.</span></li>
+        <li><b>Growth</b><span>Senior Engineer to Head of Engineering in ten months.</span></li>
+      </ul>
     </div>
-    <div class="stage s2">
-      <img src="work/adss-2.webp" alt="ADSS trading app products" loading="lazy">
+    <div class="quote-card"><p>“He cares deeply about the work, the people, and the outcome — and that combination is rare.”</p><footer>Khaleel Mughal · VP Engineering, Fuze · managed Maz</footer></div>
+  </div>
+</section>
+
+<section class="skill k-native">
+  <div class="inner">
+    <div>
+      <div class="n">03 — NATIVE ENGINEERING</div>
+      <h3>I go native<br>when it matters.</h3>
+      <p class="lead">Kotlin and Swift under React Native, for hardware, payments and speed.</p>
+      <ul class="proof">
+        <li><b>Corsica Ferries</b><span>Bluetooth modules that unlock cabin doors. App load times 60% faster.</span></li>
+        <li><b>Carbon Health</b><span>One Android app reading medical devices from six manufacturers.</span></li>
+        <li><b>Grover</b><span>Native Apple Pay and Google Pay replaced the web checkout.</span></li>
+        <li><b>TheraCentric</b><span>A Kotlin workout engine published as a private Android package.</span></li>
+      </ul>
+    </div>
+    <div class="big">
+      <div><b>BLE</b><span>Bluetooth devices &amp; locks</span></div>
+      <div><b>6</b><span>device makers, one app</span></div>
+      <div><b>60%</b><span>faster load times</span></div>
+      <div><b>Pay</b><span>Apple Pay · Google Pay</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="skill k-sys flip">
+  <div class="inner">
+    <div>
+      <div class="n">04 — SYSTEMS WITH CONSEQUENCES</div>
+      <h3>Money and<br><em>health.</em></h3>
+      <p class="lead">Backends where a wrong number costs someone real money or care.</p>
+      <ul class="proof">
+        <li><b>Carbon Health</b><span>Nine serverless TypeScript services on AWS, managed with Terraform.</span></li>
+        <li><b>Billing</b><span>Rebuilt around each patient's 30-day cycle after the 2021 Medicare rule change.</span></li>
+        <li><b>ADSS</b><span>Live trading prices over WebSockets, with 95% test coverage.</span></li>
+        <li><b>Integrations</b><span>Redox, Elation, Twilio, Stripe, Salesforce, HubSpot.</span></li>
+      </ul>
+    </div>
+    <div class="phones p2" style="height:min(60svh,560px)">
+      <img src="work/adss-2.webp" alt="ADSS trading app" loading="lazy">
       <img src="work/adss-1.webp" alt="ADSS trading app chart" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="panel p-cors">
-  <div class="ghost" aria-hidden="true">CORSICA</div>
+<section class="skill k-ship">
   <div class="inner">
     <div>
-      <div class="num">03 — Corsica Ferries · Travel · France</div>
-      <h3>Your phone<br>is the key.</h3>
-      <p>Rewrote the app. Cabin doors unlock over Bluetooth.</p>
-      <div class="facts"><div><b>60%</b><span>faster load times</span></div><div><b>4</b><span>months</span></div></div>
+      <div class="n">05 — DELIVERY</div>
+      <h3>I ship,<br><em>fast.</em></h3>
+      <p class="lead">Especially when a project is stuck or the deadline is fixed.</p>
+      <ul class="proof">
+        <li><b>ADSS</b><span>Cash Equities MVP in under three months.</span></li>
+        <li><b>Corsica Ferries</b><span>Joined a blocked team, rewrote the app in four months.</span></li>
+        <li><b>BlackBook</b><span>Took over a broken codebase, live within three months.</span></li>
+        <li><b>HealAZ</b><span>From design files to TestFlight in two months, alone.</span></li>
+      </ul>
     </div>
-    <div class="stage s2">
-      <img src="work/corsica-2.webp" alt="Corsica Ferries crossings" loading="lazy">
-      <img src="work/corsica-3.webp" alt="Corsica Ferries boarding pass" loading="lazy">
+    <div class="big">
+      <div><b>&lt;3</b><span>months · trading MVP</span></div>
+      <div><b>4</b><span>months · full rewrite</span></div>
+      <div><b>3</b><span>months · rescue to live</span></div>
+      <div><b>2</b><span>months · design to TestFlight</span></div>
     </div>
   </div>
 </section>
 
-<section class="panel p-carb">
-  <div class="ghost" aria-hidden="true">HEALTH</div>
+<section class="skill k-ai flip">
   <div class="inner">
     <div>
-      <div class="num">04 — Alertive → Carbon Health · USA</div>
-      <h3>Care,<br>from home.</h3>
-      <p>Medical devices talk to one Android app. Clinicians see who needs help first.</p>
+      <div class="n">06 — AI</div>
+      <h3>AI in the<br>product and<br>the process.</h3>
+      <p class="lead">Useful features for users, and a faster, safer way for engineers to work.</p>
+      <ul class="proof">
+        <li><b>In products</b><span>An AI coach in the fitness apps, recommendations in Moon Mind, an assistant for creators.</span></li>
+        <li><b>In the team</b><span>AI agents draft code and tests; every change is owned by an engineer and reviewed.</span></li>
+        <li><b>ZAM</b><span>The AI version of me on this site. Ask it anything below.</span></li>
+      </ul>
     </div>
-    <div class="vitals">
-      <div><b>6</b><span>device makers</span></div>
-      <div><b>9</b><span>backend services</span></div>
-      <div><b>BP · SpO₂</b><span>blood pressure, oxygen</span></div>
-      <div><b>°C · kg</b><span>temperature, weight</span></div>
+    <div class="big">
+      <div><b>Claude</b><span>Code · review</span></div>
+      <div><b>Cursor</b><span>parallel agents</span></div>
+      <div><b>LLMs</b><span>in shipped apps</span></div>
+      <div><b>ZAM</b><span>built by me</span></div>
     </div>
-  </div>
-</section>
-
-<section class="index">
-  <div class="wrap">
-    <h4>ALSO BUILT</h4>
-    <a class="row"><b>Grover</b><span>Native Apple Pay &amp; Google Pay · Germany</span><img src="work/grover-3.webp" alt="" loading="lazy"></a>
-    <a class="row"><b>Tentkotta</b><span>Streaming on phone, TV &amp; Fire Stick</span><img src="work/tentkotta-1.webp" alt="" loading="lazy"></a>
-    <a class="row"><b>Lemontaps</b><span>Lead capture at trade shows · Germany</span></a>
-    <a class="row"><b>BlackBook</b><span>Rescued, live in three months · UK</span></a>
-    <a class="row"><b>Carde.io</b><span>White-label tournament apps · USA</span></a>
-    <a class="row"><b>HealAZ</b><span>Design to TestFlight in two months · USA</span></a>
-    <p class="src">App screens from the public App Store listings.</p>
   </div>
 </section>
 
 <section class="stack">
   <div class="wrap">
     <div class="eyebrow">WHAT I BUILD WITH</div>
-    <h2>Mobile first.<br>Full stack behind it.</h2>
+    <h2>The tools<br>behind the skills.</h2>
     <div class="stack-grid">
       <div><h5>MOBILE</h5><ul><li>React Native</li><li>Expo · EAS</li><li>TypeScript</li><li>Kotlin</li><li>Swift</li><li>Bluetooth LE</li></ul></div>
       <div><h5>WEB</h5><ul><li>React</li><li>Next.js</li><li>Vite · PWA</li><li>Turborepo</li><li>Tailwind</li><li>Storybook</li></ul></div>
