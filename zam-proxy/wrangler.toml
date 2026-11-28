@@ -2,6 +2,19 @@ name = "zam-proxy"
 main = "index.js"
 compatibility_date = "2024-01-01"
 
-# Uncomment to set production environment flag (enables origin check)
-# [vars]
-# ENVIRONMENT = "production"
+# Cloudflare Workers AI. Free daily allowance, no API key. Used as the
+# fallback when Groq fails or hits its free-tier limit (or as the primary
+# provider with ZAM_PROVIDER = "workers-ai").
+[ai]
+binding = "AI"
+
+# Model settings. Change these and run `npx wrangler deploy` to switch models,
+# no code changes needed. See README.md.
+[vars]
+ZAM_PROVIDER = "groq"
+ZAM_GROQ_MODEL = "openai/gpt-oss-120b"
+ZAM_WORKERS_AI_MODEL = "@cf/openai/gpt-oss-120b"
+ZAM_FALLBACK = "workers-ai"
+ZAM_REASONING_EFFORT = "low"
+
+# Secret (not in this file): npx wrangler secret put GROQ_API_KEY
