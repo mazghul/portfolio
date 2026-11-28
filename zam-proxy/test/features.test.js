@@ -113,9 +113,9 @@ test('skills: every entry has a valid level; none entries are confirmed', () => 
 
 test('routing: a skill question includes that skill with its level', () => {
   const p = (q) => buildPrompt({ messages: [{ role: 'user', content: q }] }).prompt;
-  assert.match(p('Have you worked with Shopify?'), /- Shopify: worked; Diamond Foundry/);
-  assert.match(p('Do you know Java Spring?'), /- Java Spring: familiar; used early in his career, not deeply/);
-  assert.match(p('Do you use Kubernetes?'), /- Kubernetes: leads; Fuze runs on Kubernetes/);
+  assert.match(p('Have you worked with Shopify?'), /- Shopify: used on real projects, not a core skill; Diamond Foundry/);
+  assert.match(p('Do you know Java Spring?'), /- Java Spring: only small projects, not recent; used early in his career, not deeply/);
+  assert.match(p('Do you use Kubernetes?'), /- Kubernetes: my team runs it in production; I own the decisions; NOT my own hands-on work; Fuze runs on Kubernetes/);
   assert.match(p('Do you use Kubernetes?'), /adjacent hands-on: Docker/);
 });
 
@@ -154,20 +154,19 @@ Requirements:
 Nice to have: Kafka, Go.
 We offer equity, a learning budget and a hybrid setup in Dubai. Our interview process has three stages.`;
 
-test('recruiter mode: Head of Engineering JD treats Kubernetes as a match via "leads", not a gap', async () => {
+test('recruiter mode: Head of Engineering JD treats team-run Kubernetes as a match, not a gap', async () => {
   const env = makeEnv();
   const res = await worker.fetch(chatReq(ask(HEAD_OF_ENG_JD)), env, makeCtx());
   await res.text();
   const sent = groqBodies()[0];
   const system = sent.messages[0].content;
-  assert.equal(sent.max_tokens, 1400);
+  assert.equal(sent.max_tokens, 2200);
   assert.equal(sent.reasoning_effort, 'medium');
-  assert.match(system, /leads \(his team runs it in production under him/); // inventory, grouped by level
-  assert.match(system, /- Kubernetes: leads; Fuze runs on Kubernetes; his team owns it/);
-  assert.match(system, /For leadership roles, "leads" and "understands" skills, and familiar\/none backend languages, are matches/);
+  assert.match(system, /- Kubernetes: my team runs it in production; I own the decisions; NOT my own hands-on work; Fuze runs on Kubernetes; his team owns it/);
+  assert.match(system, /For leadership roles, skills my team runs, skills I know well but not hands-on, and small-project or no-experience backend languages, are matches/);
   assert.match(system, /Never list them as missing/);
   assert.match(system, /This reads as a leadership role, so/); // role classification shown first
-  assert.match(system, /production \(used in shipped production work\): .*React Native.*Next\.js/);
+  assert.match(system, /hands-on in shipped production work: .*React Native.*Next\.js/);
   assert.ok(sent.messages[1].content.includes('<<<PASTED_TEXT'));
 });
 
@@ -316,4 +315,24 @@ test('notify: ntfy, Telegram and generic JSON requests', () => {
   assert.deepEqual(JSON.parse(t.init.body).chat_id, '42');
   const j = buildNotifyRequest({ ZAM_NOTIFY_URL: 'https://hooks.example.com/x' }, msg);
   assert.match(JSON.parse(j.init.body).text, /T\nbody/);
+});
+
+// ── Fit-check fixes (Nov 2026 live test) ─────────────────────────────────────
+test('recruiter mode: a short job description still switches it on', async () => {
+  const env = makeEnv();
+  const jd = 'We are hiring a Senior Backend Engineer (hands-on). Requirements: 5+ years building backend services in Go, PostgreSQL, Kubernetes, gRPC, AWS. Nice to have: React Native.';
+  assert.ok(jd.length < 300);
+  const res = await worker.fetch(chatReq(ask(jd)), env, makeCtx());
+  await res.text();
+  assert.equal(groqBodies()[0].max_tokens, 2200);
+});
+
+test('prompt: the skills inventory shows plain words, never raw level ids', () => {
+  const system = buildPrompt({ messages: [{ role: 'user', content: 'What is your tech stack?' }], fitCheck: true }).prompt;
+  const inventory = system.slice(system.indexOf('KNOWLEDGE: skills inventory'));
+  for (const id of ['production', 'worked', 'leads', 'familiar', 'understands', 'none']) {
+    assert.doesNotMatch(inventory, new RegExp(`^(- [^:]+: )?${id}\\b`, 'm'), id);
+  }
+  assert.match(system, /Skills my team runs \(such as Kubernetes\) are never my own hands-on or production experience/);
+  assert.match(system, /always write Mazhar as one word/);
 });
