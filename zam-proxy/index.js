@@ -1,23 +1,25 @@
 /**
- * ZAM Proxy — Cloudflare Worker
+ * ZAM — Cloudflare Worker
  *
- * Sits between the portfolio and Groq API.
- * The GROQ_API_KEY never reaches the browser — it lives only here,
- * in Cloudflare's encrypted environment variables.
+ * The worker owns ZAM's brain: the system prompt, Maz's profile (profile.js),
+ * the model and every generation parameter. The browser sends only the
+ * conversation ({ messages, lang? }); any other field is rejected, so the
+ * worker cannot be used as an open relay to the model provider.
  *
- * Deploy:
- *   cd zam-proxy
- *   npx wrangler deploy
- *   npx wrangler secret put GROQ_API_KEY   ← paste your gsk_... key
- *
- * Then set in portfolio .env:
- *   VITE_ZAM_PROXY_URL=https://zam-proxy.<your-subdomain>.workers.dev
+ * Providers (free tiers), configurable with env vars — see README.md:
+ *   ZAM_PROVIDER          groq | workers-ai            (default groq)
+ *   ZAM_GROQ_MODEL        Groq model id                (default openai/gpt-oss-120b)
+ *   ZAM_WORKERS_AI_MODEL  Workers AI model id          (default @cf/openai/gpt-oss-120b)
+ *   ZAM_FALLBACK          workers-ai | groq | none     (default workers-ai)
+ *   ZAM_REASONING_EFFORT  low | medium | high          (gpt-oss only, default low)
+ * Secret:  GROQ_API_KEY.   Binding: AI (Workers AI).
  */
-
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+import { buildSystemPrompt } from './prompt.js';
+import { LIMITS, validateChatBody, fencePastedText, looksLikeLongPaste } from './validate.js';
+import { readConfig, modelLabel, providerChain, callProvider } from './providers.js';
 
 // Allowed origins — add your deployed portfolio URL here
-const ALLOWED_ORIGINS = [
+export const ALLOWED_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:4173',
   'https://mazghul.pages.dev',
@@ -25,15 +27,15 @@ const ALLOWED_ORIGINS = [
   'https://mazhar.pages.dev',
 ];
 
+const MAX_TOKENS_CHAT = 450;
+const MAX_TOKENS_FIT_CHECK = 1000; // recruiter mode answers are longer
+
 // ── Rate limiting ────────────────────────────────────────────────────────────
 // Per-isolate in-memory store. Cloudflare may serve many isolates in parallel
 // so this is a "best-effort" first layer, not an absolute guarantee.
 // For hard limits, add a Cloudflare Rate Limiting Rule in the dashboard.
-const MAX_REQUESTS_PER_WINDOW = 20;   // requests
+const MAX_REQUESTS_PER_WINDOW = 20;             // requests
 const RATE_WINDOW_MS          = 60 * 60 * 1000; // 1 hour
-const MAX_BODY_BYTES          = 16 * 1024;       // 16 KB
-const MAX_MESSAGES            = 50;              // conversation depth cap
-const MAX_MESSAGE_CHARS       = 4000;            // per-message character cap
 
 /** ip → { count, resetAt } */
 const rateStore = new Map();
@@ -71,7 +73,15 @@ function cors(origin) {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
   };
+}
+
+function jsonError(status, error, origin, extra = {}) {
+  return new Response(JSON.stringify({ error }), {
+    status,
+    headers: { ...cors(origin), 'Content-Type': 'application/json', ...extra },
+  });
 }
 
 // ── Handler ──────────────────────────────────────────────────────────────────
@@ -102,82 +112,67 @@ export default {
     pruneRateStore();
 
     if (isRateLimited(clientIP)) {
-      return new Response('Too Many Requests', {
-        status: 429,
-        headers: {
-          ...cors(origin),
-          'Retry-After': '3600',
-          'X-RateLimit-Limit': String(MAX_REQUESTS_PER_WINDOW),
-        },
+      return jsonError(429, 'Too many requests. Please try again later.', origin, {
+        'Retry-After': '3600',
+        'X-RateLimit-Limit': String(MAX_REQUESTS_PER_WINDOW),
       });
     }
 
     // Body size guard — reject oversized payloads before parsing
     const contentLength = Number(request.headers.get('Content-Length') ?? 0);
-    if (contentLength > MAX_BODY_BYTES) {
-      return new Response('Payload Too Large', { status: 413, headers: cors(origin) });
+    if (contentLength > LIMITS.MAX_BODY_BYTES) {
+      return jsonError(413, 'Payload too large', origin);
     }
 
     let body;
     try {
-      const raw = await request.text();
-      if (raw.length > MAX_BODY_BYTES) {
-        return new Response('Payload Too Large', { status: 413, headers: cors(origin) });
+      const raw = await request.arrayBuffer();
+      if (raw.byteLength > LIMITS.MAX_BODY_BYTES) {
+        return jsonError(413, 'Payload too large', origin);
       }
-      body = JSON.parse(raw);
+      body = JSON.parse(new TextDecoder().decode(raw));
     } catch {
-      return new Response('Invalid JSON', { status: 400, headers: cors(origin) });
+      return jsonError(400, 'Invalid JSON', origin);
     }
 
-    // Request shape validation — must look like a legitimate chat request
-    if (
-      !body ||
-      typeof body !== 'object' ||
-      !Array.isArray(body.messages) ||
-      body.messages.length === 0 ||
-      body.messages.length > MAX_MESSAGES
-    ) {
-      return new Response('Bad Request', { status: 400, headers: cors(origin) });
+    // Only { messages, lang } is accepted — no model, system prompt or params
+    const checked = validateChatBody(body);
+    if (!checked.ok) {
+      return jsonError(400, checked.error, origin);
     }
 
-    // Validate individual messages
-    for (const msg of body.messages) {
-      if (
-        typeof msg !== 'object' ||
-        typeof msg.content !== 'string' ||
-        msg.content.length > MAX_MESSAGE_CHARS
-      ) {
-        return new Response('Bad Request', { status: 400, headers: cors(origin) });
+    const cfg = readConfig(env);
+    const chain = providerChain(cfg, env);
+    if (chain.length === 0) {
+      console.error('ZAM: no provider configured (set GROQ_API_KEY or add the AI binding)');
+      return jsonError(503, 'ZAM is not configured', origin);
+    }
+
+    const maxTokens = looksLikeLongPaste(checked.messages) ? MAX_TOKENS_FIT_CHECK : MAX_TOKENS_CHAT;
+
+    // Try the primary provider, then the fallback. Errors are logged, never echoed.
+    for (const name of chain) {
+      const activeCfg = { ...cfg, provider: name };
+      const messages = [
+        { role: 'system', content: buildSystemPrompt({ lang: checked.lang, modelLabel: modelLabel(activeCfg) }) },
+        ...fencePastedText(checked.messages),
+      ];
+      try {
+        const stream = await callProvider(name, activeCfg, env, messages, maxTokens);
+        return new Response(stream, {
+          status: 200,
+          headers: {
+            ...cors(origin),
+            'Content-Type': 'text/event-stream',
+            'Cache-Control': 'no-cache',
+            'X-Accel-Buffering': 'no',
+          },
+        });
+      } catch (err) {
+        console.error(`ZAM: provider ${name} failed:`, err instanceof Error ? err.message : err);
       }
     }
 
-    // Forward to Groq — API key injected server-side, never visible to browser
-    const groqResponse = await fetch(GROQ_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${env.GROQ_API_KEY}`,
-      },
-      body: JSON.stringify(body),
-    });
-
-    if (!groqResponse.ok) {
-      const err = await groqResponse.text();
-      return new Response(err, {
-        status: groqResponse.status,
-        headers: cors(origin),
-      });
-    }
-
-    // Stream the SSE response straight through
-    return new Response(groqResponse.body, {
-      status: 200,
-      headers: {
-        ...cors(origin),
-        'Content-Type': 'text/event-stream',
-        'Cache-Control': 'no-cache',
-        'X-Accel-Buffering': 'no',
-      },
-    });
+    return jsonError(502, 'ZAM is unavailable right now', origin);
   },
 };
