@@ -17,7 +17,7 @@ export const LIMITS = {
   MAX_USER_CHARS: 10_000,         // enough for a pasted job description
   MAX_ASSISTANT_CHARS: 4_000,     // ZAM's own earlier replies
   MAX_TOTAL_CHARS: 24_000,        // whole conversation
-  PASTE_WRAP_THRESHOLD: 1_200,    // user messages longer than this are fenced as pasted data
+  PASTE_WRAP_THRESHOLD: 800,      // user messages longer than this are fenced as pasted data
 };
 
 const ALLOWED_BODY_KEYS = new Set(['messages', 'lang']);
