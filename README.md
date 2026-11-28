@@ -17,7 +17,7 @@ This site presents Mazhar's work, projects, technical background, and availabili
 
 ## Architecture
 
-The portfolio itself is a static frontend. The only backend component is a Cloudflare Worker used to protect the Groq API key.
+The portfolio itself is a static frontend. The only backend component is the ZAM Cloudflare Worker (`zam-proxy/`), which holds the API key, ZAM's prompt and Maz's profile, and picks the model.
 
 ```text
 Visitor
@@ -29,13 +29,13 @@ React portfolio on Cloudflare Pages
   v
 ZAM chat widget
   |
-  | POST request
+  | POST { messages, lang } (conversation only)
   v
-Cloudflare Worker proxy
+ZAM Cloudflare Worker
   |
-  | adds GROQ_API_KEY server-side
+  | adds system prompt, profile, model and key server-side
   v
-Groq chat completions API
+Groq (openai/gpt-oss-120b), Workers AI as fallback
   |
   | streamed response
   v
@@ -48,13 +48,14 @@ The browser handles voice-to-text through the Web Speech API. No paid speech-to-
 
 ZAM is the portfolio assistant. The name is **MAZ** reversed.
 
-It uses Mazhar's profile as an in-context system prompt on each request. This keeps the setup simple: no fine-tuning, no vector database, and no separate content management system.
+The worker adds Mazhar's profile (`zam-proxy/profile.js`, written from the resume) as an in-context system prompt on each request. This keeps the setup simple: no fine-tuning, no vector database, and no separate content management system. See `zam-proxy/README.md` for deploying and changing the model.
 
 ZAM supports:
 
-- Streaming AI responses from Groq.
+- Streaming AI responses (Groq free tier, with Cloudflare Workers AI as fallback).
+- Recruiter mode: paste a job description for an honest fit check.
 - Voice input through `SpeechRecognition` / `webkitSpeechRecognition`.
-- Local keyword fallback when no AI key is configured.
+- Short offline answers when the worker is not configured or unreachable.
 - Hiring-intent detection.
 - WhatsApp links with conversation context.
 
@@ -67,7 +68,7 @@ ZAM supports:
 | Motion | Framer Motion |
 | Globe | cobe |
 | Icons | Lucide React |
-| AI | Groq, Llama 3.3-70b, SSE streaming |
+| AI | Groq (gpt-oss-120b) with Workers AI fallback, SSE streaming |
 | Voice | Web Speech API |
 | Hosting | Cloudflare Pages |
 | Proxy | Cloudflare Worker |
@@ -77,7 +78,7 @@ ZAM supports:
 
 Voice input is free because it uses the browser's built-in speech recognition.
 
-The only usage-based cost is the Groq API call made after a visitor sends a typed or transcribed question.
+ZAM runs on free tiers (Groq free plan and the Workers AI daily allowance), so it costs nothing; heavy traffic hits the free limits instead of a bill.
 
 ## Local Setup
 
@@ -90,10 +91,9 @@ npm run dev
 Environment variables:
 
 ```bash
-# Development only. This exposes the key in the browser bundle.
-VITE_GROQ_API_KEY=
-
-# Recommended for production. Points the frontend to the Worker proxy.
+# Points the frontend to the ZAM worker. For local work, run
+# `npx wrangler dev` in zam-proxy/ and use http://localhost:8787.
+# Empty = short offline answers only.
 VITE_ZAM_PROXY_URL=
 ```
 
@@ -106,6 +106,8 @@ cd zam-proxy
 npx wrangler deploy
 npx wrangler secret put GROQ_API_KEY
 ```
+
+Full steps, including how to switch models, are in `zam-proxy/README.md`.
 
 Deploy the portfolio:
 
