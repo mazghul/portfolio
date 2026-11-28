@@ -16,6 +16,9 @@
   .hero{ position:relative; height:100svh; min-height:560px; overflow:hidden; }
   .hero picture, .hero img{ position:absolute; inset:0; width:100%; height:100%; }
   .hero img{ object-fit:cover; object-position:70% 25%; }
+  .hero-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+  @media (max-width:700px){ .hero-video{ display:none; } }
+  @media (prefers-reduced-motion:reduce){ .hero-video{ display:none; } }
   .hero::after{ content:""; position:absolute; inset:0; pointer-events:none;
     background:
       linear-gradient(90deg, rgba(var(--shade),.45), rgba(var(--shade),.1) 55%, transparent),
@@ -112,6 +115,10 @@
     <source srcset="maz-wide.webp" type="image/webp">
     <img src="maz-wide.jpg" alt="Mazhar Syed Asan, smiling, in a black t-shirt, with the city and the water behind him at sunset" fetchpriority="high">
   </picture>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="maz-poster.jpg" aria-hidden="true">
+    <source src="maz-loop.webm" type="video/webm">
+    <source src="maz-loop.mp4" type="video/mp4">
+  </video>
 
   <nav aria-label="Main">
     <a href="/"><b>© Maz</b></a>
