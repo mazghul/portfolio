@@ -82,9 +82,9 @@ export function AskMaz() {
   const suggestions = t('zam.suggestions', { returnObjects: true }) as string[];
 
   const [open, setOpen] = useState(false);
-  const nextId = useRef(0);
+  const nextId = useRef(1); // id 0 is the greeting
   const [messages, setMessages] = useState<Message[]>([{
-    id: nextId.current++,
+    id: 0,
     role: 'maz',
     text: t('zam.greeting'),
     local: true,
