@@ -2,13 +2,15 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageCircle, X, Send, Bot, Mic, MicOff, Zap, User, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { askMaz } from '../lib/mazAI';
+import { askMaz, isZamLive, type ChatTurn } from '../lib/mazAI';
 
 interface Message {
   id: number;
   role: 'user' | 'maz';
   text: string;
   streaming?: boolean;
+  /** UI-only message (greeting, lead confirmation): not sent to the model */
+  local?: boolean;
 }
 
 interface LeadData {
@@ -75,11 +77,6 @@ declare global {
   }
 }
 
-const hasApiKey = () => {
-  const k = import.meta.env.VITE_GROQ_API_KEY as string | undefined;
-  return !!k && k !== 'your_groq_api_key_here';
-};
-
 export function AskMaz() {
   const { t, i18n } = useTranslation();
   const suggestions = t('zam.suggestions', { returnObjects: true }) as string[];
@@ -90,6 +87,7 @@ export function AskMaz() {
     id: nextId.current++,
     role: 'maz',
     text: t('zam.greeting'),
+    local: true,
   }]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -130,6 +128,14 @@ export function AskMaz() {
     const userId = nextId.current++;
     const mazId  = nextId.current++;
 
+    // Conversation so far (model-visible turns only) plus the new question
+    const history: ChatTurn[] = [
+      ...messages
+        .filter((m) => !m.local && m.text.trim())
+        .map((m): ChatTurn => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+      { role: 'user', content: q },
+    ];
+
     setMessages((prev) => [
       ...prev,
       { id: userId, role: 'user', text: q },
@@ -137,7 +143,7 @@ export function AskMaz() {
     ]);
 
     try {
-      await askMaz(q, (token) => {
+      await askMaz(history, (token) => {
         setMessages((prev) =>
           prev.map((m) => m.id === mazId ? { ...m, text: m.text + token } : m)
         );
@@ -154,7 +160,7 @@ export function AskMaz() {
         setLeadStep('prompting');
       }
     }
-  }, [busy, leadStep]);
+  }, [busy, leadStep, messages, i18n.language]);
 
   const submitLeadForm = useCallback(async () => {
     if (!leadName.trim() || !leadEmail.trim()) return;
@@ -173,7 +179,8 @@ export function AskMaz() {
       {
         id: nextId.current++,
         role: 'maz',
-        text: `Thanks ${leadName.trim()}! I'll be in touch at ${leadEmail.trim()} 🙌 You can also reach me directly at mazghul@gmail.com or via WhatsApp below.`,
+        text: `Thanks ${leadName.trim()}! Maz will be in touch at ${leadEmail.trim()} 🙌 You can also reach him directly at mazghul@gmail.com or via WhatsApp below.`,
+        local: true,
       },
     ]);
   }, [leadName, leadEmail, messages]);
@@ -278,11 +285,11 @@ export function AskMaz() {
                 <div className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0" />
                   <p className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
-                    AI · {hasApiKey() ? t('zam.poweredBy') : t('zam.fallback')}
+                    AI · {isZamLive() ? t('zam.poweredBy') : t('zam.fallback')}
                   </p>
                 </div>
               </div>
-              {hasApiKey() && (
+              {isZamLive() && (
                 <span className="flex items-center gap-1 text-[10px] uppercase tracking-widest font-semibold px-2 py-0.5 rounded-full flex-shrink-0"
                   style={{ background: 'var(--accent-glow)', border: '1px solid var(--border)', color: 'var(--accent)' }}>
                   <Zap size={9} />
@@ -339,7 +346,7 @@ export function AskMaz() {
                     }}
                   >
                     <p className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                      Leave your details and I'll follow up personally
+                      Leave your details and Maz will follow up personally
                     </p>
 
                     {/* Name */}
@@ -513,6 +520,7 @@ export function AskMaz() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !busy) send(input); }}
                 disabled={busy}
+                maxLength={10000}
                 className="flex-1 bg-transparent text-sm outline-none"
                 style={{ color: 'var(--text)', fontFamily: 'Kanit, sans-serif' }}
               />
