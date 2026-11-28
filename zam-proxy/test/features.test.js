@@ -247,7 +247,7 @@ test('daily budget stops before the free limits, with real counts and reset time
 });
 
 test('daily token budget also counts', async () => {
-  const env = makeEnv({ ZAM_DAILY_TOKENS: '2500' });
+  const env = makeEnv({ ZAM_DAILY_TOKENS: '4000' });
   assert.equal((await worker.fetch(chatReq(ask('hi')), env, makeCtx())).status, 200);
   assert.equal((await worker.fetch(chatReq(ask('hi')), env, makeCtx())).status, 429);
 });
