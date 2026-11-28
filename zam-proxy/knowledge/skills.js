@@ -16,7 +16,7 @@
  *                trade-offs; can make the architecture call and direct a team
  *                using it; has not done it hands-on
  *   none         explicitly not (the only level that allows a plain "no").
- *                Only Maz adds these; candidates are listed in README.md.
+ *                Only Maz adds these.
  *
  * Fields:
  *   name      display name
@@ -121,7 +121,7 @@ export const SKILLS = [
   { name: 'Subscriptions and in-app purchases (Adapty)', aliases: ['adapty', 'in-app purchase', 'iap', 'subscriptions', 'revenuecat'], level: 'production', where: 'Fuze' },
   { name: 'Apple Pay and Google Pay', aliases: ['apple pay', 'google pay'], level: 'production', where: 'Grover' },
   { name: 'PayPal', level: 'production', where: 'Tentkotta' },
-  { name: 'Salesforce and HubSpot', aliases: ['salesforce', 'hubspot', 'crm'], level: 'production', where: 'Ingredients Online, Lemontaps' },
+  { name: 'Salesforce and HubSpot integrations', aliases: ['salesforce', 'hubspot', 'crm', 'salesforce integration'], level: 'production', where: 'Ingredients Online, Lemontaps', notes: 'integrating with them through their APIs; Salesforce Apex development is a separate skill (none)' },
   { name: 'Healthcare integrations: Redox, Elation', aliases: ['redox', 'elation', 'ehr', 'emr', 'hl7', 'fhir'], level: 'production', where: 'Carbon Health', notes: 'connected through Redox and Elation; HL7/FHIR specifics not written down' },
   { name: 'Auth0 and SSO', aliases: ['auth0', 'sso', 'oauth', 'authentication'], level: 'production', where: 'Carde.io, Lemontaps' },
   { name: 'Twilio', level: 'production', where: 'Carbon Health' },
@@ -145,6 +145,27 @@ export const SKILLS = [
   { name: 'Groq / Llama APIs', aliases: ['groq', 'llama'], level: 'production', where: 'ZAM' },
   { name: 'OpenAI API and AWS Bedrock', aliases: ['openai', 'bedrock', 'gpt'], level: 'worked', needsConfirmation: true, notes: 'mentioned in his older profile; where exactly is not written down' },
   { name: 'AI coding tools: Claude Code, Cursor, AI PR review (Claude, Bugbot)', aliases: ['claude code', 'cursor', 'copilot', 'bugbot', 'ai agents', 'coding agents'], level: 'production', where: 'daily at Fuze, with parallel agents and AI review on every change' },
+
+  // ── Other stacks (Maz's own answers) ──────────────────────────────────────
+  { name: '.NET and C#', aliases: ['.net', 'dotnet', 'c#', 'csharp', 'asp.net'], level: 'familiar', notes: 'small projects only' },
+  { name: 'Ruby on Rails', aliases: ['rails', 'ruby', 'ror'], level: 'familiar', notes: 'very little, small projects' },
+  { name: 'Go', aliases: ['golang'], level: 'familiar', needsConfirmation: true, notes: 'small projects' },
+  { name: 'Flutter', aliases: ['dart'], level: 'familiar', notes: 'starter projects', adjacent: 'React Native and native Android in production, so he would ramp up quickly' },
+  { name: 'Xamarin', aliases: ['maui', '.net maui'], level: 'familiar', notes: "tried it and wasn't a fan; would think twice about a Xamarin-centred role" },
+  { name: 'Ionic', aliases: ['cordova', 'capacitor'], level: 'familiar', notes: 'tried it and chose React Native instead' },
+  { name: 'Unity and Unreal Engine', aliases: ['unity', 'unreal', 'unreal engine', 'game engine', '3d'], level: 'familiar', notes: 'tried them; could lead a larger team that has a game or 3D component, but not hands-on' },
+  { name: 'Embedded C and IoT', aliases: ['embedded', 'embedded c', 'iot', 'arduino', 'raspberry pi', 'microcontroller', 'firmware'], level: 'familiar', where: 'electronics degree, PG Program in IoT (BITS Pilani), final-year vehicle telematics project (Android, Arduino, Firebase)', needsConfirmation: true, adjacent: 'Bluetooth LE medical devices and cellular devices at Carbon Health' },
+  { name: 'Electron and Chrome extensions', aliases: ['electron', 'chrome extension', 'chrome extensions', 'browser extension'], level: 'familiar', notes: 'a few small projects and Chrome extensions' },
+  { name: 'Rust', level: 'none' },
+  { name: 'Scala', level: 'none' },
+  { name: 'Elixir', aliases: ['phoenix'], level: 'none' },
+  { name: 'SAP and ABAP', aliases: ['sap', 'abap'], level: 'none' },
+  { name: 'Salesforce Apex development', aliases: ['apex', 'salesforce developer', 'lightning web components', 'lwc'], level: 'none', notes: 'Salesforce integrations through APIs are production-level; Apex development is not' },
+  { name: 'Mainframe and COBOL', aliases: ['mainframe', 'cobol'], level: 'none' },
+  { name: 'ML model training', aliases: ['machine learning', 'model training', 'pytorch', 'tensorflow', 'fine-tuning', 'data science'], level: 'none', adjacent: 'building LLM features on top of hosted models (production)' },
+  { name: 'Spark and Hadoop', aliases: ['spark', 'hadoop', 'big data'], level: 'none' },
+  { name: 'Snowflake and data warehouses', aliases: ['snowflake', 'data warehouse', 'bigquery', 'redshift', 'databricks'], level: 'none' },
+  { name: 'Blockchain and Solidity', aliases: ['blockchain', 'solidity', 'web3', 'smart contracts', 'ethereum', 'crypto'], level: 'none' },
 
   // ── Leadership practices ──────────────────────────────────────────────────
   { name: 'Engineering leadership: hiring, performance reviews, budget', aliases: ['hiring', 'performance reviews', 'people management', 'engineering management', 'budget'], level: 'production', where: 'Fuze, team of 10, reports to the CEO' },
@@ -188,6 +209,9 @@ export function renderInventory() {
     if (!items.length) return '';
     if (level === 'production') {
       return `${level} (${LEVEL_MEANING[level]}): ${items.map((s) => s.name).join(', ')}`;
+    }
+    if (level === 'none') {
+      return `${level} (${LEVEL_MEANING[level]}): ${items.map((s) => (s.notes ? `${s.name} (${s.notes})` : s.name)).join(', ')}`;
     }
     return `${level} (${LEVEL_MEANING[level]}):\n${items.map(skillLine).join('\n')}`;
   })
