@@ -24,7 +24,8 @@
   @media (prefers-reduced-motion:reduce){ .hero-video{ display:none; } }
   .hero::after{ content:""; position:absolute; inset:0; pointer-events:none;
     background:
-      linear-gradient(90deg, rgba(var(--shade),.45), rgba(var(--shade),.1) 55%, transparent),
+      linear-gradient(180deg, rgba(var(--shade),.75), rgba(var(--shade),.45) 10%, transparent 20%),
+      linear-gradient(90deg, rgba(var(--shade),.8), rgba(var(--shade),.5) 30%, transparent 58%),
       linear-gradient(0deg, rgba(var(--shade),.35), transparent 40%); }
 
   nav{ position:absolute; z-index:2; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:28px 40px; font-size:14px; }
@@ -321,7 +322,7 @@
 
   @media (max-width:700px){
     .hero img{ object-position:center top; }
-    .hero::after{ background:linear-gradient(0deg, rgba(var(--shade),.25), transparent 30%); }
+    .hero::after{ background:linear-gradient(180deg, rgba(var(--shade),.7), rgba(var(--shade),.3) 9%, transparent 16%), linear-gradient(0deg, rgba(var(--shade),.25), transparent 30%); }
     nav{ padding:22px; }
     nav ul{ gap:18px; }
     nav li.hide-sm{ display:none; }
