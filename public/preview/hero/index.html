@@ -207,6 +207,35 @@
   @media (max-width:1100px){ .recs{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:700px){ .recs{ grid-template-columns:1fr; margin-top:40px; } .rec{ padding:24px 22px; } }
 
+  /* ── Education ── */
+  .edu{ background:#f4f2ee; color:#111; padding:130px 40px; }
+  .edu .wrap, .lab .wrap{ max-width:1300px; margin:0 auto; }
+  .edu h2, .lab h2{ font-size:clamp(44px,6.5vw,104px); font-weight:500; letter-spacing:-.05em; line-height:.92; }
+  .edu-grid{ margin-top:70px; display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .edu-grid h5{ font-size:13px; font-weight:600; letter-spacing:.04em; padding-bottom:14px; border-bottom:1.5px solid #111; }
+  .edu-list{ list-style:none; padding:0; }
+  .edu-list li{ display:grid; grid-template-columns:1fr auto; gap:2px 20px; padding:20px 0; border-bottom:1px solid #d9d6cf; }
+  .edu-list b{ font-size:clamp(20px,1.8vw,26px); font-weight:500; letter-spacing:-.02em; }
+  .edu-list span{ grid-column:1; color:#55555e; font-size:15px; }
+  .edu-list i{ grid-column:2; grid-row:1; font-style:normal; color:#55555e; font-size:15px; }
+
+  /* ── Lab ── */
+  .lab{ background:#06231a; color:#eafff3; padding:130px 40px; }
+  .lab h2 em{ font-style:normal; color:#3ce07c; }
+  .lab-hint{ color:rgba(234,255,243,.65); }
+  .lab-grid{ margin-top:60px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .lab-grid > div{ background:rgba(255,255,255,.06); border-radius:20px; padding:32px 30px; }
+  .lab .tag{ font-size:13px; color:#3ce07c; letter-spacing:.02em; }
+  .lab h3{ margin-top:14px; font-size:clamp(34px,3.2vw,48px); font-weight:500; letter-spacing:-.045em; line-height:1; }
+  .lab p{ margin-top:14px; font-size:16px; line-height:1.45; opacity:.85; }
+  .lab ul{ margin-top:18px; padding:0; list-style:none; border-top:1px solid rgba(234,255,243,.18); }
+  .lab li{ padding:10px 0; border-bottom:1px solid rgba(234,255,243,.18); font-size:15px; }
+  @media (max-width:900px){
+    .edu, .lab{ padding:84px 20px; }
+    .edu-grid{ grid-template-columns:1fr; gap:44px; margin-top:48px; }
+    .lab-grid{ grid-template-columns:1fr; margin-top:40px; }
+  }
+
   /* ── Contact ── */
   .contact{ background:#0d0d0f; color:#fff; padding:140px 40px 60px; }
   .contact .wrap{ max-width:1300px; margin:0 auto; }
@@ -925,6 +954,43 @@
         <figcaption><b>Prasad Mariappan</b><span>Project Manager · MC Medisoft</span><span>External collaborator · May 2019</span></figcaption>
         <details class="full"><summary>Read in full</summary><p>Mazhar is committed and energetic — he understands requirements well and proved himself to be very talented and reliable. A fast learner and a very good team player who is always available to help anyone. He is a valuable resource to any organisation.</p></details>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="edu">
+  <div class="wrap">
+    <div class="eyebrow">EDUCATION</div>
+    <h2>Where I<br>learned.</h2>
+    <div class="edu-grid">
+      <div>
+        <h5>DEGREES</h5>
+        <ul class="edu-list">
+          <li><b>PG Program in IoT</b><span>BITS Pilani WILP</span><i>2018 – 2019</i></li>
+          <li><b>Bachelor of Engineering</b><span>Anna University</span><i>2012 – 2016</i></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CERTIFICATES</h5>
+        <ul class="edu-list">
+          <li><b>HIPAA Certificate</b><span>Accountable HQ</span><i>2023</i></li>
+          <li><b>Security Awareness Certificate</b><span>Accountable HQ</span><i>2023</i></li>
+          <li><b>Business English Certificate</b><span>Cambridge University Press</span><i></i></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab">
+  <div class="wrap">
+    <div class="eyebrow">THE LAB</div>
+    <h2>Things I build<br><em>for myself.</em></h2>
+    <p class="hint lab-hint">When something bothers me, I build my own fix.</p>
+    <div class="lab-grid">
+      <div><div class="tag">Swift · SwiftUI</div><h3>KeepSift</h3><p>My own phone cleaner, instead of a monthly subscription.</p><ul><li>Finds and compresses the biggest videos</li><li>Groups similar shots</li><li>Turns Live Photos into stills</li><li>Nothing ever leaves the phone</li></ul></div>
+      <div><div class="tag">Llama 3.3 · Groq</div><h3>ZAM</h3><p>MAZ backwards. An AI version of me that answers questions about my work.</p><ul><li>Voice or text</li><li>Five languages</li><li>Lives on this site</li></ul></div>
+      <div><div class="tag">Android · 2014</div><h3>Bus tracker</h3><p>Nobody in college knew when the bus would come, so I taught myself Android.</p><ul><li>The driver's phone became the GPS tracker</li><li>Every college bus, live on a map</li><li>How I got into software</li></ul></div>
     </div>
   </div>
 </section>
