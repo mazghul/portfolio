@@ -31,10 +31,10 @@ const MARKERS: CityMarker[] = [
     city: 'Abu Dhabi',
     country: 'UAE',
     flag: '🇦🇪',
-    company: 'Home base · ADS Securities',
+    company: 'Home base · ADSS',
     role: 'Lead Mobile Engineer · contract through Turing',
     period: 'Feb 2023 – Jun 2024',
-    detail: 'My home base. For ADS Securities I built the new Cash Equities product inside the live ADSS trading app, delivering the MVP in under three months with test coverage at 95%.',
+    detail: 'My home base. For ADSS I built the new Cash Equities product inside the live ADSS trading app, delivering the MVP in under three months with test coverage at 95%.',
   },
   {
     location: [25.2048, 55.2708],
