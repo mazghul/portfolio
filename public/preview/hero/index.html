@@ -37,6 +37,15 @@
   .meta{ position:absolute; z-index:2; right:40px; bottom:20px; font-size:12px; opacity:.75; }
 
 
+  /* ── Numbers ── */
+  .numbers{ background:#f4f2ee; color:#111; padding:90px 40px; }
+  .numbers ul{ max-width:1300px; margin:0 auto; padding:0; list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:0; }
+  .numbers li{ padding:6px 22px 6px 0; border-left:1.5px solid #111; padding-left:18px; }
+  .numbers b{ display:block; font-size:clamp(40px,4.6vw,76px); font-weight:500; letter-spacing:-.055em; line-height:1; }
+  .numbers span{ display:block; margin-top:10px; font-size:14px; line-height:1.35; color:#55555e; }
+  @media (max-width:1000px){ .numbers ul{ grid-template-columns:repeat(3,1fr); row-gap:40px; } }
+  @media (max-width:600px){ .numbers{ padding:64px 20px; } .numbers ul{ grid-template-columns:repeat(2,1fr); row-gap:34px; } .numbers li{ padding-left:14px; padding-right:8px; } }
+
   /* ── Work ── */
   .intro{ background:#0d0d0f; padding:140px 40px 100px; }
   .intro h2{ max-width:1300px; margin:0 auto; font-size:clamp(48px,8.5vw,140px); font-weight:500; letter-spacing:-.055em; line-height:.9; }
@@ -238,6 +247,17 @@
 </header>
 
 <main>
+<section class="numbers" aria-label="In numbers">
+  <ul>
+    <li><b>10+</b><span>years building mobile, web and backend</span></li>
+    <li><b>8</b><span>live apps on one platform I proposed</span></li>
+    <li><b>2,000+</b><span>active paying subscribers</span></li>
+    <li><b>10</b><span>engineers on the team I lead</span></li>
+    <li><b>10</b><span>months from Senior Engineer to Head of Engineering</span></li>
+    <li><b>22</b><span>projects, every one listed below</span></li>
+  </ul>
+</section>
+
 <section class="intro" id="work"><h2>What I do,<br><em>and the proof.</em></h2></section>
 
 <section class="skill k-arch">
