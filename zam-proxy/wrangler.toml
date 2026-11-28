@@ -1,7 +1,48 @@
 name = "zam-proxy"
 main = "index.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2025-06-01"
 
-# Uncomment to set production environment flag (enables origin check)
-# [vars]
-# ENVIRONMENT = "production"
+# Cloudflare Workers AI. Free daily allowance, no API key. Used as the
+# fallback when Groq fails or hits its free-tier limit (or as the primary
+# provider with ZAM_PROVIDER = "workers-ai").
+[ai]
+binding = "AI"
+
+# Durable state: rate limits, daily budget, unanswered questions, health.
+# SQLite-backed Durable Object, available on the free plan. The migration
+# creates it on the first deploy; nothing to set up by hand.
+[[durable_objects.bindings]]
+name = "ZAM_STATE"
+class_name = "ZamState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ZamState"]
+
+# Daily job (06:17 UTC): checks the configured models still work and sends
+# the digest of questions ZAM couldn't answer.
+[triggers]
+crons = ["17 6 * * *"]
+
+# Model settings. Change these and run `npx wrangler deploy` to switch models,
+# no code changes needed. See README.md.
+[vars]
+ZAM_PROVIDER = "groq"
+ZAM_GROQ_MODEL = "openai/gpt-oss-120b"
+ZAM_WORKERS_AI_MODEL = "@cf/openai/gpt-oss-120b"
+ZAM_FALLBACK = "workers-ai"
+ZAM_REASONING_EFFORT = "low"
+
+# Limits (defaults shown). Daily limits reset at 00:00 UTC and sit under the
+# free tiers of Groq + Workers AI combined. See README.md.
+ZAM_IP_HOURLY = "20"
+ZAM_DAILY_REQUESTS = "300"
+ZAM_DAILY_TOKENS = "400000"
+ZAM_NOTIFY_MODE = "instant"
+
+# Secrets (never in this file; set once, see README.md):
+#   GROQ_API_KEY       Groq key
+#   ZAM_ADMIN_TOKEN    bearer token for /admin/*
+#   ZAM_NOTIFY_URL     optional webhook (ntfy topic URL, Telegram sendMessage URL, ...)
+#   ZAM_TELEGRAM_CHAT_ID  only for Telegram
+#   ZAM_IP_SALT        optional salt for hashing IPs
