@@ -98,14 +98,15 @@
     "visitProject": "Visit Project"
   },
   "zam": {
-    "greeting": "Hi! 👋 I'm ZAM, Maz's AI assistant. Ask me about his work, projects or background. Recruiters: paste a job description and I'll give you an honest fit check.",
+    "greeting": "Hi! 👋 I'm ZAM, the AI version of Maz. Ask me anything about my work, projects or background. Recruiters: paste a job description and I'll give you an honest read of my fit.",
     "placeholder": "Ask me anything…",
     "listeningPlaceholder": "Listening…",
     "listeningBanner": "Listening… speak now",
     "voiceNotSupported": "Voice input requires Chrome or Safari.",
     "micDenied": "Microphone access denied. Allow it in browser settings.",
     "micError": "Could not capture audio. Try again.",
-    "poweredBy": "answers from Maz's resume",
+    "aiVersion": "the AI version of Maz",
+    "mistakes": "can make mistakes",
     "fallback": "offline answers",
     "liveLabel": "Live",
     "whatsapp": "Message Maz on WhatsApp",
