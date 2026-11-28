@@ -33,6 +33,46 @@
 
   .meta{ position:absolute; z-index:2; right:40px; bottom:20px; font-size:12px; opacity:.75; }
 
+
+  /* ── Work ── */
+  .work{ background:#0d0d0f; padding:120px 40px 80px; }
+  .work-head{ max-width:1200px; margin:0 auto 96px; display:flex; justify-content:space-between; align-items:end; gap:24px; }
+  .work-head h2{ font-size:clamp(40px,6vw,88px); font-weight:500; letter-spacing:-.04em; line-height:.95; }
+  .work-head p{ color:#9a9aa2; font-size:14px; }
+  .proj{ max-width:1200px; margin:0 auto 140px; display:grid; grid-template-columns:5fr 7fr; gap:56px; align-items:center; }
+  .proj.flip{ grid-template-columns:7fr 5fr; }
+  .proj.flip .txt{ order:2; }
+  .txt .kicker{ font-size:13px; color:#2fbfbf; letter-spacing:.02em; }
+  .txt h3{ margin-top:14px; font-size:clamp(30px,3.6vw,52px); font-weight:500; letter-spacing:-.03em; line-height:1.02; }
+  .txt p{ margin-top:18px; color:#b4b4bc; font-size:17px; line-height:1.5; max-width:420px; }
+  .txt .facts{ margin-top:28px; display:flex; gap:32px; }
+  .txt .facts b{ display:block; font-size:28px; font-weight:500; letter-spacing:-.02em; }
+  .txt .facts span{ font-size:13px; color:#8a8a92; }
+  .shots{ display:flex; gap:16px; align-items:flex-end; justify-content:center; }
+  .shots img{ width:100%; min-width:0; flex:1; border-radius:22px; display:block; box-shadow:0 30px 60px rgba(0,0,0,.45); }
+  .shots.three img:nth-child(2){ transform:translateY(-36px); }
+  .shots figure{ flex:1; margin:0; }
+  .shots figcaption{ margin-top:12px; font-size:12px; color:#8a8a92; text-align:center; }
+  .devices{ border:1px solid #26262c; border-radius:22px; padding:40px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px 20px; background:#121216; }
+  .devices div b{ display:block; font-size:22px; font-weight:500; }
+  .devices div span{ font-size:13px; color:#8a8a92; }
+  .more{ max-width:1200px; margin:0 auto; border-top:1px solid #26262c; padding-top:56px; }
+  .more h4{ font-size:14px; color:#9a9aa2; font-weight:500; margin-bottom:28px; }
+  .more-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .more-grid img{ width:100%; border-radius:16px; display:block; margin-bottom:14px; }
+  .more-grid b{ font-weight:500; font-size:18px; }
+  .more-grid span{ display:block; font-size:13px; color:#8a8a92; margin-top:4px; line-height:1.4; }
+  .note{ max-width:1200px; margin:48px auto 0; font-size:12px; color:#5d5d66; }
+  @media (max-width:900px){
+    .work{ padding:80px 20px 60px; }
+    .work-head{ flex-direction:column; align-items:flex-start; margin-bottom:64px; }
+    .proj, .proj.flip{ grid-template-columns:1fr; gap:32px; margin-bottom:96px; }
+    .proj.flip .txt{ order:0; }
+    .shots.three img:nth-child(2){ transform:none; }
+    .devices{ grid-template-columns:repeat(2,1fr); padding:24px; }
+    .more-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+
   @media (max-width:700px){
     .hero img{ object-position:center top; }
     .hero::after{ background:linear-gradient(0deg, rgba(var(--shade),.25), transparent 30%); }
@@ -70,5 +110,73 @@
   <div class="name" aria-hidden="true">Mazhar <br class="br-sm">Syed Asan</div>
   <p class="meta">Abu Dhabi · scroll ↓</p>
 </header>
+
+<main>
+<section class="work" id="work">
+  <div class="work-head">
+    <h2>Apps people<br>use every day.</h2>
+    <p>10+ years · healthcare, trading, travel, fitness, golf</p>
+  </div>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="kicker">Fuze · 2024 – today</div>
+      <h3>Four codebases.<br>One platform.</h3>
+      <p>I proposed one white-label platform and led the team that built it. A new brand now takes days, not months.</p>
+      <div class="facts"><div><b>8</b><span>live apps</span></div><div><b>3–4 days</b><span>to build a new brand</span></div><div><b>10</b><span>engineers</span></div></div>
+    </div>
+    <div class="shots three">
+      <figure><img src="work/getitdone-2.webp" alt="Get It Done Fitness app screens" loading="lazy"><figcaption>Get It Done</figcaption></figure>
+      <figure><img src="work/proshop-4.webp" alt="ProShop golf app screens" loading="lazy"><figcaption>ProShop</figcaption></figure>
+      <figure><img src="work/growgirl-3.webp" alt="Grow Girl app screens" loading="lazy"><figcaption>Grow Girl</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <div class="kicker">ADSS · Fintech · Abu Dhabi</div>
+      <h3>A trading product,<br>built from scratch.</h3>
+      <p>Cash Equities inside the live ADSS app. MVP in under three months, 95% test coverage.</p>
+    </div>
+    <div class="shots"><img src="work/adss-1.webp" alt="ADSS trading app" loading="lazy"><img src="work/adss-2.webp" alt="ADSS trading app products screen" loading="lazy"></div>
+  </article>
+
+  <article class="proj">
+    <div class="txt">
+      <div class="kicker">Corsica Ferries · Travel · France</div>
+      <h3>Your phone<br>opens your cabin.</h3>
+      <p>Rewrote the whole app, and wrote the native Bluetooth modules that unlock cabin doors. Load times 60% faster.</p>
+    </div>
+    <div class="shots"><img src="work/corsica-2.webp" alt="Corsica Ferries app crossings screen" loading="lazy"><img src="work/corsica-3.webp" alt="Corsica Ferries boarding pass" loading="lazy"></div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <div class="kicker">Alertive → Carbon Health · Healthcare · USA</div>
+      <h3>Medical devices,<br>one Android app.</h3>
+      <p>Patients take readings at home, clinicians see who needs attention first. I also rebuilt the billing.</p>
+    </div>
+    <div class="devices">
+      <div><b>6</b><span>device makers</span></div>
+      <div><b>9</b><span>backend services</span></div>
+      <div><b>BP</b><span>blood pressure</span></div>
+      <div><b>SpO₂</b><span>oxygen</span></div>
+      <div><b>°C</b><span>temperature</span></div>
+      <div><b>kg</b><span>weight</span></div>
+    </div>
+  </article>
+
+  <div class="more">
+    <h4>Also built</h4>
+    <div class="more-grid">
+      <div><img src="work/grover-3.webp" alt="Grover app" loading="lazy"><b>Grover</b><span>Native Apple Pay and Google Pay · Germany</span></div>
+      <div><img src="work/tentkotta-1.webp" alt="Tentkotta streaming app" loading="lazy"><b>Tentkotta</b><span>Streaming on phones, TV and Fire Stick</span></div>
+      <div><b>Lemontaps</b><span>Lead capture for sales teams, CRM export · Germany</span><br><b>BlackBook</b><span>Rescued and shipped in three months · UK</span></div>
+      <div><b>Carde.io</b><span>White-label tournament apps · USA</span><br><b>HealAZ</b><span>Design to TestFlight in two months · USA</span></div>
+    </div>
+  </div>
+  <p class="note">Screens from the public App Store listings.</p>
+</section>
+</main>
 </body>
 </html>
