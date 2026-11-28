@@ -96,7 +96,7 @@ export const ABOUT = [
   {
     id: 'early-projects',
     keywords: ['telematics', 'telematic', 'arduino', 'scraping', 'scraper', 'selenium', 'intesy', 'early projects', 'college project'],
-    text: 'Early personal projects from his older notes: a vehicle telematics system as his final-year project (Android, Arduino, Firebase, Bluetooth sensors, 2015 to 2016), a Python and Selenium news scraper run as a Flask API on a schedule (2018 to 2019), and the website for Intesy, his college symposium (2016).',
+    text: 'Early personal projects from his older notes: a vehicle telematics system as his final-year project in 2016 (Android, Arduino, Firebase; he remembers little of the detail), a Python and Selenium news scraper run as a Flask API on a schedule (2018 to 2019), and the website for Intesy, his college symposium (2016).',
     needsConfirmation: true,
   },
   {
