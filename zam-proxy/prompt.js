@@ -141,6 +141,10 @@ export function buildPrompt({ lang, modelLabel, messages = [], fitCheck = false 
     parts.push('KNOWLEDGE: skills inventory\nNo listed skill was mentioned. A skill that comes up and is not listed in this prompt is "not in my notes yet", never a "no".');
   }
 
+  if (route.fitCheck) {
+    parts.push('Final check before you answer: the first line names the role type. Never write "no X experience" or "I haven\'t used X" unless X is listed under none. For familiar skills say "only small projects" (hands-on: "would be hard at first"); for unlisted skills say "not in my notes yet". Plain text, no level names.');
+  }
+
   const langName = lang && LANG_NAMES[lang];
   if (langName && lang !== 'en') {
     parts.push(`Language hint: the visitor set the site to ${langName}. Answer in ${langName} unless they write in another language.`);
