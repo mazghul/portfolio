@@ -160,7 +160,8 @@ test('recruiter mode: Head of Engineering JD treats Kubernetes as a match via "l
   await res.text();
   const sent = groqBodies()[0];
   const system = sent.messages[0].content;
-  assert.equal(sent.max_tokens, 1000);
+  assert.equal(sent.max_tokens, 1400);
+  assert.equal(sent.reasoning_effort, 'medium');
   assert.match(system, /leads \(his team runs it in production under him/); // inventory, grouped by level
   assert.match(system, /- Kubernetes: leads; Fuze runs on Kubernetes; his team owns it/);
   assert.match(system, /For leadership roles, "leads" and "understands" skills, and familiar\/none backend languages, are matches/);

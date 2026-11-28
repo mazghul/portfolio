@@ -16,6 +16,7 @@ export const DEFAULTS = {
   WORKERS_AI_MODEL: '@cf/openai/gpt-oss-120b',
   FALLBACK: 'workers-ai',
   REASONING_EFFORT: 'low',
+  FIT_CHECK_REASONING_EFFORT: 'medium',
 };
 
 /** Read provider settings from Worker env vars, with safe defaults. */
@@ -28,6 +29,8 @@ export function readConfig(env = {}) {
     groqModel: (env.ZAM_GROQ_MODEL || DEFAULTS.GROQ_MODEL).trim(),
     workersAiModel: (env.ZAM_WORKERS_AI_MODEL || DEFAULTS.WORKERS_AI_MODEL).trim(),
     reasoningEffort: (env.ZAM_REASONING_EFFORT || DEFAULTS.REASONING_EFFORT).trim(),
+    // Fit checks weigh many requirements against skill levels; a little more thinking helps.
+    fitCheckReasoningEffort: (env.ZAM_FIT_CHECK_REASONING_EFFORT || DEFAULTS.FIT_CHECK_REASONING_EFFORT).trim(),
   };
 }
 

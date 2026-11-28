@@ -37,7 +37,7 @@ export const ALLOWED_ORIGINS = [
 ];
 
 const MAX_TOKENS_CHAT = 450;
-const MAX_TOKENS_FIT_CHECK = 1000; // recruiter mode answers are longer
+const MAX_TOKENS_FIT_CHECK = 1400; // recruiter mode answers are longer, and include some reasoning
 
 const HOUR_MS = 60 * 60 * 1000;
 const INSTANT_NOTIFY_CAP = 10; // per day; the rest go in the daily digest
@@ -212,7 +212,8 @@ async function handleChat(request, env, ctx) {
   for (const [i, name] of chain.entries()) {
     const messages = [{ role: 'system', content: promptFor(name) }, ...userMessages];
     try {
-      const stream = await callProvider(name, { ...cfg, provider: name }, env, messages, maxTokens);
+      const runCfg = { ...cfg, provider: name, ...(fitCheck ? { reasoningEffort: cfg.fitCheckReasoningEffort } : {}) };
+      const stream = await callProvider(name, runCfg, env, messages, maxTokens);
       const filtered = stream.pipeThrough(
         askMazFilter(({ flagged, topics }) => {
           if (flagged && state) {
