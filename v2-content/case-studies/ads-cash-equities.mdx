@@ -1,0 +1,58 @@
+---
+title: "Cash Equities inside a live trading app"
+company: "ADS Securities"
+role: "Lead Mobile Engineer, contract through Turing"
+period: "Feb 2023 – Jun 2024"
+summary: "I built the new Cash Equities product from scratch inside the live ADSS trading app, owned it end to end, delivered the MVP in under three months and kept test coverage at 95%."
+tags: ["Fintech", "React Native", "Expo", "TypeScript", "WebSockets", "RxJS", "Testing"]
+cover: "/media/ads/cover.jpg"
+draft: true
+outline: true
+---
+
+{/* Outline only. Not part of the launch set. Expand into a full case study after launch. */}
+
+## The problem
+
+ADS Securities wanted to add Cash Equities, buying and selling shares, to its existing ADSS trading app. The product did not exist yet, and it had to live inside an app customers were already using to trade.
+
+> **TODO (Maz):** confirm what the app offered before Cash Equities, and whether the product targeted a specific market or set of exchanges.
+
+## Constraints
+
+- It had to be built inside a live trading app without breaking what was already there.
+- Prices update live on screen, so the data layer had to handle a constant stream of updates.
+- In a trading app a wrong number costs a customer real money, so correctness mattered more than speed of delivery.
+
+## What I decided and why
+
+- Own the product end to end, from the first screen to release.
+- Keep test coverage at 95%, because a wrong number on screen is a real loss for a customer.
+- **TODO (Maz):** confirm why WebSockets with RxJS were chosen for live prices, and how streams were managed across screens.
+
+## What I built
+
+- The Cash Equities product from scratch inside the ADSS app.
+- Live prices on screen over WebSockets, with RxJS.
+- Stack: React Native, Expo, EAS, TypeScript, Jest, AWS Cognito, Firebase, Sentry, Tailwind.
+- **TODO (Maz):** list the main screens and flows to describe (the old site mentioned Home, Search, Products and Accounts; confirm).
+
+## Result
+
+- MVP delivered in under three months.
+- Test coverage kept at 95%.
+- **TODO (Maz):** confirm whether the product launched to customers, and when.
+
+---
+
+## TODO (Maz): Alternatives I considered
+
+- Did you consider building Cash Equities as a separate app rather than inside the existing one?
+- Why RxJS for the live price streams rather than plain WebSocket handlers or another library?
+- What did you trade off to hit the three-month MVP while holding 95% coverage?
+
+## TODO (Maz): What I'd do differently today
+
+- Would you test live price handling differently now?
+- Is there any part of the MVP you would have cut or added?
+- How would you handle the work differently as a contractor on a client's live app?
