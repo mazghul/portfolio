@@ -41,6 +41,15 @@
   .meta{ position:absolute; z-index:2; right:40px; bottom:20px; font-size:12px; opacity:.75; }
 
 
+  /* ── Product strip ── */
+  .strip{ background:#0d0d0f; color:#fff; padding:56px 40px 64px; }
+  .strip .eyebrow-s{ max-width:1300px; margin:0 auto 24px; font-size:13px; font-weight:500; letter-spacing:.04em; color:#a4a4ad; }
+  .strip ul{ max-width:1300px; margin:0 auto; padding:0; list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
+  .strip img{ display:block; width:100%; height:auto; aspect-ratio:9/17; object-fit:contain; object-position:center bottom; border-radius:14px; }
+  .strip p{ margin-top:12px; font-size:14px; line-height:1.3; color:#a4a4ad; }
+  .strip p b{ display:block; color:#fff; font-weight:500; }
+  @media (max-width:800px){ .strip{ padding:40px 20px 48px; } .strip ul{ grid-template-columns:repeat(3,1fr); gap:12px; row-gap:22px; } .strip img{ border-radius:12px; } .strip p{ font-size:12px; } }
+
   /* ── Numbers ── */
   .numbers{ background:#f4f2ee; color:#111; padding:90px 40px; }
   .numbers ul{ max-width:1300px; margin:0 auto; padding:0; list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:0; }
@@ -365,6 +374,17 @@
 </header>
 
 <main id="main" tabindex="-1">
+<section class="strip" aria-labelledby="strip-h">
+  <h2 class="eyebrow-s" id="strip-h">SOME OF THE APPS I'VE BUILT</h2>
+  <ul>
+    <li><img src="work/getitdone-2.webp" alt="Get It Done fitness app" width="600" height="1300"><p><b>Fitness</b>Fuze platform</p></li>
+    <li><img src="work/proshop-4.webp" alt="Proshop golf coaching app" width="600" height="1300"><p><b>Golf</b>Proshop</p></li>
+    <li><img src="work/adss-2.webp" alt="ADSS trading app" width="600" height="1067"><p><b>Trading</b>ADSS</p></li>
+    <li><img src="work/corsica-2.webp" alt="Corsica Ferries booking app" width="600" height="1067"><p><b>Travel</b>Corsica Ferries</p></li>
+    <li><img src="work/carbon-vitals.webp" alt="Carbon Health app showing vitals from connected devices" width="600" height="1281"><p><b>Healthcare</b>Carbon Health</p></li>
+    <li><img src="work/grover-2.webp" alt="Grover tech rental app" width="600" height="1067"><p><b>Rentals</b>Grover</p></li>
+  </ul>
+</section>
 <section class="numbers" aria-label="In numbers">
   <ul>
     <li><b>10+</b><span>years building mobile, web and backend</span></li>
