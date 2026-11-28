@@ -93,6 +93,66 @@
     .row img{ display:none; }
   }
 
+  /* ── Web band ── */
+  .web{ background:#0f1012; padding:0 40px 120px; }
+  .browser{ max-width:1100px; margin:0 auto; border-radius:16px; overflow:hidden; box-shadow:0 50px 100px rgba(0,0,0,.5); background:#1c1c20; }
+  .browser .bar{ display:flex; align-items:center; gap:8px; padding:12px 16px; }
+  .browser .bar i{ width:11px; height:11px; border-radius:50%; background:#3a3a40; }
+  .browser .bar span{ margin-left:14px; font-size:12px; color:#8a8a92; background:#26262c; padding:5px 14px; border-radius:6px; }
+  .browser img{ display:block; width:100%; }
+  .web p{ max-width:1100px; margin:22px auto 0; color:#8a8a92; font-size:14px; }
+
+  /* ── Stack ── */
+  .stack{ background:#f4f2ee; color:#111; padding:130px 40px; }
+  .stack .wrap, .journey .wrap, .words .wrap{ max-width:1300px; margin:0 auto; }
+  .eyebrow{ font-size:13px; letter-spacing:.06em; opacity:.6; margin-bottom:22px; }
+  .stack h2, .journey h2, .words h2, .contact h2{ font-size:clamp(44px,6.5vw,104px); font-weight:500; letter-spacing:-.05em; line-height:.92; }
+  .stack-grid{ margin-top:70px; display:grid; grid-template-columns:repeat(5,1fr); gap:36px; }
+  .stack-grid h5{ font-size:13px; font-weight:600; letter-spacing:.04em; padding-bottom:14px; border-bottom:1.5px solid #111; margin-bottom:16px; }
+  .stack-grid li{ list-style:none; font-size:clamp(17px,1.5vw,22px); line-height:1.55; letter-spacing:-.01em; }
+  .stack-grid ul{ padding:0; margin:0; }
+
+  /* ── Journey ── */
+  .journey{ background:#fff; color:#111; padding:130px 40px; }
+  .tl{ margin-top:70px; }
+  .tl div{ display:grid; grid-template-columns:140px 1.2fr 1fr; gap:24px; padding:26px 0; border-top:1px solid #ddd; align-items:baseline; }
+  .tl div:last-child{ border-bottom:1px solid #ddd; }
+  .tl b{ font-size:clamp(24px,2.4vw,36px); font-weight:500; letter-spacing:-.03em; }
+  .tl strong{ font-size:clamp(20px,1.9vw,28px); font-weight:500; letter-spacing:-.02em; }
+  .tl span{ color:#666; font-size:16px; }
+  .tl .now b, .tl .now strong{ color:#0f8a8a; }
+
+  /* ── Words ── */
+  .words{ background:#14254a; color:#fff; padding:130px 40px; }
+  .quotes{ margin-top:70px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+  .quotes blockquote{ margin:0; }
+  .quotes p{ font-size:clamp(20px,1.7vw,25px); line-height:1.35; letter-spacing:-.01em; }
+  .quotes footer{ margin-top:22px; font-size:14px; opacity:.7; line-height:1.4; }
+
+  /* ── Contact ── */
+  .contact{ background:#0d0d0f; color:#fff; padding:140px 40px 60px; }
+  .contact .wrap{ max-width:1300px; margin:0 auto; }
+  .contact .mail{ display:inline-block; margin-top:50px; font-size:clamp(28px,4vw,60px); letter-spacing:-.03em; border-bottom:2px solid #2fbfbf; }
+  .links{ margin-top:50px; display:flex; flex-wrap:wrap; gap:14px; }
+  .links a{ border:1px solid #3a3a40; border-radius:999px; padding:12px 22px; font-size:15px; }
+  .links a.cv{ background:#fff; color:#111; border-color:#fff; }
+  .zam{ margin-top:90px; display:flex; justify-content:space-between; align-items:center; gap:24px; border:1px solid #26262c; border-radius:22px; padding:34px 38px; }
+  .zam b{ font-size:clamp(22px,2.2vw,32px); font-weight:500; letter-spacing:-.02em; }
+  .zam span{ display:block; color:#8a8a92; font-size:15px; margin-top:6px; }
+  .zam a{ background:#2fbfbf; color:#002b2b; border-radius:999px; padding:14px 26px; font-weight:600; white-space:nowrap; }
+  .foot{ margin-top:110px; display:flex; justify-content:space-between; font-size:12px; color:#55555e; }
+
+  @media (max-width:900px){
+    .web{ padding:0 20px 80px; }
+    .stack, .journey, .words{ padding:84px 20px; }
+    .stack-grid{ grid-template-columns:repeat(2,1fr); gap:30px 20px; margin-top:48px; }
+    .tl{ margin-top:48px; }
+    .tl div{ grid-template-columns:1fr; gap:4px; padding:20px 0; }
+    .quotes{ grid-template-columns:1fr; gap:44px; margin-top:48px; }
+    .contact{ padding:90px 20px 40px; }
+    .zam{ flex-direction:column; align-items:flex-start; padding:26px; }
+  }
+
   @media (max-width:700px){
     .hero img{ object-position:center top; }
     .hero::after{ background:linear-gradient(0deg, rgba(var(--shade),.25), transparent 30%); }
@@ -155,6 +215,11 @@
   </div>
 </section>
 
+<section class="web">
+  <div class="browser"><div class="bar"><i></i><i></i><i></i><span>proshop.app</span></div><img src="work/proshop-web.webp" alt="The ProShop website" loading="lazy"></div>
+  <p>Same platform on the web: sites and web apps for each brand.</p>
+</section>
+
 <section class="panel p-adss">
   <div class="ghost" aria-hidden="true">ADSS</div>
   <div class="inner">
@@ -214,6 +279,62 @@
     <a class="row"><b>Carde.io</b><span>White-label tournament apps · USA</span></a>
     <a class="row"><b>HealAZ</b><span>Design to TestFlight in two months · USA</span></a>
     <p class="src">App screens from the public App Store listings.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="wrap">
+    <div class="eyebrow">WHAT I BUILD WITH</div>
+    <h2>Mobile first.<br>Full stack behind it.</h2>
+    <div class="stack-grid">
+      <div><h5>MOBILE</h5><ul><li>React Native</li><li>Expo · EAS</li><li>TypeScript</li><li>Kotlin</li><li>Swift</li><li>Bluetooth LE</li></ul></div>
+      <div><h5>WEB</h5><ul><li>React</li><li>Next.js</li><li>Vite · PWA</li><li>Turborepo</li><li>Tailwind</li><li>Storybook</li></ul></div>
+      <div><h5>BACKEND &amp; CLOUD</h5><ul><li>Node.js</li><li>GraphQL</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Terraform</li><li>Kubernetes</li></ul></div>
+      <div><h5>AI</h5><ul><li>AI features in apps</li><li>LLM APIs</li><li>Claude Code</li><li>Cursor</li><li>AI code review</li></ul></div>
+      <div><h5>SHIPPING</h5><ul><li>GitHub Actions</li><li>Jest · Detox</li><li>Playwright</li><li>Sentry</li><li>Stripe · Adapty</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey">
+  <div class="wrap">
+    <div class="eyebrow">THE JOURNEY</div>
+    <h2>10+ years,<br>one step at a time.</h2>
+    <div class="tl">
+      <div class="now"><b>2025</b><strong>Head of Engineering</strong><span>Fuze · Dubai · team of 10</span></div>
+      <div><b>2024</b><strong>Senior Engineer → Tech Lead</strong><span>Fuze · promoted twice in 10 months</span></div>
+      <div><b>2023</b><strong>Lead Mobile Engineer</strong><span>ADSS (fintech) · Corsica Ferries (travel)</span></div>
+      <div><b>2021</b><strong>Software Engineer II</strong><span>Alertive → Carbon Health · US healthcare</span></div>
+      <div><b>2016</b><strong>Software Engineer → Senior</strong><span>Vuedata · Chennai · led a team of 6</span></div>
+      <div><b>2014</b><strong>A college bus tracker</strong><span>Taught myself Android. Never stopped.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="words">
+  <div class="wrap">
+    <div class="eyebrow">WHAT PEOPLE SAY</div>
+    <h2>In their words.</h2>
+    <div class="quotes">
+      <blockquote><p>“He's the kind of person you want in the room when things get complex — calm under pressure, sharp with data, and always thinking about long-term impact.”</p><footer>Khaleel Mughal<br>VP Engineering, Fuze · managed Maz</footer></blockquote>
+      <blockquote><p>“He neither had the required experience nor took any help from seniors — figured it all out himself and delivered an amazing result.”</p><footer>Barani Dharan<br>Senior Engineering Manager, Vuedata · managed Maz</footer></blockquote>
+      <blockquote><p>“An exceptionally talented developer with a keen eye for detail and a strong ability to problem-solve.”</p><footer>Aleksandra Hayes<br>UX Designer, Apple · worked together at Carde.io</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">CONTACT</div>
+    <h2>Let's build<br>something.</h2>
+    <a class="mail" href="mailto:mazghul@gmail.com">mazghul@gmail.com</a>
+    <div class="links">
+      <a class="cv" href="/Maz-Resume-2026.pdf">Download CV</a>
+      <a href="https://linkedin.com/in/mazghul">LinkedIn</a>
+      <a href="https://github.com/mazghul">GitHub</a>
+    </div>
+    <div class="zam" id="zam"><div><b>Rather ask than read?</b><span>ZAM, the AI version of me, answers questions about my work.</span></div><a href="#zam">Ask ZAM</a></div>
+    <div class="foot"><span>© 2026 Mazhar Syed Asan</span><span>Abu Dhabi, UAE</span></div>
   </div>
 </section>
 </main>
