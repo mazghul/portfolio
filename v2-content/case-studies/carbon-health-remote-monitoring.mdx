@@ -1,0 +1,80 @@
+---
+title: "Remote patient monitoring, from startup to acquisition"
+company: "Alertive Healthcare → Carbon Health"
+role: "Software Engineer II"
+period: "May 2021 – Feb 2023"
+summary: "I worked on a remote patient monitoring platform through every stage of the company, from Bluetooth medical devices to billing. When the 2021 Medicare rules changed, I rebuilt billing around each patient's own 30-day cycle so claims went out as soon as a patient qualified."
+tags: ["Healthcare", "Kotlin", "Android", "Bluetooth LE", "AWS Lambda", "TypeScript", "Terraform", "Billing"]
+cover: "/media/carbon-health/cover.jpg"
+draft: true
+---
+
+## The problem
+
+Alertive Healthcare, which started as Sentinel Healthcare, built a remote patient monitoring platform. Patients take readings at home with medical devices, and the readings reach their care team: blood pressure, oxygen, temperature and weight.
+
+For that to work, readings had to arrive from many different devices, clinicians had to see quickly which patients needed attention, and the service had to be billed correctly.
+
+The billing part became urgent in 2021. Under the new Medicare rules, remote monitoring could be billed for a patient once they had 16 days of readings in their own 30-day period. Our billing followed the calendar month. A patient who signed up on the 10th was billed late, or not billed at all, even though we had done the work.
+
+## Constraints
+
+Devices came from six manufacturers, including iHealth, Lifesense, Zewa and Jumper, and the patient app had to talk to all of them over Bluetooth.
+
+Some patients did not have a smartphone, and they still needed to send readings.
+
+The platform had to connect to hospital record systems, so clinicians did not have to copy data by hand.
+
+In the middle of all this, the company was acquired by Carbon Health in September 2021, and the platform had to move across to Carbon's systems.
+
+> **TODO (Maz):** confirm whether to mention HIPAA or other healthcare data rules here, and any specific constraint they put on the design.
+
+## What I decided and why
+
+The billing fix was the decision I owned most clearly. I rebuilt billing around each patient's own 30-day cycle instead of the calendar month. A patient's cycle starts when they start, and as soon as they reach 16 days of readings in that cycle, the claim can go out.
+
+That matched how the new rules worked, so billing stopped depending on when in the month a patient happened to join.
+
+For patients without smartphones, we connected cellular medical devices from BodyTrace and Tellihealth. They send readings over the mobile network, so a patient does not need a phone to take part.
+
+> **TODO (Maz):** confirm how the cycle-based billing was built (for example a scheduled job per patient, events on each reading through EventBridge, or a daily check) and how existing patients were moved from calendar months to their own cycles.
+
+## What I built
+
+I built the Android patient app in Kotlin. It connects to Bluetooth medical devices from six manufacturers and reads blood pressure, oxygen, temperature and weight. It also has a caregiver mode and live updates through PubNub and Firebase.
+
+During COVID I also built a fever tracking app that pairs with iHealth Bluetooth thermometers.
+
+I built much of the backend. It runs as nine serverless TypeScript services on AWS, covering billing, clinical data, devices, notifications, partners and users, all managed with Terraform. The services use AWS Lambda, DynamoDB, EventBridge, SQS, SNS, Kinesis and Cognito.
+
+I owned billing for remote monitoring and chronic care management. I linked the platform to hospital record systems through Redox and Elation. And I built the worklists clinicians use to see which patients need attention first, and the vitals reports sent to patients.
+
+When Carbon Health was deciding whether to buy Alertive, I was one of three engineers they interviewed to judge the product. It was a review of the product, not a hiring interview. After the deal, I helped bring the platform across to Carbon's systems.
+
+> **Diagram (built in code):** devices (Bluetooth through the patient app, cellular directly) feeding the serverless services on AWS, with billing, clinical data, notifications and the record system integrations around them. See `assets-checklist.md`.
+
+> **TODO (Maz):** confirm which of the nine services you designed yourself, and how the Bluetooth layer handled six manufacturers (one SDK per manufacturer behind a common interface, or something else).
+
+## Result
+
+Claims went out as soon as a patient qualified, instead of waiting for the calendar month to line up. We stopped losing revenue on patients who joined partway through a month.
+
+> **TODO (Maz):** there is no confirmed revenue number for the billing change, so none is used here. Add one only if you can confirm it.
+
+Patients without a smartphone could take part through cellular devices, and clinicians had one place to see who needed attention first.
+
+---
+
+## TODO (Maz): Alternatives I considered
+
+Leave this for Maz to write in his own words. Some questions to start from:
+
+- For billing, did you consider a smaller fix, such as prorating the calendar month, before rebuilding around each patient's cycle? Why was that not enough?
+- Why serverless services on AWS rather than one backend service? Was that your call, or already decided when you joined?
+- For the patient app, why native Kotlin for Android rather than React Native, given that Bluetooth device work was the core of it?
+
+## TODO (Maz): What I'd do differently today
+
+- Looking back at the billing rebuild, what would you test or monitor differently, given that mistakes there cost real money?
+- Did moving the platform onto Carbon Health's systems teach you anything you would design for from day one in a startup that might be acquired?
+- With nine services, is there anything you would merge or split if you built it again?
