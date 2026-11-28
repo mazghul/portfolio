@@ -35,42 +35,59 @@
 
 
   /* ── Work ── */
-  .work{ background:#0d0d0f; padding:120px 40px 80px; }
-  .work-head{ max-width:1200px; margin:0 auto 96px; display:flex; justify-content:space-between; align-items:end; gap:24px; }
-  .work-head h2{ font-size:clamp(40px,6vw,88px); font-weight:500; letter-spacing:-.04em; line-height:.95; }
-  .work-head p{ color:#9a9aa2; font-size:14px; }
-  .proj{ max-width:1200px; margin:0 auto 140px; display:grid; grid-template-columns:5fr 7fr; gap:56px; align-items:center; }
-  .proj.flip{ grid-template-columns:7fr 5fr; }
-  .proj.flip .txt{ order:2; }
-  .txt .kicker{ font-size:13px; color:#2fbfbf; letter-spacing:.02em; }
-  .txt h3{ margin-top:14px; font-size:clamp(30px,3.6vw,52px); font-weight:500; letter-spacing:-.03em; line-height:1.02; }
-  .txt p{ margin-top:18px; color:#b4b4bc; font-size:17px; line-height:1.5; max-width:420px; }
-  .txt .facts{ margin-top:28px; display:flex; gap:32px; }
-  .txt .facts b{ display:block; font-size:28px; font-weight:500; letter-spacing:-.02em; }
-  .txt .facts span{ font-size:13px; color:#8a8a92; }
-  .shots{ display:flex; gap:16px; align-items:flex-end; justify-content:center; }
-  .shots img{ width:100%; min-width:0; flex:1; border-radius:22px; display:block; box-shadow:0 30px 60px rgba(0,0,0,.45); }
-  .shots.three img:nth-child(2){ transform:translateY(-36px); }
-  .shots figure{ flex:1; margin:0; }
-  .shots figcaption{ margin-top:12px; font-size:12px; color:#8a8a92; text-align:center; }
-  .devices{ border:1px solid #26262c; border-radius:22px; padding:40px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px 20px; background:#121216; }
-  .devices div b{ display:block; font-size:22px; font-weight:500; }
-  .devices div span{ font-size:13px; color:#8a8a92; }
-  .more{ max-width:1200px; margin:0 auto; border-top:1px solid #26262c; padding-top:56px; }
-  .more h4{ font-size:14px; color:#9a9aa2; font-weight:500; margin-bottom:28px; }
-  .more-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
-  .more-grid img{ width:100%; border-radius:16px; display:block; margin-bottom:14px; }
-  .more-grid b{ font-weight:500; font-size:18px; }
-  .more-grid span{ display:block; font-size:13px; color:#8a8a92; margin-top:4px; line-height:1.4; }
-  .note{ max-width:1200px; margin:48px auto 0; font-size:12px; color:#5d5d66; }
+  .intro{ background:#0d0d0f; padding:140px 40px 100px; }
+  .intro h2{ max-width:1300px; margin:0 auto; font-size:clamp(48px,8.5vw,140px); font-weight:500; letter-spacing:-.055em; line-height:.9; }
+  .intro h2 em{ font-style:normal; color:#6b6b74; }
+  .panel{ position:relative; min-height:100svh; overflow:hidden; display:grid; align-items:center; padding:90px 40px; }
+  .panel .inner{ position:relative; width:100%; max-width:1300px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .panel .num{ font-size:13px; opacity:.7; letter-spacing:.04em; }
+  .panel h3{ margin-top:18px; font-size:clamp(56px,8vw,128px); font-weight:500; letter-spacing:-.055em; line-height:.86; }
+  .panel p{ margin-top:26px; font-size:19px; line-height:1.4; max-width:400px; opacity:.85; }
+  .panel .facts{ margin-top:36px; display:flex; gap:40px; }
+  .panel .facts b{ display:block; font-size:44px; font-weight:500; letter-spacing:-.04em; line-height:1; }
+  .panel .facts span{ font-size:13px; opacity:.7; }
+  .stage{ position:relative; height:min(78svh,760px); }
+  .stage img{ position:absolute; height:100%; width:auto; border-radius:28px; box-shadow:0 40px 90px rgba(0,0,0,.35); }
+  .s2 img:nth-child(1){ left:0; top:6%; height:86%; }
+  .s2 img:nth-child(2){ right:0; top:0; }
+  .s3 img:nth-child(1){ left:0; top:14%; height:72%; }
+  .s3 img:nth-child(2){ left:50%; transform:translateX(-50%); top:0; z-index:2; }
+  .s3 img:nth-child(3){ right:0; top:14%; height:72%; }
+  .ghost{ position:absolute; left:-1vw; bottom:-3vw; font-size:24vw; font-weight:600; letter-spacing:-.06em; line-height:.8; opacity:.07; white-space:nowrap; pointer-events:none; }
+
+  .p-fuze{ background:#0f1012; color:#fff; } .p-fuze h3 em{ font-style:normal; color:#e9f056; }
+  .p-adss{ background:#06231a; color:#eafff3; } .p-adss h3 em{ font-style:normal; color:#3ce07c; }
+  .p-cors{ background:#ffd400; color:#13254f; }
+  .p-carb{ background:#0f8a8a; color:#fff; }
+  .vitals{ display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  .vitals div{ background:rgba(255,255,255,.1); padding:34px 30px; }
+  .vitals b{ display:block; font-size:clamp(48px,5.5vw,84px); font-weight:500; letter-spacing:-.05em; line-height:1; }
+  .vitals span{ font-size:14px; opacity:.8; }
+
+  .index{ background:#0d0d0f; padding:120px 40px 140px; }
+  .index .wrap{ max-width:1300px; margin:0 auto; }
+  .index h4{ font-size:13px; color:#8a8a92; font-weight:500; margin-bottom:24px; letter-spacing:.04em; }
+  .row{ display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:24px; padding:30px 0; border-top:1px solid #26262c; color:#fff; position:relative; }
+  .row:last-child{ border-bottom:1px solid #26262c; }
+  .row b{ font-size:clamp(34px,5vw,72px); font-weight:500; letter-spacing:-.045em; line-height:1; transition:opacity .2s; }
+  .row span{ font-size:14px; color:#8a8a92; text-align:right; }
+  .row img{ position:absolute; right:22%; top:50%; width:170px; border-radius:16px; transform:translateY(-50%) rotate(-4deg); opacity:0; transition:opacity .25s; pointer-events:none; box-shadow:0 30px 60px rgba(0,0,0,.5); z-index:3; }
+  @media (hover:hover){ .index .wrap:hover .row b{ opacity:.35; } .row:hover b{ opacity:1 !important; } .row:hover img{ opacity:1; } }
+  .src{ margin-top:40px; font-size:12px; color:#55555e; }
+
   @media (max-width:900px){
-    .work{ padding:80px 20px 60px; }
-    .work-head{ flex-direction:column; align-items:flex-start; margin-bottom:64px; }
-    .proj, .proj.flip{ grid-template-columns:1fr; gap:32px; margin-bottom:96px; }
-    .proj.flip .txt{ order:0; }
-    .shots.three img:nth-child(2){ transform:none; }
-    .devices{ grid-template-columns:repeat(2,1fr); padding:24px; }
-    .more-grid{ grid-template-columns:repeat(2,1fr); }
+    .intro{ padding:90px 20px 60px; }
+    .panel{ min-height:auto; padding:72px 20px 80px; }
+    .panel .inner{ grid-template-columns:1fr; gap:44px; }
+    .panel h3{ font-size:clamp(52px,15vw,84px); }
+    .panel .facts{ gap:28px; } .panel .facts b{ font-size:34px; }
+    .stage{ height:70vw; }
+    .stage img{ border-radius:18px; }
+    .ghost{ display:none; }
+    .index{ padding:80px 20px 100px; }
+    .row{ grid-template-columns:1fr; gap:6px; padding:22px 0; }
+    .row span{ text-align:left; }
+    .row img{ display:none; }
   }
 
   @media (max-width:700px){
@@ -112,71 +129,87 @@
 </header>
 
 <main>
-<section class="work" id="work">
-  <div class="work-head">
-    <h2>Apps people<br>use every day.</h2>
-    <p>10+ years · healthcare, trading, travel, fitness, golf</p>
+<section class="intro" id="work"><h2>Apps people use<br><em>every day.</em></h2></section>
+
+<section class="panel p-fuze">
+  <div class="ghost" aria-hidden="true">FUZE</div>
+  <div class="inner">
+    <div>
+      <div class="num">01 — Fuze · 2024 to today</div>
+      <h3>Many brands.<br><em>One core.</em></h3>
+      <p>I proposed one white-label platform and led the team that built it.</p>
+      <div class="facts"><div><b>8</b><span>live apps</span></div><div><b>3–4</b><span>days per new brand</span></div><div><b>10</b><span>engineers</span></div></div>
+    </div>
+    <div class="stage s3">
+      <img src="work/getitdone-2.webp" alt="Get It Done Fitness app" loading="lazy">
+      <img src="work/proshop-4.webp" alt="ProShop golf app" loading="lazy">
+      <img src="work/growgirl-3.webp" alt="Grow Girl app" loading="lazy">
+    </div>
   </div>
+</section>
 
-  <article class="proj">
-    <div class="txt">
-      <div class="kicker">Fuze · 2024 – today</div>
-      <h3>Four codebases.<br>One platform.</h3>
-      <p>I proposed one white-label platform and led the team that built it. A new brand now takes days, not months.</p>
-      <div class="facts"><div><b>8</b><span>live apps</span></div><div><b>3–4 days</b><span>to build a new brand</span></div><div><b>10</b><span>engineers</span></div></div>
+<section class="panel p-adss">
+  <div class="ghost" aria-hidden="true">ADSS</div>
+  <div class="inner">
+    <div>
+      <div class="num">02 — ADSS · Fintech · Abu Dhabi</div>
+      <h3>Trading,<br><em>from zero.</em></h3>
+      <p>Cash Equities, built inside the live ADSS app.</p>
+      <div class="facts"><div><b>&lt;3</b><span>months to MVP</span></div><div><b>95%</b><span>test coverage</span></div></div>
     </div>
-    <div class="shots three">
-      <figure><img src="work/getitdone-2.webp" alt="Get It Done Fitness app screens" loading="lazy"><figcaption>Get It Done</figcaption></figure>
-      <figure><img src="work/proshop-4.webp" alt="ProShop golf app screens" loading="lazy"><figcaption>ProShop</figcaption></figure>
-      <figure><img src="work/growgirl-3.webp" alt="Grow Girl app screens" loading="lazy"><figcaption>Grow Girl</figcaption></figure>
+    <div class="stage s2">
+      <img src="work/adss-2.webp" alt="ADSS trading app products" loading="lazy">
+      <img src="work/adss-1.webp" alt="ADSS trading app chart" loading="lazy">
     </div>
-  </article>
+  </div>
+</section>
 
-  <article class="proj flip">
-    <div class="txt">
-      <div class="kicker">ADSS · Fintech · Abu Dhabi</div>
-      <h3>A trading product,<br>built from scratch.</h3>
-      <p>Cash Equities inside the live ADSS app. MVP in under three months, 95% test coverage.</p>
+<section class="panel p-cors">
+  <div class="ghost" aria-hidden="true">CORSICA</div>
+  <div class="inner">
+    <div>
+      <div class="num">03 — Corsica Ferries · Travel · France</div>
+      <h3>Your phone<br>is the key.</h3>
+      <p>Rewrote the app. Cabin doors unlock over Bluetooth.</p>
+      <div class="facts"><div><b>60%</b><span>faster load times</span></div><div><b>4</b><span>months</span></div></div>
     </div>
-    <div class="shots"><img src="work/adss-1.webp" alt="ADSS trading app" loading="lazy"><img src="work/adss-2.webp" alt="ADSS trading app products screen" loading="lazy"></div>
-  </article>
+    <div class="stage s2">
+      <img src="work/corsica-2.webp" alt="Corsica Ferries crossings" loading="lazy">
+      <img src="work/corsica-3.webp" alt="Corsica Ferries boarding pass" loading="lazy">
+    </div>
+  </div>
+</section>
 
-  <article class="proj">
-    <div class="txt">
-      <div class="kicker">Corsica Ferries · Travel · France</div>
-      <h3>Your phone<br>opens your cabin.</h3>
-      <p>Rewrote the whole app, and wrote the native Bluetooth modules that unlock cabin doors. Load times 60% faster.</p>
+<section class="panel p-carb">
+  <div class="ghost" aria-hidden="true">HEALTH</div>
+  <div class="inner">
+    <div>
+      <div class="num">04 — Alertive → Carbon Health · USA</div>
+      <h3>Care,<br>from home.</h3>
+      <p>Medical devices talk to one Android app. Clinicians see who needs help first.</p>
     </div>
-    <div class="shots"><img src="work/corsica-2.webp" alt="Corsica Ferries app crossings screen" loading="lazy"><img src="work/corsica-3.webp" alt="Corsica Ferries boarding pass" loading="lazy"></div>
-  </article>
-
-  <article class="proj flip">
-    <div class="txt">
-      <div class="kicker">Alertive → Carbon Health · Healthcare · USA</div>
-      <h3>Medical devices,<br>one Android app.</h3>
-      <p>Patients take readings at home, clinicians see who needs attention first. I also rebuilt the billing.</p>
-    </div>
-    <div class="devices">
+    <div class="vitals">
       <div><b>6</b><span>device makers</span></div>
       <div><b>9</b><span>backend services</span></div>
-      <div><b>BP</b><span>blood pressure</span></div>
-      <div><b>SpO₂</b><span>oxygen</span></div>
-      <div><b>°C</b><span>temperature</span></div>
-      <div><b>kg</b><span>weight</span></div>
-    </div>
-  </article>
-
-  <div class="more">
-    <h4>Also built</h4>
-    <div class="more-grid">
-      <div><img src="work/grover-3.webp" alt="Grover app" loading="lazy"><b>Grover</b><span>Native Apple Pay and Google Pay · Germany</span></div>
-      <div><img src="work/tentkotta-1.webp" alt="Tentkotta streaming app" loading="lazy"><b>Tentkotta</b><span>Streaming on phones, TV and Fire Stick</span></div>
-      <div><b>Lemontaps</b><span>Lead capture for sales teams, CRM export · Germany</span><br><b>BlackBook</b><span>Rescued and shipped in three months · UK</span></div>
-      <div><b>Carde.io</b><span>White-label tournament apps · USA</span><br><b>HealAZ</b><span>Design to TestFlight in two months · USA</span></div>
+      <div><b>BP · SpO₂</b><span>blood pressure, oxygen</span></div>
+      <div><b>°C · kg</b><span>temperature, weight</span></div>
     </div>
   </div>
-  <p class="note">Screens from the public App Store listings.</p>
+</section>
+
+<section class="index">
+  <div class="wrap">
+    <h4>ALSO BUILT</h4>
+    <a class="row"><b>Grover</b><span>Native Apple Pay &amp; Google Pay · Germany</span><img src="work/grover-3.webp" alt="" loading="lazy"></a>
+    <a class="row"><b>Tentkotta</b><span>Streaming on phone, TV &amp; Fire Stick</span><img src="work/tentkotta-1.webp" alt="" loading="lazy"></a>
+    <a class="row"><b>Lemontaps</b><span>Lead capture at trade shows · Germany</span></a>
+    <a class="row"><b>BlackBook</b><span>Rescued, live in three months · UK</span></a>
+    <a class="row"><b>Carde.io</b><span>White-label tournament apps · USA</span></a>
+    <a class="row"><b>HealAZ</b><span>Design to TestFlight in two months · USA</span></a>
+    <p class="src">App screens from the public App Store listings.</p>
+  </div>
 </section>
 </main>
+
 </body>
 </html>
