@@ -68,7 +68,9 @@ export async function askMaz(
     });
 
     if (response.status === 429) {
-      const msg = "ZAM has answered a lot of questions in the last hour and needs a short break. Please try again later, or email Maz at mazghul@gmail.com.";
+      // The worker sends a friendly message in the visitor's language with the real reset time
+      const data = (await response.json().catch(() => null)) as { message?: string } | null;
+      const msg = data?.message || "I've had a lot of questions and need a short break. Please try again later, or email the real Maz at mazghul@gmail.com.";
       onToken(msg);
       return msg;
     }
@@ -121,18 +123,18 @@ export async function askMaz(
 // Short, factual answers only. Keep in line with zam-proxy/profile.js.
 function fallbackAnswer(q: string): string {
   const t = q.toLowerCase();
-  const offline = "(ZAM's AI is offline right now, so this is a short saved answer.) ";
+  const offline = "(My AI is offline right now, so this is a short saved answer.) ";
   if (/zam/.test(t))
-    return offline + "ZAM is MAZ spelled backwards. It's the AI assistant on Maz's portfolio that answers questions about his work.";
+    return offline + "ZAM is MAZ spelled backwards. I'm the AI version of Maz on his portfolio, answering questions about his work. I can make mistakes.";
   if (/fuze|white.?label|head of engineering|current|\bnow\b/.test(t))
-    return offline + "Maz is Head of Engineering at Fuze Holdings in Dubai. He proposed one white-label React Native platform to replace four copied codebases and led the build. It now runs eight live apps, and he leads a team of ten.";
+    return offline + "I'm Head of Engineering at Fuze Holdings in Dubai. I proposed one white-label React Native platform to replace four copied codebases and led the build. It now runs eight live apps, and I lead a team of 10.";
   if (/carbon|alertive|health|billing/.test(t))
-    return offline + "From 2021 to 2023 Maz worked on remote patient monitoring at Alertive Healthcare, which Carbon Health acquired in September 2021. He built the Android patient app, much of the AWS backend, and rebuilt billing around each patient's own 30-day cycle.";
+    return offline + "From 2021 to 2023 I worked on remote patient monitoring at Alertive Healthcare, which Carbon Health acquired in September 2021. I built the Android patient app, much of the AWS backend, and rebuilt billing around each patient's own 30-day cycle.";
   if (/\bads\b|adss|trading|fintech|corsica|ferr/.test(t))
-    return offline + "On contract, Maz built the Cash Equities product inside the ADSS trading app (MVP in under three months, 95% test coverage) and rewrote the Corsica Ferries app in TypeScript, including Bluetooth cabin unlocking.";
+    return offline + "On contract, I built the Cash Equities product inside the ADSS trading app (MVP in under three months, 95% test coverage) and rewrote the Corsica Ferries app in TypeScript, including Bluetooth cabin unlocking.";
   if (/skill|stack|tech|react|kotlin|swift|node|aws/.test(t))
-    return offline + "Maz works mainly with React Native, Expo, TypeScript, Kotlin and Swift on mobile, React and Next.js on the web, and Node.js, GraphQL and AWS on the backend.";
+    return offline + "I work mainly with React Native, Expo, TypeScript, Kotlin and Swift on mobile, React and Next.js on the web, and Node.js, GraphQL and AWS on the backend.";
   if (/contact|email|phone|reach|hire|available|salary|notice/.test(t))
-    return offline + "The best way to reach Maz is mazghul@gmail.com or +971 54 572 2994. He's based in Abu Dhabi, UAE.";
-  return offline + "Maz is an engineering leader with 10+ years across mobile, web and backend, currently Head of Engineering at Fuze Holdings. For anything specific, email mazghul@gmail.com.";
+    return offline + "The best way to reach the real me is mazghul@gmail.com or +971 54 572 2994. I'm based in Abu Dhabi, UAE.";
+  return offline + "I'm an engineering leader with 10+ years across mobile, web and backend, currently Head of Engineering at Fuze Holdings. For anything specific, email mazghul@gmail.com.";
 }
