@@ -99,7 +99,8 @@ export function validateChatBody(body) {
  */
 export function fencePastedText(messages) {
   return messages.map((m) => {
-    if (m.role !== 'user' || m.content.length <= LIMITS.PASTE_WRAP_THRESHOLD) return m;
+    if (m.role !== 'user') return m;
+    if (m.content.length <= LIMITS.PASTE_WRAP_THRESHOLD && !looksLikeJobDescription(m.content)) return m;
     const inner = m.content.split(PASTE_OPEN).join('').split(PASTE_CLOSE).join('');
     return {
       role: 'user',
@@ -108,8 +109,17 @@ export function fencePastedText(messages) {
   });
 }
 
-/** True when the latest user message looks like a pasted job description. */
+const JD_WORDS = /\b(requirements?|responsibilit(?:y|ies)|qualifications?|you will|you'll|we are looking|we're looking|job description|nice to have|must have|years of experience|\d\+ years|the role|about the role|what you'll do|benefits)\b/gi;
+
+/** True when a message reads like a job description (short ones included). */
+export function looksLikeJobDescription(text) {
+  if (!text || text.length < 300) return false;
+  return (text.match(JD_WORDS) ?? []).length >= 2;
+}
+
+/** True when the latest user message is a long paste or a job description (recruiter mode). */
 export function looksLikeLongPaste(messages) {
   const last = messages[messages.length - 1];
-  return !!last && last.role === 'user' && last.content.length > LIMITS.PASTE_WRAP_THRESHOLD;
+  if (!last || last.role !== 'user') return false;
+  return last.content.length > LIMITS.PASTE_WRAP_THRESHOLD || looksLikeJobDescription(last.content);
 }
