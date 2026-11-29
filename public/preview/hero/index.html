@@ -47,6 +47,8 @@
   .strip ul{ max-width:1300px; margin:0 auto; padding:0; list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
   .strip img{ display:block; width:100%; height:auto; aspect-ratio:9/17; object-fit:contain; object-position:center bottom; border-radius:14px; }
   .strip p{ margin-top:12px; font-size:14px; line-height:1.3; color:#a4a4ad; }
+  .strip a{ display:block; }
+  .strip a:hover img{ opacity:.85; }
   .strip p b{ display:block; color:#fff; font-weight:500; }
   @media (max-width:800px){ .strip{ padding:40px 20px 48px; } .strip ul{ grid-template-columns:repeat(3,1fr); gap:12px; row-gap:22px; } .strip img{ border-radius:12px; } .strip p{ font-size:12px; } }
 
@@ -138,6 +140,9 @@
   .card .where{ font-size:13px; color:#8a8a92; }
   .card h3{ font-size:26px; font-weight:500; letter-spacing:-.03em; line-height:1.05; }
   .card .role{ font-size:14px; color:#c9c9cf; }
+  .card .links{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; }
+  .card .links a{ color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#55555e; }
+  .card .links a:hover{ text-decoration-color:#fff; }
   .card .desc{ font-size:15px; line-height:1.45; color:#b4b4bb; }
   .chips, .proves{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
   .chips{ margin-top:auto; padding-top:6px; }
@@ -376,12 +381,12 @@
 <section class="strip" aria-labelledby="strip-h">
   <h2 class="eyebrow-s" id="strip-h">SOME OF THE APPS I'VE BUILT</h2>
   <ul>
-    <li><img src="work/getitdone-2.webp" alt="Get It Done fitness app" width="600" height="1300"><p><b>Fitness</b>Fuze platform</p></li>
-    <li><img src="work/proshop-4.webp" alt="Proshop golf coaching app" width="600" height="1300"><p><b>Golf</b>Proshop</p></li>
-    <li><img src="work/adss-2.webp" alt="ADSS trading app" width="600" height="1067"><p><b>Trading</b>ADSS</p></li>
-    <li><img src="work/corsica-2.webp" alt="Corsica Ferries booking app" width="600" height="1067"><p><b>Travel</b>Corsica Ferries</p></li>
+    <li><a href="https://getitdone.fitness" target="_blank" rel="noopener"><img src="work/getitdone-2.webp" alt="Get It Done fitness app" width="600" height="1300"><p><b>Fitness</b>Fuze platform</p></a></li>
+    <li><a href="https://proshop.app" target="_blank" rel="noopener"><img src="work/proshop-4.webp" alt="Proshop golf coaching app" width="600" height="1300"><p><b>Golf</b>Proshop</p></a></li>
+    <li><a href="https://apps.apple.com/app/id6444006377" target="_blank" rel="noopener"><img src="work/adss-2.webp" alt="ADSS trading app" width="600" height="1067"><p><b>Trading</b>ADSS</p></a></li>
+    <li><a href="https://apps.apple.com/app/id1072157006" target="_blank" rel="noopener"><img src="work/corsica-2.webp" alt="Corsica Ferries booking app" width="600" height="1067"><p><b>Travel</b>Corsica Ferries</p></a></li>
     <li><img src="work/carbon-vitals.webp" alt="Carbon Health app showing vitals from connected devices" width="600" height="1281"><p><b>Healthcare</b>Carbon Health</p></li>
-    <li><img src="work/grover-2.webp" alt="Grover tech rental app" width="600" height="1067"><p><b>Rentals</b>Grover</p></li>
+    <li><a href="https://apps.apple.com/app/id1495992170" target="_blank" rel="noopener"><img src="work/grover-2.webp" alt="Grover tech rental app" width="600" height="1067"><p><b>Rentals</b>Grover</p></a></li>
   </ul>
 </section>
 <section class="numbers" aria-label="In numbers">
@@ -597,7 +602,8 @@
           <div class="where">Fuze · Fitness</div>
           <h3>Fuze white-label platform</h3>
           <p class="role">Head of Engineering</p>
-          <p class="desc">One React Native platform replaced four copied codebases. Eight apps are live on it, from Get It Done and GrowGirl to Proshop.</p>
+          <p class="desc">One React Native platform replaced four copied codebases. Eight apps are live on it, including Get It Done, GrowGirl, Ellevate, My Ultra and Proshop for golf.</p>
+          <p class="links"><a href="https://getitdone.fitness" target="_blank" rel="noopener">Get It Done<span aria-hidden="true"> ↗</span></a> <a href="https://apps.apple.com/app/id6478269646" target="_blank" rel="noopener">GrowGirl<span aria-hidden="true"> ↗</span></a> <a href="https://ellevate.app" target="_blank" rel="noopener">Ellevate<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>GraphQL</li><li>AWS</li><li>Adapty</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-lead">Leadership</li><li class="t-ship">Delivery</li><li class="t-ai">AI</li></ul>
         </div>
@@ -609,6 +615,7 @@
           <h3>Proshop</h3>
           <p class="role">Head of Engineering</p>
           <p class="desc">Golf on the same platform: video coaching, round tracking and course maps for more than 40,000 courses.</p>
+          <p class="links"><a href="https://proshop.app" target="_blank" rel="noopener">proshop.app<span aria-hidden="true"> ↗</span></a> <a href="https://apps.apple.com/app/id6673893799" target="_blank" rel="noopener">App Store<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>GraphQL</li><li>EAS</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li><li class="t-ship">Delivery</li></ul>
         </div>
@@ -620,6 +627,7 @@
           <h3>Moon Mind</h3>
           <p class="role">Head of Engineering</p>
           <p class="desc">A wellness app for daily rituals and breathwork, with personalised practice recommendations.</p>
+          <p class="links"><a href="https://apps.apple.com/app/id6743325055" target="_blank" rel="noopener">App Store<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>AWS</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-ai">AI</li><li class="t-arch">Architecture</li></ul>
         </div>
@@ -653,6 +661,7 @@
           <h3>ADSS Cash Equities</h3>
           <p class="role">Lead Mobile Engineer</p>
           <p class="desc">A new trading product inside the live ADSS app. MVP in under three months, live prices, 95% test coverage.</p>
+          <p class="links"><a href="https://apps.apple.com/app/id6444006377" target="_blank" rel="noopener">ADSS app<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>WebSockets</li><li>RxJS</li><li>Jest</li><li>Cognito</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-sys">Money &amp; health</li><li class="t-ship">Delivery</li></ul>
         </div>
@@ -664,6 +673,7 @@
           <h3>Corsica Ferries</h3>
           <p class="role">Lead Mobile Engineer</p>
           <p class="desc">Rewrote a blocked app in TypeScript. Passengers unlock cabin doors over Bluetooth. Load times 60% faster.</p>
+          <p class="links"><a href="https://apps.apple.com/app/id1072157006" target="_blank" rel="noopener">App Store<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>TypeScript</li><li>Kotlin</li><li>Swift</li><li>SALTO SDK</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-ship">Delivery</li></ul>
         </div>
@@ -719,6 +729,7 @@
           <h3>Grover</h3>
           <p class="role">Freelance</p>
           <p class="desc">Native Apple Pay and Google Pay replaced the web checkout on Europe's largest tech rental platform.</p>
+          <p class="links"><a href="https://apps.apple.com/app/id1495992170" target="_blank" rel="noopener">App Store<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>Swift</li><li>Kotlin</li><li>Apple Pay</li><li>Google Pay</li><li>ixopay</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-sys">Money &amp; health</li></ul>
         </div>
@@ -763,6 +774,7 @@
           <h3>Tentkotta</h3>
           <p class="role">Sole Android developer</p>
           <p class="desc">Streaming on phones, Android TV, Fire Stick, Kindle and Lyca set-top boxes, plus the Node.js APIs behind it.</p>
+          <p class="links"><a href="https://www.tentkotta.com" target="_blank" rel="noopener">tentkotta.com<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>Kotlin</li><li>Java</li><li>Android TV</li><li>ExoPlayer</li><li>Node.js</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li><li class="t-arch">Architecture</li></ul>
         </div>
@@ -774,6 +786,7 @@
           <h3>NEOU Fitness</h3>
           <p class="role">Developer</p>
           <p class="desc">Added live video classes to the app using Agora.</p>
+          <p class="links"><a href="https://apps.apple.com/app/id1436991935" target="_blank" rel="noopener">NEOU app<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>React Native</li><li>Agora</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-native">Native</li></ul>
         </div>
@@ -785,6 +798,7 @@
           <h3>Ingredients Online</h3>
           <p class="role">Lead developer</p>
           <p class="desc">Warehouse-level stock, tiered pricing, and Salesforce and HubSpot for buyer leads.</p>
+          <p class="links"><a href="https://www.ingredientsonline.com" target="_blank" rel="noopener">ingredientsonline.com<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>Vue Storefront</li><li>Magento 2</li><li>Node.js</li><li>Salesforce</li><li>HubSpot</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-sys">Money &amp; health</li><li class="t-arch">Architecture</li></ul>
         </div>
@@ -796,6 +810,7 @@
           <h3>Relief Factor store</h3>
           <p class="role">Developer</p>
           <p class="desc">Moved the store to Magento 2 with a headless Vue Storefront front end.</p>
+          <p class="links"><a href="https://www.relieffactor.com" target="_blank" rel="noopener">relieffactor.com<span aria-hidden="true"> ↗</span></a></p>
           <ul class="chips" aria-label="Tech"><li>Vue Storefront</li><li>Magento 2</li><li>PHP</li><li>MySQL</li></ul>
           <ul class="proves" aria-label="Skills it proves"><li class="t-arch">Architecture</li></ul>
         </div>
