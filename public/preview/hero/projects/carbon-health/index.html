@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote patient monitoring · Mazhar Syed Asan</title>
+<meta name="description" content="A remote patient monitoring platform, from Bluetooth medical devices to billing, through the Carbon Health acquisition.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Remote patient monitoring · Mazhar Syed Asan">
+<meta property="og:description" content="From Bluetooth medical devices to billing, through the Carbon Health acquisition.">
+<meta property="og:image" content="https://rebuild-v2.mazhar.pages.dev/preview/hero/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site"><a href="../../#projects">← All work</a><a href="../../">Mazhar Syed Asan</a></nav>
+<main id="main" tabindex="-1">
+  <header class="top">
+    <p class="where">Alertive Healthcare → Carbon Health · Healthcare</p>
+    <h1>Remote patient monitoring, through an acquisition.</h1>
+    <p class="sum">I worked on a remote patient monitoring platform at every layer, from Bluetooth medical devices to billing. When the 2021 Medicare rules changed, I rebuilt billing around each patient's own 30-day cycle, so claims went out as soon as a patient qualified.</p>
+    <ul class="meta">
+      <li><b>Role</b><span>Software Engineer II</span></li>
+      <li><b>When</b><span>May 2021 to Feb 2023</span></li>
+      <li><b>Scale</b><span>Six device makers, nine services</span></li>
+    </ul>
+  </header>
+
+  <div class="shots" role="region" aria-label="Screenshots" tabindex="0">
+    <figure><img src="../../work/carbon-measure.webp" width="600" height="1284" alt="App taking a reading from an iHealth Bluetooth blood pressure monitor" loading="lazy"><figcaption>Taking a reading from a Bluetooth blood pressure monitor.</figcaption></figure>
+    <figure><img src="../../work/carbon-vitals.webp" width="600" height="1281" alt="Vitals screen with blood pressure, oxygen and weight readings" loading="lazy"><figcaption>Vitals from every connected device in one place.</figcaption></figure>
+    <figure><img src="../../work/carbon-my-health.webp" width="600" height="1272" alt="My health screen in the patient app" loading="lazy"><figcaption>The patient's own health overview.</figcaption></figure>
+    <figure><img src="../../work/carbon-diabetes-report.webp" width="600" height="1315" alt="Monthly diabetes check-in with estimated A1C and time in range" loading="lazy"><figcaption>A monthly diabetes check-in from the care team.</figcaption></figure>
+  </div>
+
+  <div class="story">
+    <section>
+      <h2>The problem</h2>
+      <div class="txt">
+        <p>Alertive Healthcare, which started as Sentinel Healthcare, built a remote patient monitoring platform. Patients take readings at home with medical devices, and the readings reach their care team: blood pressure, oxygen, temperature and weight.</p>
+        <p>Billing became urgent in 2021. Under the new Medicare rules, remote monitoring could be billed for a patient once they had 16 days of readings in their own 30-day period. Our billing followed the calendar month, so a patient who signed up on the 10th was billed late, or not at all, even though we had done the work.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Constraints</h2>
+      <div class="txt">
+        <p>Devices came from six manufacturers, including iHealth, Lifesense, Zewa and Jumper, and the app had to talk to all of them over Bluetooth.</p>
+        <p>Some patients had no smartphone and still needed to send readings. The platform had to connect to hospital record systems, so clinicians didn't copy data by hand.</p>
+        <p>In the middle of all this, Carbon Health acquired the company in September 2021, and the platform had to move across to Carbon's systems.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What I decided</h2>
+      <div class="txt">
+        <p>I rebuilt billing around each patient's own 30-day cycle instead of the calendar month. A cycle starts when the patient starts, and as soon as they reach 16 days of readings, the claim can go out.</p>
+        <p>For patients without smartphones, we connected cellular devices from BodyTrace and Tellihealth, which send readings over the mobile network.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What I built</h2>
+      <div class="txt">
+        <ul>
+          <li>The Android patient app in Kotlin, which connects to Bluetooth devices from six manufacturers, with a caregiver mode and live updates through PubNub and Firebase.</li>
+          <li>A fever tracking app during COVID, paired with iHealth Bluetooth thermometers.</li>
+          <li>Much of the backend: nine serverless TypeScript services on AWS for billing, clinical data, devices, notifications, partners and users, managed with Terraform.</li>
+          <li>Links to hospital record systems through Redox and Elation.</li>
+          <li>The worklists clinicians use to see who needs attention first, and the vitals reports sent to patients.</li>
+        </ul>
+        <p>When Carbon Health was deciding whether to buy Alertive, I was one of three engineers they interviewed to judge the product. After the deal, I helped bring the platform across to Carbon's systems.</p>
+      </div>
+    </section>
+    <section class="result">
+      <h2>Result</h2>
+      <div class="txt">
+        <p>Claims went out as soon as a patient qualified, instead of waiting for the calendar month to line up, and we stopped losing revenue on patients who joined partway through a month.</p>
+        <p>Patients without a smartphone could take part, and clinicians had one place to see who needed attention first.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Tech</h2>
+      <ul class="chips"><li>Kotlin</li><li>Android</li><li>Bluetooth LE</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>EventBridge</li><li>SQS · SNS</li><li>Kinesis</li><li>Cognito</li><li>Terraform</li><li>PubNub</li><li>Firebase</li><li>Redox</li></ul>
+    </section>
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <div><p class="label">Next project</p><a class="big" href="../corsica-ferries/">Corsica Ferries →</a></div>
+    <p class="links"><a href="mailto:mazghul@gmail.com">Email me</a></p>
+  </nav>
+</main>
+</body>
+</html>

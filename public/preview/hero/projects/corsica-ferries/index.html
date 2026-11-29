@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corsica Ferries · Mazhar Syed Asan</title>
+<meta name="description" content="Rewriting a stuck ferry app in TypeScript, with Bluetooth cabin unlock and 60% faster load times.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Corsica Ferries · Mazhar Syed Asan">
+<meta property="og:description" content="Rewriting a stuck ferry app, with Bluetooth cabin unlock and 60% faster load times.">
+<meta property="og:image" content="https://rebuild-v2.mazhar.pages.dev/preview/hero/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../project.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Site"><a href="../../#projects">← All work</a><a href="../../">Mazhar Syed Asan</a></nav>
+<main id="main" tabindex="-1">
+  <header class="top" style="padding-bottom:100px">
+    <p class="where">Corsica Ferries · Travel · contract through Proxify</p>
+    <h1>Rewriting a stuck ferry app.</h1>
+    <p class="sum">I joined Corsica Ferries when the team was blocked on a legacy migration. I rewrote the whole app in TypeScript, rebuilt booking, check-in, boarding passes and login, and wrote native modules so passengers can unlock their cabin doors over Bluetooth.</p>
+    <ul class="meta">
+      <li><b>Role</b><span>Lead Mobile Engineer</span></li>
+      <li><b>When</b><span>Feb 2024 to Jun 2024</span></li>
+      <li><b>Result</b><span>Load times 60% faster</span></li>
+    </ul>
+    <p class="links"><a href="https://apps.apple.com/app/id1072157006" target="_blank" rel="noopener">App Store<span aria-hidden="true"> ↗</span></a></p>
+  </header>
+
+
+  <div class="story">
+    <section>
+      <h2>The problem</h2>
+      <div class="txt">
+        <p>Corsica Ferries runs passenger ferries, and its app is where passengers book, check in and get their boarding passes. When I joined, the team was blocked on a legacy migration, and work on the app had stalled.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Constraints</h2>
+      <div class="txt">
+        <p>The new version had to cover booking, check-in and boarding passes before it could replace the old one.</p>
+        <p>Cabin unlock depended on the SALTO Bluetooth SDK, which is native code for Android and iOS that React Native can't use directly.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What I decided</h2>
+      <div class="txt">
+        <p>Instead of continuing the migration piece by piece, I rewrote the entire app on a cleaner foundation, in TypeScript. That let me set up the structure, types and state management properly once, then rebuild each flow on top.</p>
+        <p>For state and data I used Redux Toolkit and RTK Query, with React Native Paper for the UI.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What I built</h2>
+      <div class="txt">
+        <ul>
+          <li>Booking, check-in, boarding passes and login, rebuilt in the new app.</li>
+          <li>Native modules in Kotlin for Android and Swift for iOS that wrap the SALTO Bluetooth SDK, so passengers can unlock their cabin doors from the app.</li>
+          <li>Native work on startup and screen loading, so the app opens and moves between screens faster.</li>
+          <li>Testing with Jest, builds on EAS, and Sentry for errors from the field.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="result">
+      <h2>Result</h2>
+      <div class="txt">
+        <p>The team was no longer stuck. The app runs on one TypeScript codebase, passengers can unlock their cabins over Bluetooth, and load times are 60% faster.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Tech</h2>
+      <ul class="chips"><li>React Native</li><li>TypeScript</li><li>Redux Toolkit</li><li>RTK Query</li><li>React Native Paper</li><li>Kotlin</li><li>Swift</li><li>SALTO SDK</li><li>Jest</li><li>EAS</li><li>Sentry</li></ul>
+    </section>
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <div><p class="label">Next project</p><a class="big" href="../fuze/">Fuze white-label platform →</a></div>
+    <p class="links"><a href="mailto:mazghul@gmail.com">Email me</a></p>
+  </nav>
+</main>
+</body>
+</html>
