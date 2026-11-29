@@ -258,6 +258,12 @@
   /* ── Contact ── */
   .contact{ background:#0d0d0f; color:#fff; padding:140px 40px 60px; }
   .contact .wrap{ max-width:1300px; margin:0 auto; }
+  .contact .ask{ margin-top:34px; font-size:clamp(19px,1.6vw,24px); color:#c4c4cc; }
+  .services{ list-style:none; padding:0; margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px; max-width:1100px; }
+  .services li{ padding:18px 0; border-top:1px solid #26262c; }
+  .services b{ display:block; font-weight:500; font-size:17px; }
+  .services span{ display:block; margin-top:6px; font-size:15px; line-height:1.45; color:#8a8a92; }
+  @media (max-width:800px){ .services{ grid-template-columns:1fr; } }
   .contact .mail{ display:inline-block; margin-top:50px; font-size:clamp(28px,4vw,60px); letter-spacing:-.03em; border-bottom:2px solid #2fbfbf; }
   .links{ margin-top:50px; display:flex; flex-wrap:wrap; gap:14px; }
   .links a{ border:1px solid #3a3a40; border-radius:999px; padding:12px 22px; font-size:15px; }
@@ -1057,6 +1063,15 @@
   <div class="wrap">
     <div class="eyebrow">CONTACT</div>
     <h2>Let's build<br>something.</h2>
+    <p class="ask">Have a project in mind? This is what I can help with.</p>
+    <ul class="services">
+      <li><b>Mobile apps</b><span>React Native apps for iOS and Android, from architecture to App Store launch.</span></li>
+      <li><b>Full-stack</b><span>Node.js, GraphQL and REST backends on AWS, with PostgreSQL or DynamoDB.</span></li>
+      <li><b>Tech leadership</b><span>Hiring, reviews and release process, and hands-on help with hard mobile and web problems.</span></li>
+      <li><b>Platforms</b><span>White-label and multi-tenant apps that launch new brands from one codebase.</span></li>
+      <li><b>Releases</b><span>CI/CD with Expo EAS, GitHub Actions, Bitrise and Fastlane, plus over-the-air updates.</span></li>
+      <li><b>AI in products</b><span>AI coaches, recommendations and assistants on LLM APIs, with keys kept on the server.</span></li>
+    </ul>
     <a class="mail" href="mailto:mazghul@gmail.com">mazghul@gmail.com</a>
     <div class="links">
       <a class="cv" href="/Maz-Resume-2026.pdf">Download CV</a>
