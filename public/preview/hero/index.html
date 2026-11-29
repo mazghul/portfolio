@@ -170,6 +170,8 @@
   .stack h2, .journey h2, .words h2, .contact h2{ font-size:clamp(44px,6.5vw,104px); font-weight:500; letter-spacing:-.05em; line-height:.92; }
   .stack-grid{ margin-top:70px; display:grid; grid-template-columns:repeat(6,1fr); gap:32px; }
   @media (max-width:1200px){ .stack-grid{ grid-template-columns:repeat(3,1fr); } }
+  .stack-grid li:has(.yrs){ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .stack-grid li .yrs{ flex:none; color:#6b6b74; font-size:.85em; }
   .stack-grid h3{ font-size:13px; font-weight:600; letter-spacing:.04em; padding-bottom:14px; border-bottom:1.5px solid #111; margin-bottom:16px; }
   .stack-grid li{ list-style:none; font-size:clamp(17px,1.5vw,22px); line-height:1.55; letter-spacing:-.01em; }
   .stack-grid ul{ padding:0; margin:0; }
@@ -869,12 +871,12 @@
     <div class="eyebrow">WHAT I BUILD WITH</div>
     <h2>The tools<br>behind the skills.</h2>
     <div class="stack-grid">
-      <div><h3>MOBILE</h3><ul><li>React Native</li><li>Expo · EAS</li><li>TypeScript</li><li>Kotlin</li><li>Swift</li><li>Bluetooth LE</li></ul></div>
+      <div><h3>MOBILE</h3><ul><li>React Native<span class="yrs">9 yrs</span></li><li>Expo · EAS<span class="yrs">6 yrs</span></li><li>TypeScript<span class="yrs">6 yrs</span></li><li>Kotlin<span class="yrs">9 yrs</span></li><li>Swift<span class="yrs">6 yrs</span></li><li>Bluetooth LE</li></ul></div>
       <div><h3>WEB</h3><ul><li>React</li><li>Next.js</li><li>Vite · PWA</li><li>Turborepo</li><li>Tailwind</li><li>Storybook</li></ul></div>
-      <div><h3>BACKEND &amp; CLOUD</h3><ul><li>Node.js</li><li>GraphQL</li><li>AWS Lambda</li><li>PostgreSQL</li><li>Terraform</li><li>Kubernetes</li></ul></div>
-      <div><h3>AI</h3><ul><li>AI features in apps</li><li>LLM APIs</li><li>Claude Code</li><li>Cursor</li><li>AI code review</li></ul></div>
+      <div><h3>BACKEND &amp; CLOUD</h3><ul><li>Node.js<span class="yrs">9 yrs</span></li><li>GraphQL<span class="yrs">5 yrs</span></li><li>AWS Lambda<span class="yrs">5 yrs</span></li><li>PostgreSQL<span class="yrs">4 yrs</span></li><li>Terraform</li><li>Kubernetes</li></ul></div>
+      <div><h3>AI</h3><ul><li>AI features in apps</li><li>LLM APIs<span class="yrs">2 yrs</span></li><li>Claude Code</li><li>Cursor</li><li>AI code review</li></ul></div>
       <div><h3>INTEGRATIONS</h3><ul><li>Salesforce · HubSpot</li><li>Stripe</li><li>Apple Pay · Google Pay</li><li>Redox · Elation</li><li>Twilio · Auth0</li><li>Algolia · Agora</li></ul></div>
-      <div><h3>SHIPPING</h3><ul><li>GitHub Actions</li><li>Jest · Detox</li><li>Playwright</li><li>Sentry</li><li>Stripe · Adapty</li></ul></div>
+      <div><h3>SHIPPING</h3><ul><li>GitHub Actions<span class="yrs">5 yrs</span></li><li>Jest · Detox<span class="yrs">6 yrs</span></li><li>Playwright</li><li>Sentry</li><li>Stripe · Adapty</li></ul></div>
     </div>
   </div>
 </section>
