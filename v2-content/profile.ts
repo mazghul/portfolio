@@ -197,8 +197,8 @@ export const profile: Profile = {
       company: 'Lead Mobile Engineer, Contract',
       companyNote: 'Remote, through Turing and Proxify',
       location: 'Remote',
-      period: { start: '2023-02', end: '2024-06', label: 'Feb 2023 – Jun 2024' },
-      roles: [{ title: 'Lead Mobile Engineer', from: '2023-02', label: 'Feb 2023 – Jun 2024' }],
+      period: { start: '2023-03', end: '2024-06', label: 'Mar 2023 – Jun 2024' },
+      roles: [{ title: 'Lead Mobile Engineer', from: '2023-03', label: 'Mar 2023 – Jun 2024' }],
       roleLine: 'Lead Mobile Engineer, Contract · Remote, through Turing and Proxify',
       highlights: [],
       tech: [],
@@ -209,7 +209,7 @@ export const profile: Profile = {
           sector: 'Fintech',
           location: 'Abu Dhabi',
           via: 'Turing',
-          period: { start: '2023-02', end: '2024-06', label: 'Feb 2023 – Jun 2024' },
+          period: { start: '2024-01', end: '2024-06', label: 'Jan 2024 – Jun 2024' },
           highlights: [
             'Built the new Cash Equities product from scratch inside the live ADSS trading app, owning it end to end and delivering the MVP in under three months.',
             'Prices update live on screen, and I kept test coverage at 95%, because in a trading app a wrong number costs a customer real money.',
@@ -225,7 +225,7 @@ export const profile: Profile = {
           sector: 'Travel',
           location: 'France',
           via: 'Proxify',
-          period: { start: '2024-02', end: '2024-06', label: 'Feb 2024 – Jun 2024' },
+          period: { start: '2023-03', end: '2023-12', label: 'Mar 2023 – Dec 2023' },
           highlights: [
             'Joined when the team was blocked on a legacy migration and rewrote the entire app, moving it to TypeScript and rebuilding booking, check-in, boarding passes and login on a cleaner foundation.',
             'Passengers can now unlock their cabin doors over Bluetooth using the native Kotlin and Swift modules I wrote. Native work on startup and screen loading also cut app load times by 60%.',
