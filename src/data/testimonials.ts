@@ -45,7 +45,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Senior Engineering Manager · VueData',
     relationship: 'Managed Mazhar directly',
     date: 'Jun 2021',
-    linkedin: 'https://www.linkedin.com/in/barani-dharan',
+    linkedin: 'https://www.linkedin.com/in/barani-r-dharan',
     quote: `Maz is one of the great talents I worked with at VueData. We first collaborated in 2016, his initial years, to enhance a search feature for a movie streaming portal. He neither had the required experience nor took any help from seniors — figured it all out himself and delivered an amazing result. That feature is still being used in 2021.\n\nIn 2020, when I got to work with him again on a mobile app I could easily notice he had elevated himself to a different level — excellent app development skills, web development skills, and his code review skills were truly impressive. Always humble and willing to help.`,
   },
   {
@@ -53,7 +53,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Co-Founder · VueData Technologies',
     relationship: 'Managed Mazhar directly',
     date: 'Jul 2021',
-    linkedin: 'https://www.linkedin.com/in/packiyanath',
+    linkedin: 'https://www.linkedin.com/in/packysk',
     quote: `Like he called out in his title: "❤️ to Code" — that's what he is all about. He was one of the best polyglot developers I have on my team. It's so darn easy to get him excited... just talk about tech problems. You wouldn't know where the next hour went talking to him... and end of day you will have a POC ready to go.\n\nI've seen him grow from being an out-of-college dev to this level of confidence in 5 years. He will always be a great strength to depend on.`,
   },
   {
@@ -61,7 +61,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Ex-Founding Engineer (acq. 2021) · AI Agents',
     relationship: 'Managed Mazhar directly',
     date: 'Aug 2020',
-    linkedin: 'https://www.linkedin.com/in/rashid-shaikh',
+    linkedin: 'https://www.linkedin.com/in/rashidalishaikh',
     quote: `I had the pleasure to work with Mazhar when we hired him to speed up our Android development. He turned out to be one of our best hires — hardworking with great work ethics. One quality I admired was he was always ready to learn new technologies to improve the product.\n\nHe maintained our core app in parallel to building an additional COVID-specific app and prototyping new features single-handedly. Despite juggling multiple projects, he always delivered before deadline — sometimes with more functionality than expected.`,
   },
   {
@@ -69,7 +69,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'VP Engineering & Data · Curology',
     relationship: 'Managed Mazhar directly',
     date: 'Sep 2019',
-    linkedin: 'https://www.linkedin.com/in/amit-ojha',
+    linkedin: 'https://www.linkedin.com/in/aamitojha',
     quote: `Mazhar is a highly talented software engineer who is well versed in software architecture and development. I worked with him through an agency at a couple of companies and managed him directly. He is very inquisitive and his attention to detail makes him a great asset to the team. I highly recommend him for any software development positions.`,
   },
   {
@@ -77,7 +77,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Strategic Consultant',
     relationship: 'Managed Mazhar directly',
     date: 'Sep 2021',
-    linkedin: 'https://www.linkedin.com/in/vadivkarasi-mani',
+    linkedin: 'https://www.linkedin.com/in/vadivkarasi-mani-022a80114',
     quote: `Mazhar has been exceptionally talented when it comes to technology and the usage of the same. His thought process on any new architecture has added value in terms of time and effort.\n\nVery observant, self-driven, and highly motivating team player. Team players like him can make any PM job smooth.`,
   },
   {
@@ -85,7 +85,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Software Engineer',
     relationship: 'Managed Mazhar directly',
     date: 'May 2021',
-    linkedin: 'https://www.linkedin.com/in/sam-bender',
+    linkedin: 'https://www.linkedin.com/in/-sam-bender-',
     quote: `Mazhar is a hardworking and skilled full stack developer who is able to work independently and collect requirements in order to implement features effectively. He is a pleasure to work with.`,
   },
   {
@@ -93,7 +93,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Senior Software Engineer · Crowe',
     relationship: "Mazhar's mentor",
     date: 'Aug 2019',
-    linkedin: 'https://www.linkedin.com/in/rakesh-kadamur',
+    linkedin: 'https://www.linkedin.com/in/rakesh-kadamur-2a5ba831',
     quote: `I know Mazhar since the time he was a fresher. The one thing I could notice during that time, which is pretty evident in him, is his dedication and commitment towards the tasks he picks up. Even after 2.5+ years I could see no change — in fact, he has grown to the level of leading a team with his technical and team management skills successfully. I am sure he will be an asset to any organisation.`,
   },
   {
@@ -109,7 +109,7 @@ export const TESTIMONIALS: Testimonial[] = [
     title: 'Project Manager · MC Medisoft',
     relationship: 'External collaborator',
     date: 'May 2019',
-    linkedin: 'https://www.linkedin.com/in/prasad-mariappan',
+    linkedin: 'https://www.linkedin.com/in/prasad-mariappan-555bb033',
     quote: `Mazhar is committed and energetic — he understands requirements well and proved himself to be very talented and reliable. A fast learner and a very good team player who is always available to help anyone. He is a valuable resource to any organisation.`,
   },
 ];
